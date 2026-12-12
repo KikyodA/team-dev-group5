@@ -1,0 +1,258 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+internal sealed class KotobaRound
+{
+    internal sealed class Word
+    {
+        public readonly string Image, Kana, Reading, Meaning, Distractors, Kanji;
+        public readonly bool IsCustom;
+
+        public Word(string image, string kana, string reading, string meaning, string distractors,
+            bool isCustom = false, string kanji = "")
+        {
+            Image = image;
+            Kana = kana;
+            Reading = reading;
+            Meaning = meaning;
+            Distractors = distractors;
+            IsCustom = isCustom;
+            Kanji = kanji;
+        }
+    }
+
+    public enum Stage { Home, Menu, Vocabulary, Levels, Study, Adventure, Challenge, Results, Jlpt }
+    public enum Answer { Incomplete, Retry, Correct }
+
+    private static readonly Word[] Words =
+    {
+        new Word("apple", "リンゴ", "ringo", "quả táo", "ラマクセ", kanji: "林檎"),
+        new Word("banana", "バナナ", "banana", "quả chuối", "ゴイマセ"),
+        new Word("grapes", "ぶどう", "budō", "quả nho", "みなすき", kanji: "葡萄"),
+        new Word("watermelon", "すいか", "suika", "quả dưa hấu", "うこもき", kanji: "西瓜"),
+        new Word("strawberry", "いちご", "ichigo", "quả dâu tây", "ぶかしき", kanji: "苺"),
+        new Word("peach", "もも", "momo", "quả đào", "みこかき", kanji: "桃")
+    };
+
+    public const int AdventureLevelsPerGroup = 4;
+    public const int LevelsPerGroup = AdventureLevelsPerGroup + 1;
+    public const int StudyWordsPerLevel = 5;
+    public const int StudyShelfCount = 7;
+    public const int StudyShelfCapacity = 6;
+
+    private readonly System.Random random = new System.Random();
+    private Word[] levelWords = Array.Empty<Word>();
+    private Word[] order = Array.Empty<Word>();
+    private char[] letters;
+    private int[] slots;
+    private bool[] studySpent;
+    private bool attempted;
+    public Stage CurrentStage { get; private set; }
+    public int Question { get; private set; }
+    public int Score { get; private set; }
+    public bool ChallengeFailed { get; private set; }
+    public int LevelIndex { get; private set; }
+    public int LevelCount => levelWords.Length + levelWords.Length / AdventureLevelsPerGroup;
+    public int Total => order.Length;
+    public int ChallengeGroupsCompleted => (Question + (Solved ? 1 : 0)) / StudyWordsPerLevel;
+    public int ChallengeSourceLevel => LevelIndex - AdventureLevelsPerGroup + ChallengeGroupsCompleted;
+    public Word CurrentWord => order[Question];
+    public bool Solved { get; private set; }
+    public IReadOnlyList<char> Letters => letters;
+    public IReadOnlyList<int> Slots => slots;
+    public bool Complete => slots.All(index => index >= 0);
+    public bool HasLetters => slots.Any(index => index >= 0);
+    public int FirstEmpty => Array.IndexOf(slots, -1);
+
+    public void ShowHome() => CurrentStage = Stage.Home;
+    public void ShowMenu() => CurrentStage = Stage.Menu;
+    public void ShowVocabulary() => CurrentStage = Stage.Vocabulary;
+    public void ShowLevels() => CurrentStage = Stage.Levels;
+    public void ShowJlpt() => CurrentStage = Stage.Jlpt;
+
+    public void ShowStudy(int index)
+    {
+        ChallengeFailed = false;
+        LevelIndex = index;
+        int first = FirstWordIndex(index);
+        bool challenge = IsChallengeLevel(index);
+        order = Enumerable.Range(0, challenge ? AdventureLevelsPerGroup : 1)
+            .SelectMany(group => Enumerable.Range(0, StudyWordsPerLevel)
+                .Select(offset => levelWords[(first + group + offset) % levelWords.Length])).ToArray();
+        Question = 0;
+        Score = 0;
+        CurrentStage = Stage.Study;
+        SetupStudyLetters();
+    }
+
+    private void SetupStudyLetters()
+    {
+        string required = string.Concat(order.Skip(Question / StudyWordsPerLevel * StudyWordsPerLevel)
+            .Take(StudyWordsPerLevel).Select(word => word.Kana));
+        const string kana = "あいうえおかきくけこさしすせそたちつてとなにぬねのまみむめもらりるれろアイウエオカキクケコサシスセソタチツテトナニヌネノマミムメモラリルレロ";
+        var noise = kana.Where(letter => !required.Contains(letter)).ToArray();
+        Shuffle(noise);
+        int maxNoise = IsChallengeLevel(LevelIndex) ? 12 : 9;
+        int noiseCount = Math.Min(maxNoise, (StudyShelfCount - 1) * StudyShelfCapacity - required.Length);
+        letters = required.Concat(noise.Take(noiseCount)).ToArray();
+        Shuffle(letters);
+        studySpent = new bool[letters.Length];
+        ResetAnswer();
+    }
+
+    public bool IsStudyTileSpent(int tile) => studySpent[tile];
+
+    public List<int>[] ArrangeStudyShelves()
+    {
+        const int activeShelves = StudyShelfCount - 1;
+        var shelves = Enumerable.Range(0, StudyShelfCount).Select(_ => new List<int>(StudyShelfCapacity)).ToArray();
+        var shelfOrder = Enumerable.Range(0, StudyShelfCount).ToArray();
+        Shuffle(shelfOrder);
+        var available = Enumerable.Range(0, letters.Length).Where(tile => !studySpent[tile]).ToArray();
+        Shuffle(available);
+
+        string allAnswers = string.Concat(order.Skip(Question / StudyWordsPerLevel * StudyWordsPerLevel)
+            .Take(StudyWordsPerLevel).Select(word => word.Kana));
+        int blocker = available.First(tile => !allAnswers.Contains(letters[tile]));
+        int blocked = available.First(tile => CurrentWord.Kana.Contains(letters[tile]));
+        // The first item is closest to the open end. Leave one entire shelf out of the deal
+        // so there is always room on other shelves to move anything blocking a needed tile.
+        shelves[shelfOrder[0]].Add(blocker);
+        shelves[shelfOrder[0]].Add(blocked);
+        int nextShelf = 1;
+        foreach (int tile in available)
+        {
+            if (tile == blocker || tile == blocked) continue;
+            while (shelves[shelfOrder[nextShelf]].Count == StudyShelfCapacity)
+                nextShelf = (nextShelf + 1) % activeShelves;
+            shelves[shelfOrder[nextShelf]].Add(tile);
+            nextShelf = (nextShelf + 1) % activeShelves;
+        }
+        return shelves;
+    }
+
+    public void LoadLevels(IEnumerable<Word> addedWords)
+    {
+        levelWords = Words.Concat(addedWords).ToArray();
+        ShowLevels();
+    }
+
+    public static bool IsChallengeLevel(int index) => index % LevelsPerGroup == AdventureLevelsPerGroup;
+
+    private static int FirstWordIndex(int index)
+    {
+        int groupStart = index / LevelsPerGroup * AdventureLevelsPerGroup;
+        return groupStart + (IsChallengeLevel(index) ? 0 : index % LevelsPerGroup);
+    }
+
+    public void StartLevel(int index)
+    {
+        studySpent = null;
+        LevelIndex = index;
+        bool challenge = IsChallengeLevel(index);
+        order = new Word[challenge ? AdventureLevelsPerGroup : 1];
+        Array.Copy(levelWords, FirstWordIndex(index), order, 0, order.Length);
+        if (challenge) Shuffle(order);
+        CurrentStage = challenge ? Stage.Challenge : Stage.Adventure;
+        Question = 0;
+        Score = 0;
+        Setup();
+    }
+
+    public static bool HasBuiltInWord(string kana)
+        => Words.Any(word => KotobaVocabulary.SameKana(word.Kana, kana));
+
+    public void Advance()
+    {
+        if (!Solved) return;
+        bool study = CurrentStage == Stage.Study;
+        if (study)
+            foreach (int tile in slots) studySpent[tile] = true;
+        if (Question + 1 < Total)
+        {
+            Question++;
+            if (study && Question % StudyWordsPerLevel == 0) SetupStudyLetters();
+            else if (study) ResetAnswer();
+            else Setup();
+        }
+        else
+        {
+            CurrentStage = Stage.Results;
+        }
+    }
+
+    public void FailChallenge()
+    {
+        if (CurrentStage != Stage.Study || !IsChallengeLevel(LevelIndex)) return;
+        ChallengeFailed = true;
+        CurrentStage = Stage.Results;
+    }
+
+    public int Add(int tile)
+    {
+        int target = FirstEmpty;
+        if (Solved || target < 0 || slots.Contains(tile) || (CurrentStage == Stage.Study && studySpent[tile])) return -1;
+        slots[target] = tile;
+        return target;
+    }
+
+    public bool Move(int from, int to)
+    {
+        if ((Solved && CurrentStage != Stage.Study) || from == to || slots[from] < 0) return false;
+        if (CurrentStage == Stage.Study && slots[to] >= 0) return false;
+        (slots[from], slots[to]) = (slots[to], slots[from]);
+        Solved = false;
+        return true;
+    }
+
+    public bool Remove(int position)
+    {
+        if ((Solved && CurrentStage != Stage.Study) || slots[position] < 0) return false;
+        slots[position] = -1;
+        Solved = false;
+        return true;
+    }
+
+    public void Clear()
+    {
+        if (!Solved) Array.Fill(slots, -1);
+    }
+
+    public Answer Check()
+    {
+        if (Solved) return Answer.Correct;
+        if (!Complete) return Answer.Incomplete;
+        var guess = new string(slots.Select(index => letters[index]).ToArray());
+        Solved = guess == CurrentWord.Kana;
+        if (Solved && !attempted && (CurrentStage == Stage.Challenge
+            || (CurrentStage == Stage.Study && IsChallengeLevel(LevelIndex)))) Score++;
+        attempted = true;
+        return Solved ? Answer.Correct : Answer.Retry;
+    }
+
+    private void Setup()
+    {
+        int distractorCount = Math.Min(LevelIndex % LevelsPerGroup + 1, AdventureLevelsPerGroup);
+        letters = (CurrentWord.Kana + CurrentWord.Distractors.Substring(0, distractorCount)).ToCharArray();
+        Shuffle(letters);
+        ResetAnswer();
+    }
+
+    private void ResetAnswer()
+    {
+        slots = new int[CurrentWord.Kana.Length];
+        Array.Fill(slots, -1);
+        attempted = false;
+        Solved = false;
+    }
+
+    private void Shuffle<T>(T[] values)
+    {
+        for (int i = values.Length - 1; i > 0; i--)
+        {
+            int j = random.Next(i + 1);
+            (values[i], values[j]) = (values[j], values[i]);
+        }
+    }
+}
