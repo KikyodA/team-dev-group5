@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 internal sealed class KotobaRound
 {
@@ -8,6 +9,8 @@ internal sealed class KotobaRound
     {
         public readonly string Image, Kana, Reading, Distractors, Kanji;
         public readonly bool IsCustom;
+        /// <summary>Localization key of the word's topic, shown in the level header.</summary>
+        public readonly string CategoryKey;
         private readonly string meaning;
         private readonly string[] meanings;
 
@@ -15,8 +18,9 @@ internal sealed class KotobaRound
         public string Meaning => meanings != null ? KotobaLocalization.Pick(meanings) : meaning;
 
         public Word(string image, string kana, string reading, string meaning, string distractors,
-            bool isCustom = false, string kanji = "", string[] meanings = null)
+            bool isCustom = false, string kanji = "", string[] meanings = null, string categoryKey = null)
         {
+            CategoryKey = categoryKey ?? (isCustom ? "custom_word" : "category_fruit");
             Image = image;
             Kana = kana;
             Reading = reading;
@@ -31,7 +35,7 @@ internal sealed class KotobaRound
     public enum Stage { Home, Menu, Vocabulary, Levels, Study, Adventure, Challenge, Results, Jlpt }
     public enum Answer { Incomplete, Retry, Correct }
 
-    private static readonly Word[] Words =
+    private static readonly Word[] FruitWords =
     {
         new Word("apple", "リンゴ", "ringo", "quả táo", "ラマクセ", kanji: "林檎",
             meanings: new[] { "quả táo", "apple", "apple", "사과", "苹果" }),
@@ -46,6 +50,52 @@ internal sealed class KotobaRound
         new Word("peach", "もも", "momo", "quả đào", "みこかき", kanji: "桃",
             meanings: new[] { "quả đào", "peach", "peach", "복숭아", "桃子" })
     };
+
+    [Serializable]
+    private sealed class VocabularyFile
+    {
+        public VocabularyEntry[] words;
+    }
+
+    [Serializable]
+    private sealed class VocabularyEntry
+    {
+        public string id, kana, kanji, reading, distractors;
+        public string[] meanings;
+    }
+
+    private static Word[] builtInWords;
+
+    /// <summary>
+    /// The six picture words, then every JLPT N5 word in Resources/Vocabulary/N5.json
+    /// (Vietnamese, English, Japanese UI, Korean, Chinese meanings; empty ones fall back to English).
+    /// </summary>
+    private static Word[] Words
+    {
+        get
+        {
+            if (builtInWords != null) return builtInWords;
+            var words = new List<Word>(FruitWords);
+            var asset = Resources.Load<TextAsset>("Vocabulary/N5");
+            if (asset != null)
+            {
+                var file = JsonUtility.FromJson<VocabularyFile>(asset.text);
+                foreach (var entry in file?.words ?? Array.Empty<VocabularyEntry>())
+                {
+                    if (string.IsNullOrEmpty(entry.kana) || words.Any(word => word.Kana == entry.kana)) continue;
+                    words.Add(new Word(entry.id, entry.kana, entry.reading, entry.meanings?.FirstOrDefault() ?? "",
+                        entry.distractors ?? "", kanji: entry.kanji ?? "", meanings: entry.meanings,
+                        categoryKey: "category_n5"));
+                }
+            }
+            else
+            {
+                Debug.LogWarning("Missing vocabulary file: Resources/Vocabulary/N5.json");
+            }
+            builtInWords = words.ToArray();
+            return builtInWords;
+        }
+    }
 
     public const int AdventureLevelsPerGroup = 4;
     public const int LevelsPerGroup = AdventureLevelsPerGroup + 1;
@@ -65,7 +115,11 @@ internal sealed class KotobaRound
     public int Score { get; private set; }
     public bool ChallengeFailed { get; private set; }
     public int LevelIndex { get; private set; }
-    public int LevelCount => levelWords.Length + levelWords.Length / AdventureLevelsPerGroup;
+    // Rounded up so every word (including ones the player added) appears in some level;
+    // the last level borrows words from the start of the list to fill its 5 slots.
+    private int AdventureLevelCount =>
+        Math.Max(1, (levelWords.Length + StudyWordsPerLevel - 1) / StudyWordsPerLevel);
+    public int LevelCount => AdventureLevelCount + AdventureLevelCount / AdventureLevelsPerGroup;
     public int Total => order.Length;
     public int ChallengeGroupsCompleted => (Question + (Solved ? 1 : 0)) / StudyWordsPerLevel;
     public int ChallengeSourceLevel => LevelIndex - AdventureLevelsPerGroup + ChallengeGroupsCompleted;
@@ -87,11 +141,12 @@ internal sealed class KotobaRound
     {
         ChallengeFailed = false;
         LevelIndex = index;
-        int first = FirstWordIndex(index);
         bool challenge = IsChallengeLevel(index);
-        order = Enumerable.Range(0, challenge ? AdventureLevelsPerGroup : 1)
-            .SelectMany(group => Enumerable.Range(0, StudyWordsPerLevel)
-                .Select(offset => levelWords[(first + group + offset) % levelWords.Length])).ToArray();
+        // Each adventure level has its own 5 words (no overlap with the next level);
+        // the challenge reviews the 20 words of the 4 levels before it.
+        int first = StudyWordIndex(index);
+        int count = (challenge ? AdventureLevelsPerGroup : 1) * StudyWordsPerLevel;
+        order = Enumerable.Range(first, count).Select(position => levelWords[position % levelWords.Length]).ToArray();
         Question = 0;
         Score = 0;
         CurrentStage = Stage.Study;
@@ -151,6 +206,13 @@ internal sealed class KotobaRound
     }
 
     public static bool IsChallengeLevel(int index) => index % LevelsPerGroup == AdventureLevelsPerGroup;
+
+    private static int StudyWordIndex(int index)
+    {
+        int group = index / LevelsPerGroup;
+        int adventureLevel = group * AdventureLevelsPerGroup + (IsChallengeLevel(index) ? 0 : index % LevelsPerGroup);
+        return adventureLevel * StudyWordsPerLevel;
+    }
 
     private static int FirstWordIndex(int index)
     {

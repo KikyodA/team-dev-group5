@@ -1,0 +1,9050 @@
+{
+ "level": "N5",
+ "source": "open-anki-jlpt-decks (MIT), based on tanos.co.uk JLPT lists",
+ "words": [
+  {
+   "id": "n5_640",
+   "kana": "わかる",
+   "kanji": "分かる",
+   "reading": "wakaru",
+   "distractors": "そたちつ",
+   "meanings": [
+    "hiểu",
+    "to understand",
+    "to understand",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_100",
+   "kana": "おさけ",
+   "kanji": "お酒",
+   "reading": "osake",
+   "distractors": "ちつてと",
+   "meanings": [
+    "rượu",
+    "sake",
+    "sake",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_019",
+   "kana": "あたたかい",
+   "kanji": "暖かい",
+   "reading": "atatakai",
+   "distractors": "こさしす",
+   "meanings": [
+    "ấm áp",
+    "warm",
+    "warm",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_518",
+   "kana": "ふたつ",
+   "kanji": "二つ",
+   "reading": "futatsu",
+   "distractors": "にぬねの",
+   "meanings": [
+    "hai cái",
+    "two things",
+    "two things",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_468",
+   "kana": "はく",
+   "kanji": "",
+   "reading": "haku",
+   "distractors": "さしすせ",
+   "meanings": [
+    "mang (giày, quần)",
+    "to put on",
+    "to put on",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_122",
+   "kana": "おふろ",
+   "kanji": "お風呂",
+   "reading": "ofuro",
+   "distractors": "けこさし",
+   "meanings": [
+    "bồn tắm",
+    "a bath",
+    "a bath",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_344",
+   "kana": "だす",
+   "kanji": "出す",
+   "reading": "dasu",
+   "distractors": "いうえお",
+   "meanings": [
+    "lấy ra, nộp",
+    "to take  out",
+    "to take  out",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_525",
+   "kana": "ふるい",
+   "kanji": "古い",
+   "reading": "furui",
+   "distractors": "こさしす",
+   "meanings": [
+    "cũ",
+    "old, aged",
+    "old, aged",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_410",
+   "kana": "どこ",
+   "kanji": "",
+   "reading": "doko",
+   "distractors": "えおかき",
+   "meanings": [
+    "ở đâu",
+    "where, what place",
+    "where, what place",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_532",
+   "kana": "へん",
+   "kanji": "辺",
+   "reading": "hen",
+   "distractors": "つてとな",
+   "meanings": [
+    "vùng, quanh đây",
+    "area, vicinity",
+    "area, vicinity",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_454",
+   "kana": "ぬるい",
+   "kanji": "温い",
+   "reading": "nurui",
+   "distractors": "すせそた",
+   "meanings": [
+    "âm ấm",
+    "lukewarm",
+    "lukewarm",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_017",
+   "kana": "あそこ",
+   "kanji": "",
+   "reading": "asoko",
+   "distractors": "たちつて",
+   "meanings": [
+    "chỗ kia",
+    "there, over there",
+    "there, over there",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_646",
+   "kana": "わるい",
+   "kanji": "悪い",
+   "reading": "warui",
+   "distractors": "ちつてと",
+   "meanings": [
+    "xấu",
+    "bad, sinful",
+    "bad, sinful",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_340",
+   "kana": "たいへん",
+   "kanji": "大変",
+   "reading": "taihen",
+   "distractors": "そちつて",
+   "meanings": [
+    "vất vả, rất",
+    "very",
+    "very",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_533",
+   "kana": "ペン",
+   "kanji": "",
+   "reading": "pen",
+   "distractors": "オカキク",
+   "meanings": [
+    "bút",
+    "pen",
+    "pen",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_007",
+   "kana": "あかるい",
+   "kanji": "明るい",
+   "reading": "akarui",
+   "distractors": "おきくけ",
+   "meanings": [
+    "sáng sủa",
+    "bright",
+    "bright",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_572",
+   "kana": "みせる",
+   "kanji": "見せる",
+   "reading": "miseru",
+   "distractors": "てとなに",
+   "meanings": [
+    "cho xem",
+    "to show, to display",
+    "to show, to display",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_094",
+   "kana": "おかあさん",
+   "kanji": "お母さん",
+   "reading": "okaasan",
+   "distractors": "たちつて",
+   "meanings": [
+    "mẹ",
+    "mother",
+    "mother",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_456",
+   "kana": "ねこ",
+   "kanji": "猫",
+   "reading": "neko",
+   "distractors": "かきくけ",
+   "meanings": [
+    "con mèo",
+    "cat",
+    "cat",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_631",
+   "kana": "れい",
+   "kanji": "零",
+   "reading": "rei",
+   "distractors": "しすせそ",
+   "meanings": [
+    "số không",
+    "zero, nought",
+    "zero, nought",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_251",
+   "kana": "さかな",
+   "kanji": "魚",
+   "reading": "sakana",
+   "distractors": "すせそた",
+   "meanings": [
+    "con cá",
+    "fish",
+    "fish",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_418",
+   "kana": "となり",
+   "kanji": "隣",
+   "reading": "tonari",
+   "distractors": "にぬねの",
+   "meanings": [
+    "bên cạnh",
+    "next to, next door to",
+    "next to, next door to",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_324",
+   "kana": "そこ",
+   "kanji": "",
+   "reading": "soko",
+   "distractors": "いうえお",
+   "meanings": [
+    "chỗ đó",
+    "that place, there",
+    "that place, there",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_389",
+   "kana": "テスト",
+   "kanji": "",
+   "reading": "tesuto",
+   "distractors": "ツナニヌ",
+   "meanings": [
+    "bài kiểm tra",
+    "test",
+    "test",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_232",
+   "kana": "ごぜん",
+   "kanji": "午前",
+   "reading": "gozen",
+   "distractors": "つてとな",
+   "meanings": [
+    "buổi sáng (AM)",
+    "morning, A.M.",
+    "morning, A.M.",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_442",
+   "kana": "ならう",
+   "kanji": "習う",
+   "reading": "narau",
+   "distractors": "けこさし",
+   "meanings": [
+    "học",
+    "to learn",
+    "to learn",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_443",
+   "kana": "ならぶ",
+   "kanji": "並ぶ",
+   "reading": "narabu",
+   "distractors": "そたちつ",
+   "meanings": [
+    "xếp hàng",
+    "to line up",
+    "to line up",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_246",
+   "kana": "こんしゅう",
+   "kanji": "今週",
+   "reading": "konshuu",
+   "distractors": "てとなに",
+   "meanings": [
+    "tuần này",
+    "this week",
+    "this week",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_382",
+   "kana": "つよい",
+   "kanji": "強い",
+   "reading": "tsuyoi",
+   "distractors": "けこさし",
+   "meanings": [
+    "mạnh",
+    "strong, powerful",
+    "strong, powerful",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_368",
+   "kana": "ちゃわん",
+   "kanji": "茶碗",
+   "reading": "chawan",
+   "distractors": "こさしす",
+   "meanings": [
+    "bát cơm",
+    "rice bowl",
+    "rice bowl",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_466",
+   "kana": "はいる",
+   "kanji": "入る",
+   "reading": "hairu",
+   "distractors": "ちつてと",
+   "meanings": [
+    "vào",
+    "to enter, to contain",
+    "to enter, to contain",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_576",
+   "kana": "みどり",
+   "kanji": "緑",
+   "reading": "midori",
+   "distractors": "かきくけ",
+   "meanings": [
+    "màu xanh lá",
+    "green",
+    "green",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_493",
+   "kana": "ばんごう",
+   "kanji": "番号",
+   "reading": "bangou",
+   "distractors": "かきくけ",
+   "meanings": [
+    "số (điện thoại…)",
+    "number, series of digits",
+    "number, series of digits",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_328",
+   "kana": "その",
+   "kanji": "",
+   "reading": "sono",
+   "distractors": "こさしす",
+   "meanings": [
+    "đó (cái đó)",
+    "that",
+    "that",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_165",
+   "kana": "からだ",
+   "kanji": "体",
+   "reading": "karada",
+   "distractors": "こさしす",
+   "meanings": [
+    "cơ thể",
+    "body",
+    "body",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_031",
+   "kana": "あびる",
+   "kanji": "浴びる",
+   "reading": "abiru",
+   "distractors": "しすせそ",
+   "meanings": [
+    "tắm",
+    "to bathe, to shower",
+    "to bathe, to shower",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_633",
+   "kana": "レコード",
+   "kanji": "",
+   "reading": "rekoodo",
+   "distractors": "オカキク",
+   "meanings": [
+    "đĩa hát",
+    "record",
+    "record",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_144",
+   "kana": "かぎ",
+   "kanji": "鍵",
+   "reading": "kagi",
+   "distractors": "いうえお",
+   "meanings": [
+    "chìa khóa",
+    "a lock",
+    "a lock",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_291",
+   "kana": "しろい",
+   "kanji": "白い",
+   "reading": "shiroi",
+   "distractors": "すせそた",
+   "meanings": [
+    "trắng",
+    "white",
+    "white",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_455",
+   "kana": "ネクタイ",
+   "kanji": "",
+   "reading": "nekutai",
+   "distractors": "ニヌノマ",
+   "meanings": [
+    "cà vạt",
+    "tie, necktie",
+    "tie, necktie",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_218",
+   "kana": "げつようび",
+   "kanji": "月曜日",
+   "reading": "getsuyoubi",
+   "distractors": "にぬねの",
+   "meanings": [
+    "thứ Hai",
+    "Monday",
+    "Monday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_199",
+   "kana": "くだもの",
+   "kanji": "果物",
+   "reading": "kudamono",
+   "distractors": "きけこさ",
+   "meanings": [
+    "hoa quả",
+    "fruit",
+    "fruit",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_498",
+   "kana": "ひくい",
+   "kanji": "低い",
+   "reading": "hikui",
+   "distractors": "にぬねの",
+   "meanings": [
+    "thấp",
+    "short, low",
+    "short, low",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_380",
+   "kana": "つまらない",
+   "kanji": "",
+   "reading": "tsumaranai",
+   "distractors": "そたちて",
+   "meanings": [
+    "chán",
+    "boring, dull",
+    "boring, dull",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_087",
+   "kana": "エレベーター",
+   "kanji": "",
+   "reading": "erebeetaa",
+   "distractors": "ウオカキ",
+   "meanings": [
+    "thang máy",
+    "elevator",
+    "elevator",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_104",
+   "kana": "おしえる",
+   "kanji": "教える",
+   "reading": "oshieru",
+   "distractors": "いうかき",
+   "meanings": [
+    "dạy",
+    "to teach, to inform",
+    "to teach, to inform",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_003",
+   "kana": "あお",
+   "kanji": "青",
+   "reading": "ao",
+   "distractors": "ちつてと",
+   "meanings": [
+    "màu xanh",
+    "blue",
+    "blue",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_228",
+   "kana": "ここ",
+   "kanji": "",
+   "reading": "koko",
+   "distractors": "さしすせ",
+   "meanings": [
+    "ở đây",
+    "here, this place",
+    "here, this place",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_489",
+   "kana": "はん",
+   "kanji": "半",
+   "reading": "han",
+   "distractors": "ちつてと",
+   "meanings": [
+    "một nửa, rưỡi",
+    "half",
+    "half",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_174",
+   "kana": "きいろい",
+   "kanji": "黄色い",
+   "reading": "kiiroi",
+   "distractors": "せそたち",
+   "meanings": [
+    "vàng",
+    "yellow",
+    "yellow",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_350",
+   "kana": "たばこ",
+   "kanji": "",
+   "reading": "tabako",
+   "distractors": "えおかき",
+   "meanings": [
+    "thuốc lá",
+    "tobacco, cigarettes",
+    "tobacco, cigarettes",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_437",
+   "kana": "なつやすみ",
+   "kanji": "夏休み",
+   "reading": "natsuyasumi",
+   "distractors": "せそたち",
+   "meanings": [
+    "nghỉ hè",
+    "summer vacation",
+    "summer vacation",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_392",
+   "kana": "でも",
+   "kanji": "",
+   "reading": "demo",
+   "distractors": "つてとな",
+   "meanings": [
+    "nhưng",
+    "but, however",
+    "but, however",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_172",
+   "kana": "かんじ",
+   "kanji": "漢字",
+   "reading": "kanji",
+   "distractors": "てとなに",
+   "meanings": [
+    "chữ Hán",
+    "kanji",
+    "kanji",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_240",
+   "kana": "この",
+   "kanji": "",
+   "reading": "kono",
+   "distractors": "そたちつ",
+   "meanings": [
+    "này (cái này)",
+    "this",
+    "this",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_157",
+   "kana": "かど",
+   "kanji": "角",
+   "reading": "kado",
+   "distractors": "せそたち",
+   "meanings": [
+    "góc",
+    "corner",
+    "corner",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_473",
+   "kana": "はじめて",
+   "kanji": "初めて",
+   "reading": "hajimete",
+   "distractors": "おかきく",
+   "meanings": [
+    "lần đầu tiên",
+    "for the first time",
+    "for the first time",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_072",
+   "kana": "うしろ",
+   "kanji": "後ろ",
+   "reading": "ushiro",
+   "distractors": "となにぬ",
+   "meanings": [
+    "phía sau",
+    "back, behind",
+    "back, behind",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_053",
+   "kana": "いち",
+   "kanji": "一",
+   "reading": "ichi",
+   "distractors": "かきくけ",
+   "meanings": [
+    "số một",
+    "one",
+    "one",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_253",
+   "kana": "さく",
+   "kanji": "咲く",
+   "reading": "saku",
+   "distractors": "おかきけ",
+   "meanings": [
+    "nở (hoa)",
+    "to bloom",
+    "to bloom",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_446",
+   "kana": "にぎやか",
+   "kanji": "",
+   "reading": "nigiyaka",
+   "distractors": "ちつてと",
+   "meanings": [
+    "náo nhiệt",
+    "bustling, busy",
+    "bustling, busy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_274",
+   "kana": "じびき",
+   "kanji": "字引",
+   "reading": "jibiki",
+   "distractors": "すせそた",
+   "meanings": [
+    "từ điển",
+    "dictionary",
+    "dictionary",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_252",
+   "kana": "さき",
+   "kanji": "先",
+   "reading": "saki",
+   "distractors": "となにぬ",
+   "meanings": [
+    "phía trước",
+    "future",
+    "future",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_105",
+   "kana": "おす",
+   "kanji": "押す",
+   "reading": "osu",
+   "distractors": "こさしせ",
+   "meanings": [
+    "ấn, đẩy",
+    "to push, to press",
+    "to push, to press",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_415",
+   "kana": "どっち",
+   "kanji": "",
+   "reading": "dotchi",
+   "distractors": "となにぬ",
+   "meanings": [
+    "cái nào",
+    "which one, which way",
+    "which one, which way",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_307",
+   "kana": "すわる",
+   "kanji": "座る",
+   "reading": "suwaru",
+   "distractors": "うえおか",
+   "meanings": [
+    "ngồi",
+    "to sit",
+    "to sit",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_022",
+   "kana": "あちら",
+   "kanji": "",
+   "reading": "achira",
+   "distractors": "けこさし",
+   "meanings": [
+    "phía kia (lịch sự)",
+    "this way",
+    "this way",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_045",
+   "kana": "いく",
+   "kanji": "行く",
+   "reading": "iku",
+   "distractors": "さしすせ",
+   "meanings": [
+    "đi",
+    "to go",
+    "to go",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_162",
+   "kana": "カメラ",
+   "kanji": "",
+   "reading": "kamera",
+   "distractors": "ケコサシ",
+   "meanings": [
+    "máy ảnh",
+    "camera",
+    "camera",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_190",
+   "kana": "きょねん",
+   "kanji": "去年",
+   "reading": "kyonen",
+   "distractors": "えおかく",
+   "meanings": [
+    "năm ngoái",
+    "last year",
+    "last year",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_616",
+   "kana": "よっか",
+   "kanji": "四日",
+   "reading": "yokka",
+   "distractors": "きくけこ",
+   "meanings": [
+    "ngày mùng 4",
+    "four days",
+    "four days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_057",
+   "kana": "いつか",
+   "kanji": "五日",
+   "reading": "itsuka",
+   "distractors": "そたちて",
+   "meanings": [
+    "ngày mùng 5",
+    "five days",
+    "five days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_330",
+   "kana": "そら",
+   "kanji": "空",
+   "reading": "sora",
+   "distractors": "えおかき",
+   "meanings": [
+    "bầu trời",
+    "sky",
+    "sky",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_356",
+   "kana": "だれか",
+   "kanji": "誰か",
+   "reading": "dareka",
+   "distractors": "きくけこ",
+   "meanings": [
+    "ai đó",
+    "someone",
+    "someone",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_099",
+   "kana": "おくさん",
+   "kanji": "奥さん",
+   "reading": "okusan",
+   "distractors": "けこしす",
+   "meanings": [
+    "vợ (người khác)",
+    "wife",
+    "wife",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_587",
+   "kana": "メートル",
+   "kanji": "",
+   "reading": "meetoru",
+   "distractors": "ウエオカ",
+   "meanings": [
+    "mét",
+    "meter",
+    "meter",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_428",
+   "kana": "どんな",
+   "kanji": "",
+   "reading": "donna",
+   "distractors": "こさしす",
+   "meanings": [
+    "như thế nào",
+    "what, what kind of",
+    "what, what kind of",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_312",
+   "kana": "せびろ",
+   "kanji": "背広",
+   "reading": "sebiro",
+   "distractors": "てとなに",
+   "meanings": [
+    "bộ com-lê",
+    "men's suit",
+    "men's suit",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_422",
+   "kana": "ともだち",
+   "kanji": "友達",
+   "reading": "tomodachi",
+   "distractors": "くけこさ",
+   "meanings": [
+    "bạn bè",
+    "friend",
+    "friend",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_412",
+   "kana": "とし",
+   "kanji": "年",
+   "reading": "toshi",
+   "distractors": "てなにぬ",
+   "meanings": [
+    "năm, tuổi",
+    "year, age",
+    "year, age",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_112",
+   "kana": "おとこのこ",
+   "kanji": "男の子",
+   "reading": "otokonoko",
+   "distractors": "なにぬね",
+   "meanings": [
+    "bé trai",
+    "boy",
+    "boy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_236",
+   "kana": "コップ",
+   "kanji": "",
+   "reading": "koppu",
+   "distractors": "カキクケ",
+   "meanings": [
+    "cái cốc",
+    "a tumbler",
+    "a tumbler",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_612",
+   "kana": "ようか",
+   "kanji": "八日",
+   "reading": "youka",
+   "distractors": "となにぬ",
+   "meanings": [
+    "ngày mùng 8",
+    "eight days",
+    "eight days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_635",
+   "kana": "れんしゅう",
+   "kanji": "練習",
+   "reading": "renshuu",
+   "distractors": "なにぬね",
+   "meanings": [
+    "luyện tập",
+    "practice",
+    "practice",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_221",
+   "kana": "こうえん",
+   "kanji": "公園",
+   "reading": "kouen",
+   "distractors": "あいおか",
+   "meanings": [
+    "công viên",
+    "a park",
+    "a park",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_006",
+   "kana": "あかい",
+   "kanji": "赤い",
+   "reading": "akai",
+   "distractors": "てとなに",
+   "meanings": [
+    "đỏ",
+    "red",
+    "red",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_305",
+   "kana": "すむ",
+   "kanji": "住む",
+   "reading": "sumu",
+   "distractors": "けこさし",
+   "meanings": [
+    "sống, ở",
+    "to reside, to live in",
+    "to reside, to live in",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_352",
+   "kana": "たべもの",
+   "kanji": "食べ物",
+   "reading": "tabemono",
+   "distractors": "てとなに",
+   "meanings": [
+    "đồ ăn",
+    "food",
+    "food",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_114",
+   "kana": "おととし",
+   "kanji": "",
+   "reading": "ototoshi",
+   "distractors": "せそたち",
+   "meanings": [
+    "năm kia",
+    "year before last",
+    "year before last",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_121",
+   "kana": "おばあさん",
+   "kanji": "",
+   "reading": "obaasan",
+   "distractors": "いうえか",
+   "meanings": [
+    "bà",
+    "grandmother",
+    "grandmother",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_487",
+   "kana": "はれ",
+   "kanji": "晴れ",
+   "reading": "hare",
+   "distractors": "うえおか",
+   "meanings": [
+    "trời nắng",
+    "clear  weather",
+    "clear  weather",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_126",
+   "kana": "おもい",
+   "kanji": "重い",
+   "reading": "omoi",
+   "distractors": "つてとな",
+   "meanings": [
+    "nặng",
+    "heavy",
+    "heavy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_005",
+   "kana": "あか",
+   "kanji": "赤",
+   "reading": "aka",
+   "distractors": "さしすせ",
+   "meanings": [
+    "màu đỏ",
+    "red",
+    "red",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_504",
+   "kana": "ひとり",
+   "kanji": "一人",
+   "reading": "hitori",
+   "distractors": "いうえお",
+   "meanings": [
+    "một người",
+    "one person",
+    "one person",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_511",
+   "kana": "ひるごはん",
+   "kanji": "昼御飯",
+   "reading": "hirugohan",
+   "distractors": "さしすせ",
+   "meanings": [
+    "bữa trưa",
+    "lunch, midday meal",
+    "lunch, midday meal",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_194",
+   "kana": "キロ",
+   "kanji": "",
+   "reading": "kiro",
+   "distractors": "スセソタ",
+   "meanings": [
+    "ki-lô",
+    "kilo",
+    "kilo",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_601",
+   "kana": "やすみ",
+   "kanji": "休み",
+   "reading": "yasumi",
+   "distractors": "あいうえ",
+   "meanings": [
+    "ngày nghỉ",
+    "holiday",
+    "holiday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_185",
+   "kana": "ぎゅうにく",
+   "kanji": "牛肉",
+   "reading": "gyuuniku",
+   "distractors": "さしすせ",
+   "meanings": [
+    "thịt bò",
+    "beef",
+    "beef",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_376",
+   "kana": "つくえ",
+   "kanji": "机",
+   "reading": "tsukue",
+   "distractors": "きけこさ",
+   "meanings": [
+    "cái bàn",
+    "desk",
+    "desk",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_024",
+   "kana": "あっち",
+   "kanji": "",
+   "reading": "atchi",
+   "distractors": "うえおか",
+   "meanings": [
+    "đằng kia",
+    "over there",
+    "over there",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_589",
+   "kana": "もう",
+   "kanji": "",
+   "reading": "mou",
+   "distractors": "つてとな",
+   "meanings": [
+    "đã, nữa",
+    "already",
+    "already",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_471",
+   "kana": "はじまる",
+   "kanji": "始まる",
+   "reading": "hajimaru",
+   "distractors": "さしすせ",
+   "meanings": [
+    "bắt đầu",
+    "begins",
+    "begins",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_030",
+   "kana": "あの",
+   "kanji": "",
+   "reading": "ano",
+   "distractors": "おかきく",
+   "meanings": [
+    "kia (cái kia)",
+    "that over there",
+    "that over there",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_181",
+   "kana": "きって",
+   "kanji": "切手",
+   "reading": "kitte",
+   "distractors": "あいうえ",
+   "meanings": [
+    "tem thư",
+    "postal  stamps",
+    "postal  stamps",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_027",
+   "kana": "あに",
+   "kanji": "兄",
+   "reading": "ani",
+   "distractors": "えおかき",
+   "meanings": [
+    "anh trai (mình)",
+    "older brother",
+    "older brother",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_287",
+   "kana": "しょうゆ",
+   "kanji": "醤油",
+   "reading": "shouyu",
+   "distractors": "えおかき",
+   "meanings": [
+    "xì dầu",
+    "soy sauce",
+    "soy sauce",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_078",
+   "kana": "うみ",
+   "kanji": "海",
+   "reading": "umi",
+   "distractors": "なにぬね",
+   "meanings": [
+    "biển",
+    "sea, beach",
+    "sea, beach",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_023",
+   "kana": "あつい",
+   "kanji": "暑い",
+   "reading": "atsui",
+   "distractors": "ちてとな",
+   "meanings": [
+    "nóng (thời tiết)",
+    "hot, warm",
+    "hot, warm",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_295",
+   "kana": "スカート",
+   "kanji": "",
+   "reading": "sukaato",
+   "distractors": "ニヌネノ",
+   "meanings": [
+    "chân váy",
+    "skirt",
+    "skirt",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_452",
+   "kana": "にわ",
+   "kanji": "庭",
+   "reading": "niwa",
+   "distractors": "つてとな",
+   "meanings": [
+    "khu vườn",
+    "garden",
+    "garden",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_239",
+   "kana": "こども",
+   "kanji": "子供",
+   "reading": "kodomo",
+   "distractors": "きくけさ",
+   "meanings": [
+    "trẻ em",
+    "child",
+    "child",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_561",
+   "kana": "まっすぐ",
+   "kanji": "",
+   "reading": "massugu",
+   "distractors": "あいうえ",
+   "meanings": [
+    "thẳng",
+    "straight, direct",
+    "straight, direct",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_335",
+   "kana": "たいしかん",
+   "kanji": "大使館",
+   "reading": "taishikan",
+   "distractors": "ぬねのま",
+   "meanings": [
+    "đại sứ quán",
+    "embassy",
+    "embassy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_459",
+   "kana": "のぼる",
+   "kanji": "登る",
+   "reading": "noboru",
+   "distractors": "きくけこ",
+   "meanings": [
+    "leo",
+    "to climb",
+    "to climb",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_462",
+   "kana": "のる",
+   "kanji": "乗る",
+   "reading": "noru",
+   "distractors": "くけこさ",
+   "meanings": [
+    "lên (xe)",
+    "to get on, to ride in",
+    "to get on, to ride in",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_375",
+   "kana": "つく",
+   "kanji": "着く",
+   "reading": "tsuku",
+   "distractors": "なにぬね",
+   "meanings": [
+    "đến nơi",
+    "to arrive at, to reach",
+    "to arrive at, to reach",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_514",
+   "kana": "ふうとう",
+   "kanji": "封筒",
+   "reading": "fuutou",
+   "distractors": "すせそた",
+   "meanings": [
+    "phong bì",
+    "envelope",
+    "envelope",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_485",
+   "kana": "はやい",
+   "kanji": "早い",
+   "reading": "hayai",
+   "distractors": "こさしす",
+   "meanings": [
+    "sớm",
+    "early",
+    "early",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_508",
+   "kana": "びょうき",
+   "kanji": "病気",
+   "reading": "byouki",
+   "distractors": "しすせそ",
+   "meanings": [
+    "bệnh",
+    "illness",
+    "illness",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_270",
+   "kana": "しつもん",
+   "kanji": "質問",
+   "reading": "shitsumon",
+   "distractors": "えおかき",
+   "meanings": [
+    "câu hỏi",
+    "question, inquiry",
+    "question, inquiry",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_207",
+   "kana": "クラス",
+   "kanji": "",
+   "reading": "kurasu",
+   "distractors": "ウエオカ",
+   "meanings": [
+    "lớp",
+    "a class",
+    "a class",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_276",
+   "kana": "しまる",
+   "kanji": "閉まる",
+   "reading": "shimaru",
+   "distractors": "かきくけ",
+   "meanings": [
+    "đóng (tự đóng)",
+    "to close, to be closed",
+    "to close, to be closed",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_146",
+   "kana": "がくせい",
+   "kanji": "学生",
+   "reading": "gakusei",
+   "distractors": "てとなに",
+   "meanings": [
+    "học sinh, sinh viên",
+    "student",
+    "student",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_464",
+   "kana": "はい",
+   "kanji": "",
+   "reading": "hai",
+   "distractors": "うえおか",
+   "meanings": [
+    "vâng",
+    "yes",
+    "yes",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_224",
+   "kana": "こうばん",
+   "kanji": "交番",
+   "reading": "kouban",
+   "distractors": "いえおか",
+   "meanings": [
+    "đồn cảnh sát",
+    "police box",
+    "police box",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_581",
+   "kana": "みんな",
+   "kanji": "",
+   "reading": "minna",
+   "distractors": "あいうえ",
+   "meanings": [
+    "mọi người",
+    "all, everyone",
+    "all, everyone",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_038",
+   "kana": "あるく",
+   "kanji": "歩く",
+   "reading": "aruku",
+   "distractors": "にぬねの",
+   "meanings": [
+    "đi bộ",
+    "to walk",
+    "to walk",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_161",
+   "kana": "かみ",
+   "kanji": "紙",
+   "reading": "kami",
+   "distractors": "あいうえ",
+   "meanings": [
+    "giấy",
+    "paper",
+    "paper",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_304",
+   "kana": "ズボン",
+   "kanji": "",
+   "reading": "zubon",
+   "distractors": "イウエオ",
+   "meanings": [
+    "quần dài",
+    "trousers",
+    "trousers",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_127",
+   "kana": "おもしろい",
+   "kanji": "面白い",
+   "reading": "omoshiroi",
+   "distractors": "えかきく",
+   "meanings": [
+    "thú vị",
+    "interesting, amusing",
+    "interesting, amusing",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_241",
+   "kana": "ごはん",
+   "kanji": "御飯",
+   "reading": "gohan",
+   "distractors": "あいうえ",
+   "meanings": [
+    "cơm",
+    "rice",
+    "rice",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_527",
+   "kana": "ページ",
+   "kanji": "",
+   "reading": "peeji",
+   "distractors": "ウエオカ",
+   "meanings": [
+    "trang",
+    "a page",
+    "a page",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_510",
+   "kana": "ひる",
+   "kanji": "昼",
+   "reading": "hiru",
+   "distractors": "えおかき",
+   "meanings": [
+    "buổi trưa",
+    "noon, daytime",
+    "noon, daytime",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_028",
+   "kana": "あね",
+   "kanji": "姉",
+   "reading": "ane",
+   "distractors": "さしすせ",
+   "meanings": [
+    "chị gái (mình)",
+    "older sister",
+    "older sister",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_130",
+   "kana": "おわる",
+   "kanji": "終る",
+   "reading": "owaru",
+   "distractors": "えかきく",
+   "meanings": [
+    "kết thúc",
+    "to finish, to close",
+    "to finish, to close",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_560",
+   "kana": "まつ",
+   "kanji": "待つ",
+   "reading": "matsu",
+   "distractors": "せそたち",
+   "meanings": [
+    "chờ",
+    "to wait",
+    "to wait",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_079",
+   "kana": "うる",
+   "kanji": "売る",
+   "reading": "uru",
+   "distractors": "くけこさ",
+   "meanings": [
+    "bán",
+    "to sell",
+    "to sell",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_529",
+   "kana": "ベッド",
+   "kanji": "",
+   "reading": "beddo",
+   "distractors": "チツテト",
+   "meanings": [
+    "cái giường",
+    "bed",
+    "bed",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_049",
+   "kana": "いしゃ",
+   "kanji": "医者",
+   "reading": "isha",
+   "distractors": "てとなに",
+   "meanings": [
+    "bác sĩ",
+    "doctor",
+    "doctor",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_143",
+   "kana": "かかる",
+   "kanji": "",
+   "reading": "kakaru",
+   "distractors": "たちつて",
+   "meanings": [
+    "mất (thời gian, tiền)",
+    "it takes",
+    "it takes",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_159",
+   "kana": "かびん",
+   "kanji": "花瓶",
+   "reading": "kabin",
+   "distractors": "くけこさ",
+   "meanings": [
+    "bình hoa",
+    "vase",
+    "vase",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_098",
+   "kana": "おく",
+   "kanji": "置く",
+   "reading": "oku",
+   "distractors": "にぬねの",
+   "meanings": [
+    "đặt, để",
+    "to put",
+    "to put",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_570",
+   "kana": "みず",
+   "kanji": "水",
+   "reading": "mizu",
+   "distractors": "えおかき",
+   "meanings": [
+    "nước",
+    "water",
+    "water",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_231",
+   "kana": "ここのつ",
+   "kanji": "九つ",
+   "reading": "kokonotsu",
+   "distractors": "しすせそ",
+   "meanings": [
+    "chín cái",
+    "nine things",
+    "nine things",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_329",
+   "kana": "そば",
+   "kanji": "",
+   "reading": "soba",
+   "distractors": "つてとな",
+   "meanings": [
+    "bên cạnh",
+    "near, close",
+    "near, close",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_592",
+   "kana": "もつ",
+   "kanji": "持つ",
+   "reading": "motsu",
+   "distractors": "てとなに",
+   "meanings": [
+    "cầm, mang",
+    "to hold, to carry",
+    "to hold, to carry",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_348",
+   "kana": "たのしい",
+   "kanji": "楽しい",
+   "reading": "tanoshii",
+   "distractors": "さすせそ",
+   "meanings": [
+    "vui vẻ",
+    "enjoyable, fun",
+    "enjoyable, fun",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_543",
+   "kana": "ボタン",
+   "kanji": "",
+   "reading": "botan",
+   "distractors": "ソチツテ",
+   "meanings": [
+    "cái cúc áo",
+    "button",
+    "button",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_625",
+   "kana": "ラジオ",
+   "kanji": "",
+   "reading": "rajio",
+   "distractors": "コサシス",
+   "meanings": [
+    "đài radio",
+    "radio",
+    "radio",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_271",
+   "kana": "じてんしゃ",
+   "kanji": "自転車",
+   "reading": "jitensha",
+   "distractors": "さすせそ",
+   "meanings": [
+    "xe đạp",
+    "bicycle",
+    "bicycle",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_536",
+   "kana": "ぼうし",
+   "kanji": "帽子",
+   "reading": "boushi",
+   "distractors": "きくけこ",
+   "meanings": [
+    "cái mũ",
+    "hat",
+    "hat",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_256",
+   "kana": "ざっし",
+   "kanji": "雑誌",
+   "reading": "zasshi",
+   "distractors": "かきくけ",
+   "meanings": [
+    "tạp chí",
+    "magazine, journal",
+    "magazine, journal",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_176",
+   "kana": "きく",
+   "kanji": "聞く",
+   "reading": "kiku",
+   "distractors": "かけこさ",
+   "meanings": [
+    "nghe, hỏi",
+    "to hear, to listen",
+    "to hear, to listen",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_617",
+   "kana": "よっつ",
+   "kanji": "四つ",
+   "reading": "yottsu",
+   "distractors": "すせそた",
+   "meanings": [
+    "bốn cái",
+    "four things",
+    "four things",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_062",
+   "kana": "いま",
+   "kanji": "今",
+   "reading": "ima",
+   "distractors": "けこさし",
+   "meanings": [
+    "bây giờ",
+    "now",
+    "now",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_642",
+   "kana": "わたし",
+   "kanji": "私",
+   "reading": "watashi",
+   "distractors": "くけこさ",
+   "meanings": [
+    "tôi",
+    "I, myself",
+    "I, myself",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_145",
+   "kana": "かく",
+   "kanji": "書く",
+   "reading": "kaku",
+   "distractors": "さしすせ",
+   "meanings": [
+    "viết",
+    "to write",
+    "to write",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_084",
+   "kana": "えいご",
+   "kanji": "英語",
+   "reading": "eigo",
+   "distractors": "うおかき",
+   "meanings": [
+    "tiếng Anh",
+    "English",
+    "English",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_575",
+   "kana": "みっつ",
+   "kanji": "三つ",
+   "reading": "mittsu",
+   "distractors": "となにぬ",
+   "meanings": [
+    "ba cái",
+    "three things",
+    "three things",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_064",
+   "kana": "いもうと",
+   "kanji": "妹",
+   "reading": "imouto",
+   "distractors": "えおかき",
+   "meanings": [
+    "em gái (mình)",
+    "younger sister",
+    "younger sister",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_292",
+   "kana": "しんぶん",
+   "kanji": "新聞",
+   "reading": "shinbun",
+   "distractors": "てとなに",
+   "meanings": [
+    "báo",
+    "newspaper",
+    "newspaper",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_564",
+   "kana": "まるい",
+   "kanji": "丸い",
+   "reading": "marui",
+   "distractors": "うえおか",
+   "meanings": [
+    "tròn",
+    "round, circular",
+    "round, circular",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_286",
+   "kana": "じょうぶ",
+   "kanji": "丈夫",
+   "reading": "joubu",
+   "distractors": "ちつてと",
+   "meanings": [
+    "chắc chắn, bền",
+    "strong, solid",
+    "strong, solid",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_184",
+   "kana": "きゅう",
+   "kanji": "九",
+   "reading": "kyuu",
+   "distractors": "いえおか",
+   "meanings": [
+    "số chín",
+    "nine",
+    "nine",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_280",
+   "kana": "シャツ",
+   "kanji": "",
+   "reading": "shatsu",
+   "distractors": "ソタチテ",
+   "meanings": [
+    "áo sơ mi",
+    "shirt",
+    "shirt",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_414",
+   "kana": "どちら",
+   "kanji": "",
+   "reading": "dochira",
+   "distractors": "しすせそ",
+   "meanings": [
+    "phía nào",
+    "which",
+    "which",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_608",
+   "kana": "ゆうべ",
+   "kanji": "昨夜",
+   "reading": "yuube",
+   "distractors": "さしすせ",
+   "meanings": [
+    "tối qua",
+    "last night",
+    "last night",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_444",
+   "kana": "ならべる",
+   "kanji": "並べる",
+   "reading": "naraberu",
+   "distractors": "いうえお",
+   "meanings": [
+    "xếp thành hàng",
+    "to put  side by side",
+    "to put  side by side",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_067",
+   "kana": "いる",
+   "kanji": "居る",
+   "reading": "iru",
+   "distractors": "えおかき",
+   "meanings": [
+    "có (người, vật)",
+    "to be, to exist",
+    "to be, to exist",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_478",
+   "kana": "はたらく",
+   "kanji": "働く",
+   "reading": "hataraku",
+   "distractors": "にぬねの",
+   "meanings": [
+    "làm việc",
+    "to work",
+    "to work",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_417",
+   "kana": "どなた",
+   "kanji": "",
+   "reading": "donata",
+   "distractors": "すせそち",
+   "meanings": [
+    "ai (lịch sự)",
+    "who",
+    "who",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_470",
+   "kana": "はし",
+   "kanji": "橋",
+   "reading": "hashi",
+   "distractors": "えおかき",
+   "meanings": [
+    "cây cầu",
+    "bridge",
+    "bridge",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_390",
+   "kana": "では",
+   "kanji": "",
+   "reading": "deha",
+   "distractors": "えおかき",
+   "meanings": [
+    "vậy thì",
+    "then, well",
+    "then, well",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_138",
+   "kana": "かいもの",
+   "kanji": "買い物",
+   "reading": "kaimono",
+   "distractors": "にぬねま",
+   "meanings": [
+    "mua sắm",
+    "shopping",
+    "shopping",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_133",
+   "kana": "おんなのこ",
+   "kanji": "女の子",
+   "reading": "onnanoko",
+   "distractors": "かきくけ",
+   "meanings": [
+    "bé gái",
+    "girl",
+    "girl",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_085",
+   "kana": "ええ",
+   "kanji": "",
+   "reading": "ee",
+   "distractors": "こさしす",
+   "meanings": [
+    "vâng",
+    "yes",
+    "yes",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_645",
+   "kana": "わたる",
+   "kanji": "渡る",
+   "reading": "wataru",
+   "distractors": "けこさし",
+   "meanings": [
+    "băng qua",
+    "to cross over, to go across",
+    "to cross over, to go across",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_178",
+   "kana": "ギター",
+   "kanji": "",
+   "reading": "gitaa",
+   "distractors": "ナニヌネ",
+   "meanings": [
+    "đàn ghi-ta",
+    "guitar",
+    "guitar",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_066",
+   "kana": "いりぐち",
+   "kanji": "入口",
+   "reading": "iriguchi",
+   "distractors": "つてとな",
+   "meanings": [
+    "lối vào",
+    "entrance",
+    "entrance",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_044",
+   "kana": "いかが",
+   "kanji": "",
+   "reading": "ikaga",
+   "distractors": "うえおき",
+   "meanings": [
+    "thế nào",
+    "how, in what way",
+    "how, in what way",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_537",
+   "kana": "ボールペン",
+   "kanji": "",
+   "reading": "boorupen",
+   "distractors": "スセソタ",
+   "meanings": [
+    "bút bi",
+    "ball-point pen",
+    "ball-point pen",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_164",
+   "kana": "からい",
+   "kanji": "辛い",
+   "reading": "karai",
+   "distractors": "うえおき",
+   "meanings": [
+    "cay",
+    "hot and spicy",
+    "hot and spicy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_475",
+   "kana": "バス",
+   "kanji": "",
+   "reading": "basu",
+   "distractors": "トナニヌ",
+   "meanings": [
+    "xe buýt",
+    "bus",
+    "bus",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_026",
+   "kana": "あなた",
+   "kanji": "",
+   "reading": "anata",
+   "distractors": "つてとに",
+   "meanings": [
+    "bạn",
+    "you",
+    "you",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_556",
+   "kana": "まずい",
+   "kanji": "",
+   "reading": "mazui",
+   "distractors": "きくけこ",
+   "meanings": [
+    "dở (đồ ăn)",
+    "terrible, unappetizing",
+    "terrible, unappetizing",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_095",
+   "kana": "おかし",
+   "kanji": "お菓子",
+   "reading": "okashi",
+   "distractors": "にぬねの",
+   "meanings": [
+    "bánh kẹo",
+    "confections, sweets",
+    "confections, sweets",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_319",
+   "kana": "せんたく",
+   "kanji": "洗濯",
+   "reading": "sentaku",
+   "distractors": "きけこさ",
+   "meanings": [
+    "giặt giũ",
+    "washing, laundry",
+    "washing, laundry",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_351",
+   "kana": "たぶん",
+   "kanji": "多分",
+   "reading": "tabun",
+   "distractors": "さしすせ",
+   "meanings": [
+    "có lẽ",
+    "perhaps, probably",
+    "perhaps, probably",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_298",
+   "kana": "すぐに",
+   "kanji": "",
+   "reading": "suguni",
+   "distractors": "なぬねの",
+   "meanings": [
+    "ngay lập tức",
+    "immediately, soon",
+    "immediately, soon",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_491",
+   "kana": "パン",
+   "kanji": "",
+   "reading": "pan",
+   "distractors": "サシスセ",
+   "meanings": [
+    "bánh mì",
+    "bread",
+    "bread",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_148",
+   "kana": "かさ",
+   "kanji": "傘",
+   "reading": "kasa",
+   "distractors": "しすせそ",
+   "meanings": [
+    "cái ô",
+    "umbrella, parasol",
+    "umbrella, parasol",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_255",
+   "kana": "さす",
+   "kanji": "差す",
+   "reading": "sasu",
+   "distractors": "なにぬね",
+   "meanings": [
+    "giương (ô)",
+    "to raise  hands, to raise",
+    "to raise  hands, to raise",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_343",
+   "kana": "タクシー",
+   "kanji": "",
+   "reading": "takushii",
+   "distractors": "ツテトナ",
+   "meanings": [
+    "xe taxi",
+    "taxi",
+    "taxi",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_170",
+   "kana": "かわ",
+   "kanji": "川",
+   "reading": "kawa",
+   "distractors": "えおきく",
+   "meanings": [
+    "con sông",
+    "river",
+    "river",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_116",
+   "kana": "おなか",
+   "kanji": "お腹",
+   "reading": "onaka",
+   "distractors": "くけこさ",
+   "meanings": [
+    "bụng",
+    "stomach",
+    "stomach",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_212",
+   "kana": "くろい",
+   "kanji": "黒い",
+   "reading": "kuroi",
+   "distractors": "となにぬ",
+   "meanings": [
+    "đen",
+    "black",
+    "black",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_117",
+   "kana": "おなじ",
+   "kanji": "同じ",
+   "reading": "onaji",
+   "distractors": "せそたち",
+   "meanings": [
+    "giống nhau",
+    "same, identical",
+    "same, identical",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_357",
+   "kana": "たんじょうび",
+   "kanji": "誕生日",
+   "reading": "tanjoubi",
+   "distractors": "せそちつ",
+   "meanings": [
+    "sinh nhật",
+    "birthday",
+    "birthday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_113",
+   "kana": "おととい",
+   "kanji": "一昨日",
+   "reading": "ototoi",
+   "distractors": "きくけこ",
+   "meanings": [
+    "hôm kia",
+    "the day before yesterday",
+    "the day before yesterday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_107",
+   "kana": "おちゃ",
+   "kanji": "お茶",
+   "reading": "ocha",
+   "distractors": "うえかき",
+   "meanings": [
+    "trà xanh",
+    "tea",
+    "tea",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_474",
+   "kana": "はしる",
+   "kanji": "走る",
+   "reading": "hashiru",
+   "distractors": "すせそた",
+   "meanings": [
+    "chạy",
+    "to run",
+    "to run",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_449",
+   "kana": "にちようび",
+   "kanji": "日曜日",
+   "reading": "nichiyoubi",
+   "distractors": "てとなぬ",
+   "meanings": [
+    "Chủ nhật",
+    "Sunday",
+    "Sunday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_609",
+   "kana": "ゆうめい",
+   "kanji": "有名",
+   "reading": "yuumei",
+   "distractors": "てとなに",
+   "meanings": [
+    "nổi tiếng",
+    "famous",
+    "famous",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_235",
+   "kana": "こっち",
+   "kanji": "",
+   "reading": "kotchi",
+   "distractors": "なにぬね",
+   "meanings": [
+    "phía này",
+    "this person",
+    "this person",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_583",
+   "kana": "むこう",
+   "kanji": "向こう",
+   "reading": "mukou",
+   "distractors": "ちつてと",
+   "meanings": [
+    "phía bên kia",
+    "beyond, over there",
+    "beyond, over there",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_411",
+   "kana": "ところ",
+   "kanji": "所",
+   "reading": "tokoro",
+   "distractors": "しすせそ",
+   "meanings": [
+    "nơi, chỗ",
+    "place",
+    "place",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_477",
+   "kana": "はたち",
+   "kanji": "二十歳",
+   "reading": "hatachi",
+   "distractors": "すせそつ",
+   "meanings": [
+    "20 tuổi",
+    "20 years old",
+    "20 years old",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_383",
+   "kana": "テープ",
+   "kanji": "",
+   "reading": "teepu",
+   "distractors": "ソタチツ",
+   "meanings": [
+    "băng dính",
+    "tape",
+    "tape",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_197",
+   "kana": "くすり",
+   "kanji": "薬",
+   "reading": "kusuri",
+   "distractors": "そたちつ",
+   "meanings": [
+    "thuốc",
+    "medicine",
+    "medicine",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_578",
+   "kana": "みなみ",
+   "kanji": "南",
+   "reading": "minami",
+   "distractors": "とにぬね",
+   "meanings": [
+    "phía nam",
+    "South",
+    "South",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_097",
+   "kana": "おきる",
+   "kanji": "起きる",
+   "reading": "okiru",
+   "distractors": "そたちつ",
+   "meanings": [
+    "thức dậy",
+    "to get up",
+    "to get up",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_249",
+   "kana": "さあ",
+   "kanji": "",
+   "reading": "saa",
+   "distractors": "てとなに",
+   "meanings": [
+    "nào",
+    "come now, well",
+    "come now, well",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_297",
+   "kana": "すくない",
+   "kanji": "少ない",
+   "reading": "sukunai",
+   "distractors": "たちつて",
+   "meanings": [
+    "ít",
+    "a little",
+    "a little",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_102",
+   "kana": "おじさん",
+   "kanji": "伯父",
+   "reading": "ojisan",
+   "distractors": "けこしす",
+   "meanings": [
+    "chú, bác",
+    "uncle, middle-aged man",
+    "uncle, middle-aged man",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_109",
+   "kana": "おとうさん",
+   "kanji": "お父さん",
+   "reading": "otousan",
+   "distractors": "なにぬね",
+   "meanings": [
+    "bố",
+    "father",
+    "father",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_206",
+   "kana": "くらい",
+   "kanji": "暗い",
+   "reading": "kurai",
+   "distractors": "つてとな",
+   "meanings": [
+    "tối",
+    "dark, gloomy",
+    "dark, gloomy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_092",
+   "kana": "おおきな",
+   "kanji": "大きな",
+   "reading": "ookina",
+   "distractors": "とにぬね",
+   "meanings": [
+    "to lớn",
+    "big",
+    "big",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_552",
+   "kana": "まいねん",
+   "kanji": "毎年",
+   "reading": "mainen",
+   "distractors": "てとなに",
+   "meanings": [
+    "mỗi năm",
+    "every year, yearly",
+    "every year, yearly",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_193",
+   "kana": "きれい",
+   "kanji": "綺麗",
+   "reading": "kirei",
+   "distractors": "かくけこ",
+   "meanings": [
+    "đẹp, sạch",
+    "pretty, clean",
+    "pretty, clean",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_386",
+   "kana": "てがみ",
+   "kanji": "手紙",
+   "reading": "tegami",
+   "distractors": "たちつと",
+   "meanings": [
+    "bức thư",
+    "letter",
+    "letter",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_108",
+   "kana": "おてあらい",
+   "kanji": "お手洗い",
+   "reading": "otearai",
+   "distractors": "すせそた",
+   "meanings": [
+    "nhà vệ sinh",
+    "toilet, restroom",
+    "toilet, restroom",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_273",
+   "kana": "しぬ",
+   "kanji": "死ぬ",
+   "reading": "shinu",
+   "distractors": "おかきく",
+   "meanings": [
+    "chết",
+    "to die",
+    "to die",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_083",
+   "kana": "えいがかん",
+   "kanji": "映画館",
+   "reading": "eigakan",
+   "distractors": "つてとな",
+   "meanings": [
+    "rạp chiếu phim",
+    "movie theater, cinema",
+    "movie theater, cinema",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_447",
+   "kana": "にく",
+   "kanji": "肉",
+   "reading": "niku",
+   "distractors": "うえおか",
+   "meanings": [
+    "thịt",
+    "meat",
+    "meat",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_365",
+   "kana": "ちず",
+   "kanji": "地図",
+   "reading": "chizu",
+   "distractors": "けこさし",
+   "meanings": [
+    "bản đồ",
+    "a map",
+    "a map",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_394",
+   "kana": "テレビ",
+   "kanji": "",
+   "reading": "terebi",
+   "distractors": "シスセソ",
+   "meanings": [
+    "ti vi",
+    "television, TV",
+    "television, TV",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_213",
+   "kana": "けいかん",
+   "kanji": "警官",
+   "reading": "keikan",
+   "distractors": "きくこさ",
+   "meanings": [
+    "cảnh sát",
+    "police officer",
+    "police officer",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_522",
+   "kana": "ふとい",
+   "kanji": "太い",
+   "reading": "futoi",
+   "distractors": "けこさし",
+   "meanings": [
+    "béo, dày",
+    "fat, thick",
+    "fat, thick",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_065",
+   "kana": "いや",
+   "kanji": "嫌",
+   "reading": "iya",
+   "distractors": "こさしす",
+   "meanings": [
+    "ghét, khó chịu",
+    "disagreeable, detestable",
+    "disagreeable, detestable",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_604",
+   "kana": "やま",
+   "kanji": "山",
+   "reading": "yama",
+   "distractors": "いうえお",
+   "meanings": [
+    "núi",
+    "mountain",
+    "mountain",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_594",
+   "kana": "もの",
+   "kanji": "物",
+   "reading": "mono",
+   "distractors": "しすせそ",
+   "meanings": [
+    "đồ vật",
+    "thing",
+    "thing",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_500",
+   "kana": "ひだり",
+   "kanji": "左",
+   "reading": "hidari",
+   "distractors": "せそたち",
+   "meanings": [
+    "bên trái",
+    "left hand side",
+    "left hand side",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_521",
+   "kana": "ふつか",
+   "kanji": "二日",
+   "reading": "futsuka",
+   "distractors": "あいうえ",
+   "meanings": [
+    "ngày mùng 2",
+    "two days",
+    "two days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_618",
+   "kana": "よぶ",
+   "kanji": "呼ぶ",
+   "reading": "yobu",
+   "distractors": "となにぬ",
+   "meanings": [
+    "gọi",
+    "to call",
+    "to call",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_574",
+   "kana": "みっか",
+   "kanji": "三日",
+   "reading": "mikka",
+   "distractors": "すせそた",
+   "meanings": [
+    "ngày mùng 3",
+    "three days",
+    "three days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_337",
+   "kana": "だいすき",
+   "kanji": "大好き",
+   "reading": "daisuki",
+   "distractors": "たちつて",
+   "meanings": [
+    "rất thích",
+    "very like-able",
+    "very like-able",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_141",
+   "kana": "かえる",
+   "kanji": "帰る",
+   "reading": "kaeru",
+   "distractors": "あいうお",
+   "meanings": [
+    "về nhà",
+    "to go back, to go home",
+    "to go back, to go home",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_226",
+   "kana": "コート",
+   "kanji": "",
+   "reading": "kooto",
+   "distractors": "チツテナ",
+   "meanings": [
+    "áo khoác dài",
+    "coat",
+    "coat",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_397",
+   "kana": "でんしゃ",
+   "kanji": "電車",
+   "reading": "densha",
+   "distractors": "せそたち",
+   "meanings": [
+    "tàu điện",
+    "electric train",
+    "electric train",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_593",
+   "kana": "もっと",
+   "kanji": "",
+   "reading": "motto",
+   "distractors": "おかきく",
+   "meanings": [
+    "hơn nữa",
+    "more",
+    "more",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_090",
+   "kana": "おおい",
+   "kanji": "多い",
+   "reading": "ooi",
+   "distractors": "かきくけ",
+   "meanings": [
+    "nhiều",
+    "many",
+    "many",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_080",
+   "kana": "うるさい",
+   "kanji": "",
+   "reading": "urusai",
+   "distractors": "ちつてと",
+   "meanings": [
+    "ồn ào",
+    "noisy",
+    "noisy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_195",
+   "kana": "ぎんこう",
+   "kanji": "銀行",
+   "reading": "ginkou",
+   "distractors": "なにぬね",
+   "meanings": [
+    "ngân hàng",
+    "bank",
+    "bank",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_638",
+   "kana": "ワイシャツ",
+   "kanji": "",
+   "reading": "waishatsu",
+   "distractors": "ヌネノマ",
+   "meanings": [
+    "áo sơ mi trắng",
+    "shirt, business shirt",
+    "shirt, business shirt",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_061",
+   "kana": "いぬ",
+   "kanji": "犬",
+   "reading": "inu",
+   "distractors": "あうえお",
+   "meanings": [
+    "con chó",
+    "dog",
+    "dog",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_413",
+   "kana": "としょかん",
+   "kanji": "図書館",
+   "reading": "toshokan",
+   "distractors": "おきくけ",
+   "meanings": [
+    "thư viện",
+    "library",
+    "library",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_191",
+   "kana": "きらい",
+   "kanji": "嫌い",
+   "reading": "kirai",
+   "distractors": "すせそた",
+   "meanings": [
+    "ghét",
+    "dislike",
+    "dislike",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_448",
+   "kana": "にし",
+   "kanji": "西",
+   "reading": "nishi",
+   "distractors": "こさすせ",
+   "meanings": [
+    "phía tây",
+    "west",
+    "west",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_075",
+   "kana": "うたう",
+   "kanji": "歌う",
+   "reading": "utau",
+   "distractors": "なにぬね",
+   "meanings": [
+    "hát",
+    "to sing",
+    "to sing",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_453",
+   "kana": "ぬぐ",
+   "kanji": "脱ぐ",
+   "reading": "nugu",
+   "distractors": "おかきく",
+   "meanings": [
+    "cởi (quần áo)",
+    "to take off",
+    "to take off",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_399",
+   "kana": "ドア",
+   "kanji": "",
+   "reading": "doa",
+   "distractors": "クケコサ",
+   "meanings": [
+    "cửa",
+    "door",
+    "door",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_363",
+   "kana": "ちかく",
+   "kanji": "近く",
+   "reading": "chikaku",
+   "distractors": "つてとな",
+   "meanings": [
+    "gần đây",
+    "nearby",
+    "nearby",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_626",
+   "kana": "ラジオカセ",
+   "kanji": "",
+   "reading": "rajiokase",
+   "distractors": "テトナニ",
+   "meanings": [
+    "đài cát-xét",
+    "radio cassette player",
+    "radio cassette player",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_479",
+   "kana": "はち",
+   "kanji": "八",
+   "reading": "hachi",
+   "distractors": "きくけこ",
+   "meanings": [
+    "số tám",
+    "eight",
+    "eight",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_222",
+   "kana": "こうさてん",
+   "kanji": "交差点",
+   "reading": "kousaten",
+   "distractors": "けしすせ",
+   "meanings": [
+    "ngã tư",
+    "intersection",
+    "intersection",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_346",
+   "kana": "たて",
+   "kanji": "",
+   "reading": "tate",
+   "distractors": "ちつとな",
+   "meanings": [
+    "chiều dọc",
+    "length, height",
+    "length, height",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_111",
+   "kana": "おとこ",
+   "kanji": "男",
+   "reading": "otoko",
+   "distractors": "すせそた",
+   "meanings": [
+    "đàn ông",
+    "man, male",
+    "man, male",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_424",
+   "kana": "とり",
+   "kanji": "鳥",
+   "reading": "tori",
+   "distractors": "いうえお",
+   "meanings": [
+    "con chim",
+    "chicken",
+    "chicken",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_503",
+   "kana": "ひとつき",
+   "kanji": "一月",
+   "reading": "hitotsuki",
+   "distractors": "たちてな",
+   "meanings": [
+    "một tháng",
+    "one month",
+    "one month",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_627",
+   "kana": "りっぱ",
+   "kanji": "",
+   "reading": "rippa",
+   "distractors": "うえおか",
+   "meanings": [
+    "tuyệt vời",
+    "splendid, fine",
+    "splendid, fine",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_296",
+   "kana": "すき",
+   "kanji": "好き",
+   "reading": "suki",
+   "distractors": "かくけこ",
+   "meanings": [
+    "thích",
+    "liking, fondness",
+    "liking, fondness",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_060",
+   "kana": "いつも",
+   "kanji": "",
+   "reading": "itsumo",
+   "distractors": "そたちて",
+   "meanings": [
+    "luôn luôn",
+    "always, usually",
+    "always, usually",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_600",
+   "kana": "やすい",
+   "kanji": "安い",
+   "reading": "yasui",
+   "distractors": "たちつて",
+   "meanings": [
+    "rẻ",
+    "inexpensive",
+    "inexpensive",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_407",
+   "kana": "とおか",
+   "kanji": "十日",
+   "reading": "tooka",
+   "distractors": "うえきく",
+   "meanings": [
+    "ngày mùng 10",
+    "ten days",
+    "ten days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_461",
+   "kana": "のむ",
+   "kanji": "飲む",
+   "reading": "nomu",
+   "distractors": "あいうえ",
+   "meanings": [
+    "uống",
+    "to drink",
+    "to drink",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_524",
+   "kana": "ふる",
+   "kanji": "降る",
+   "reading": "furu",
+   "distractors": "いうえお",
+   "meanings": [
+    "rơi (mưa, tuyết)",
+    "to precipitate, to fall",
+    "to precipitate, to fall",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_379",
+   "kana": "つとめる",
+   "kanji": "勤める",
+   "reading": "tsutomeru",
+   "distractors": "きくけこ",
+   "meanings": [
+    "làm việc (cho)",
+    "to work",
+    "to work",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_545",
+   "kana": "ほん",
+   "kanji": "本",
+   "reading": "hon",
+   "distractors": "けこさし",
+   "meanings": [
+    "quyển sách",
+    "book",
+    "book",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_135",
+   "kana": "がいこくじん",
+   "kanji": "外国人",
+   "reading": "gaikokujin",
+   "distractors": "にぬねの",
+   "meanings": [
+    "người nước ngoài",
+    "foreigner",
+    "foreigner",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_198",
+   "kana": "ください",
+   "kanji": "下さい",
+   "reading": "kudasai",
+   "distractors": "ぬねのま",
+   "meanings": [
+    "xin hãy",
+    "please do for me",
+    "please do for me",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_590",
+   "kana": "もくようび",
+   "kanji": "木曜日",
+   "reading": "mokuyoubi",
+   "distractors": "おかきけ",
+   "meanings": [
+    "thứ Năm",
+    "Thursday",
+    "Thursday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_450",
+   "kana": "にもつ",
+   "kanji": "荷物",
+   "reading": "nimotsu",
+   "distractors": "えおかき",
+   "meanings": [
+    "hành lý",
+    "luggage",
+    "luggage",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_152",
+   "kana": "かぞく",
+   "kanji": "家族",
+   "reading": "kazoku",
+   "distractors": "となにぬ",
+   "meanings": [
+    "gia đình",
+    "family, members of a family",
+    "family, members of a family",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_408",
+   "kana": "ときどき",
+   "kanji": "時々",
+   "reading": "tokidoki",
+   "distractors": "さしすせ",
+   "meanings": [
+    "thỉnh thoảng",
+    "sometimes",
+    "sometimes",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_505",
+   "kana": "ひま",
+   "kanji": "暇",
+   "reading": "hima",
+   "distractors": "けこさし",
+   "meanings": [
+    "rảnh rỗi",
+    "free time, leisure",
+    "free time, leisure",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_279",
+   "kana": "しゃしん",
+   "kanji": "写真",
+   "reading": "shashin",
+   "distractors": "きくけこ",
+   "meanings": [
+    "bức ảnh",
+    "a picture",
+    "a picture",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_158",
+   "kana": "かばん",
+   "kanji": "",
+   "reading": "kaban",
+   "distractors": "なにぬね",
+   "meanings": [
+    "cặp sách",
+    "bag, basket",
+    "bag, basket",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_613",
+   "kana": "ようふく",
+   "kanji": "洋服",
+   "reading": "youfuku",
+   "distractors": "かきけこ",
+   "meanings": [
+    "quần áo Âu",
+    "Western-style clothes",
+    "Western-style clothes",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_341",
+   "kana": "たかい",
+   "kanji": "高い",
+   "reading": "takai",
+   "distractors": "あうえお",
+   "meanings": [
+    "cao, đắt",
+    "tall, high",
+    "tall, high",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_580",
+   "kana": "みる",
+   "kanji": "見る",
+   "reading": "miru",
+   "distractors": "せそたち",
+   "meanings": [
+    "nhìn, xem",
+    "to see, to look",
+    "to see, to look",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_534",
+   "kana": "べんきょう",
+   "kanji": "勉強",
+   "reading": "benkyou",
+   "distractors": "せそたち",
+   "meanings": [
+    "học tập",
+    "study",
+    "study",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_342",
+   "kana": "たくさん",
+   "kanji": "沢山",
+   "reading": "takusan",
+   "distractors": "けこしす",
+   "meanings": [
+    "nhiều",
+    "many, much",
+    "many, much",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_531",
+   "kana": "へや",
+   "kanji": "部屋",
+   "reading": "heya",
+   "distractors": "さしすせ",
+   "meanings": [
+    "căn phòng",
+    "a room",
+    "a room",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_149",
+   "kana": "かす",
+   "kanji": "貸す",
+   "reading": "kasu",
+   "distractors": "てとなに",
+   "meanings": [
+    "cho mượn",
+    "to lend",
+    "to lend",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_039",
+   "kana": "あれ",
+   "kanji": "",
+   "reading": "are",
+   "distractors": "くけこさ",
+   "meanings": [
+    "cái kia",
+    "that one",
+    "that one",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_374",
+   "kana": "つぎ",
+   "kanji": "次",
+   "reading": "tsugi",
+   "distractors": "しすせそ",
+   "meanings": [
+    "tiếp theo",
+    "next",
+    "next",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_427",
+   "kana": "どれ",
+   "kanji": "",
+   "reading": "dore",
+   "distractors": "うえおか",
+   "meanings": [
+    "cái nào",
+    "which one",
+    "which one",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_151",
+   "kana": "かた",
+   "kanji": "方",
+   "reading": "kata",
+   "distractors": "しすせそ",
+   "meanings": [
+    "vị (người)",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_177",
+   "kana": "きた",
+   "kanji": "北",
+   "reading": "kita",
+   "distractors": "せそちつ",
+   "meanings": [
+    "phía bắc",
+    "north",
+    "north",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_441",
+   "kana": "なまえ",
+   "kanji": "名前",
+   "reading": "namae",
+   "distractors": "あいうお",
+   "meanings": [
+    "tên",
+    "name",
+    "name",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_584",
+   "kana": "むずかしい",
+   "kanji": "難しい",
+   "reading": "muzukashii",
+   "distractors": "うえおき",
+   "meanings": [
+    "khó",
+    "difficult",
+    "difficult",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_046",
+   "kana": "いくつ",
+   "kanji": "",
+   "reading": "ikutsu",
+   "distractors": "てとなに",
+   "meanings": [
+    "bao nhiêu cái",
+    "how many, how old",
+    "how many, how old",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_142",
+   "kana": "かお",
+   "kanji": "顔",
+   "reading": "kao",
+   "distractors": "こさしす",
+   "meanings": [
+    "khuôn mặt",
+    "face",
+    "face",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_629",
+   "kana": "りょうり",
+   "kanji": "料理",
+   "reading": "ryouri",
+   "distractors": "つてとな",
+   "meanings": [
+    "nấu ăn, món ăn",
+    "cooking",
+    "cooking",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_001",
+   "kana": "ああ",
+   "kanji": "",
+   "reading": "aa",
+   "distractors": "いうえお",
+   "meanings": [
+    "a, ồ",
+    "Ah!, Oh!",
+    "Ah!, Oh!",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_153",
+   "kana": "かたかな",
+   "kanji": "片仮名",
+   "reading": "katakana",
+   "distractors": "おきくけ",
+   "meanings": [
+    "chữ katakana",
+    "katakana",
+    "katakana",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_353",
+   "kana": "たべる",
+   "kanji": "食べる",
+   "reading": "taberu",
+   "distractors": "おかきく",
+   "meanings": [
+    "ăn",
+    "to eat",
+    "to eat",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_160",
+   "kana": "かぶる",
+   "kanji": "",
+   "reading": "kaburu",
+   "distractors": "そたちつ",
+   "meanings": [
+    "đội (mũ)",
+    "to wear, to put on",
+    "to wear, to put on",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_404",
+   "kana": "どうぶつ",
+   "kanji": "動物",
+   "reading": "doubutsu",
+   "distractors": "いえおか",
+   "meanings": [
+    "động vật",
+    "animal",
+    "animal",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_565",
+   "kana": "まん",
+   "kanji": "万",
+   "reading": "man",
+   "distractors": "けこさし",
+   "meanings": [
+    "mười nghìn",
+    "ten thousand",
+    "ten thousand",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_262",
+   "kana": "しお",
+   "kanji": "塩",
+   "reading": "shio",
+   "distractors": "けこさす",
+   "meanings": [
+    "muối",
+    "salt",
+    "salt",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_539",
+   "kana": "ポケット",
+   "kanji": "",
+   "reading": "poketto",
+   "distractors": "キクコサ",
+   "meanings": [
+    "túi áo",
+    "pocket",
+    "pocket",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_460",
+   "kana": "のみもの",
+   "kanji": "飲み物",
+   "reading": "nomimono",
+   "distractors": "せそたち",
+   "meanings": [
+    "đồ uống",
+    "drink, beverage",
+    "drink, beverage",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_606",
+   "kana": "ゆうがた",
+   "kanji": "夕方",
+   "reading": "yuugata",
+   "distractors": "つてとな",
+   "meanings": [
+    "chiều tối",
+    "late afternoon, evening",
+    "late afternoon, evening",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_472",
+   "kana": "はじめ",
+   "kanji": "初め",
+   "reading": "hajime",
+   "distractors": "つてとな",
+   "meanings": [
+    "lúc đầu",
+    "beginning, start",
+    "beginning, start",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_035",
+   "kana": "あめ",
+   "kanji": "雨",
+   "reading": "ame",
+   "distractors": "となにぬ",
+   "meanings": [
+    "mưa",
+    "rain",
+    "rain",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_260",
+   "kana": "さん",
+   "kanji": "三",
+   "reading": "san",
+   "distractors": "そたちつ",
+   "meanings": [
+    "số ba",
+    "three",
+    "three",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_603",
+   "kana": "やっつ",
+   "kanji": "八つ",
+   "reading": "yattsu",
+   "distractors": "そたちて",
+   "meanings": [
+    "tám cái",
+    "eight things",
+    "eight things",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_263",
+   "kana": "しかし",
+   "kanji": "",
+   "reading": "shikashi",
+   "distractors": "ちつてと",
+   "meanings": [
+    "tuy nhiên",
+    "however",
+    "however",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_401",
+   "kana": "どう",
+   "kanji": "",
+   "reading": "dou",
+   "distractors": "あいえお",
+   "meanings": [
+    "thế nào",
+    "how, in what way",
+    "how, in what way",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_384",
+   "kana": "テーブル",
+   "kanji": "",
+   "reading": "teeburu",
+   "distractors": "イウエオ",
+   "meanings": [
+    "cái bàn",
+    "table",
+    "table",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_188",
+   "kana": "きょうしつ",
+   "kanji": "教室",
+   "reading": "kyoushitsu",
+   "distractors": "すせそた",
+   "meanings": [
+    "lớp học",
+    "classroom",
+    "classroom",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_103",
+   "kana": "おじいさん",
+   "kanji": "",
+   "reading": "ojiisan",
+   "distractors": "つてとな",
+   "meanings": [
+    "ông",
+    "grandfather",
+    "grandfather",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_636",
+   "kana": "ろうか",
+   "kanji": "廊下",
+   "reading": "rouka",
+   "distractors": "くけこさ",
+   "meanings": [
+    "hành lang",
+    "corridor",
+    "corridor",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_467",
+   "kana": "はがき",
+   "kanji": "葉書",
+   "reading": "hagaki",
+   "distractors": "うえおか",
+   "meanings": [
+    "bưu thiếp",
+    "postcard",
+    "postcard",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_123",
+   "kana": "おべんとう",
+   "kanji": "お弁当",
+   "reading": "obentou",
+   "distractors": "ちつてな",
+   "meanings": [
+    "cơm hộp",
+    "a boxed lunch",
+    "a boxed lunch",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_106",
+   "kana": "おそい",
+   "kanji": "遅い",
+   "reading": "osoi",
+   "distractors": "てとなに",
+   "meanings": [
+    "chậm, muộn",
+    "slow",
+    "slow",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_596",
+   "kana": "もんだい",
+   "kanji": "問題",
+   "reading": "mondai",
+   "distractors": "きくけこ",
+   "meanings": [
+    "vấn đề",
+    "a problem",
+    "a problem",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_391",
+   "kana": "デパート",
+   "kanji": "",
+   "reading": "depaato",
+   "distractors": "サシスセ",
+   "meanings": [
+    "cửa hàng bách hóa",
+    "department store",
+    "department store",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_615",
+   "kana": "よこ",
+   "kanji": "横",
+   "reading": "yoko",
+   "distractors": "となにぬ",
+   "meanings": [
+    "bên cạnh, chiều ngang",
+    "beside",
+    "beside",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_302",
+   "kana": "スプーン",
+   "kanji": "",
+   "reading": "supuun",
+   "distractors": "クケコサ",
+   "meanings": [
+    "cái thìa",
+    "spoon",
+    "spoon",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_332",
+   "kana": "それから",
+   "kanji": "",
+   "reading": "sorekara",
+   "distractors": "となにぬ",
+   "meanings": [
+    "sau đó",
+    "and then, after that",
+    "and then, after that",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_002",
+   "kana": "あう",
+   "kanji": "会う",
+   "reading": "au",
+   "distractors": "こさしす",
+   "meanings": [
+    "gặp",
+    "to meet, to see",
+    "to meet, to see",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_192",
+   "kana": "きる",
+   "kanji": "切る",
+   "reading": "kiru",
+   "distractors": "てとなに",
+   "meanings": [
+    "cắt",
+    "to cut",
+    "to cut",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_486",
+   "kana": "はる",
+   "kanji": "春",
+   "reading": "haru",
+   "distractors": "たちつて",
+   "meanings": [
+    "mùa xuân",
+    "spring",
+    "spring",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_010",
+   "kana": "あける",
+   "kanji": "開ける",
+   "reading": "akeru",
+   "distractors": "おかきく",
+   "meanings": [
+    "mở",
+    "to open",
+    "to open",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_118",
+   "kana": "おにいさん",
+   "kanji": "お兄さん",
+   "reading": "oniisan",
+   "distractors": "ねのまみ",
+   "meanings": [
+    "anh trai",
+    "older brother",
+    "older brother",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_266",
+   "kana": "じしょ",
+   "kanji": "辞書",
+   "reading": "jisho",
+   "distractors": "ちつてと",
+   "meanings": [
+    "từ điển",
+    "dictionary",
+    "dictionary",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_490",
+   "kana": "ばん",
+   "kanji": "晩",
+   "reading": "ban",
+   "distractors": "えおかき",
+   "meanings": [
+    "buổi tối",
+    "evening",
+    "evening",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_132",
+   "kana": "おんな",
+   "kanji": "女",
+   "reading": "onna",
+   "distractors": "てとにぬ",
+   "meanings": [
+    "phụ nữ",
+    "woman, female",
+    "woman, female",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_056",
+   "kana": "いつ",
+   "kanji": "",
+   "reading": "itsu",
+   "distractors": "きくけこ",
+   "meanings": [
+    "khi nào",
+    "when",
+    "when",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_209",
+   "kana": "くる",
+   "kanji": "来る",
+   "reading": "kuru",
+   "distractors": "つてとな",
+   "meanings": [
+    "đến",
+    "to come",
+    "to come",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_323",
+   "kana": "そうして",
+   "kanji": "",
+   "reading": "soushite",
+   "distractors": "つとなに",
+   "meanings": [
+    "và rồi",
+    "and, like that",
+    "and, like that",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_088",
+   "kana": "えんぴつ",
+   "kanji": "鉛筆",
+   "reading": "enpitsu",
+   "distractors": "さしすせ",
+   "meanings": [
+    "bút chì",
+    "pencil",
+    "pencil",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_285",
+   "kana": "じょうず",
+   "kanji": "上手",
+   "reading": "jouzu",
+   "distractors": "こさしす",
+   "meanings": [
+    "giỏi",
+    "be good at, skillful",
+    "be good at, skillful",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_268",
+   "kana": "した",
+   "kanji": "下",
+   "reading": "shita",
+   "distractors": "こさすせ",
+   "meanings": [
+    "bên dưới",
+    "under, below",
+    "under, below",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_403",
+   "kana": "どうぞ",
+   "kanji": "",
+   "reading": "douzo",
+   "distractors": "たちつて",
+   "meanings": [
+    "xin mời",
+    "please, kindly",
+    "please, kindly",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_563",
+   "kana": "まど",
+   "kanji": "窓",
+   "reading": "mado",
+   "distractors": "そたちつ",
+   "meanings": [
+    "cửa sổ",
+    "window",
+    "window",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_551",
+   "kana": "まいにち",
+   "kanji": "毎日",
+   "reading": "mainichi",
+   "distractors": "しすせそ",
+   "meanings": [
+    "mỗi ngày",
+    "every day",
+    "every day",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_168",
+   "kana": "カレー",
+   "kanji": "",
+   "reading": "karee",
+   "distractors": "サシスセ",
+   "meanings": [
+    "cà ri",
+    "curry",
+    "curry",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_069",
+   "kana": "いろ",
+   "kanji": "色",
+   "reading": "iro",
+   "distractors": "つてとな",
+   "meanings": [
+    "màu sắc",
+    "color",
+    "color",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_530",
+   "kana": "ペット",
+   "kanji": "",
+   "reading": "petto",
+   "distractors": "エオカキ",
+   "meanings": [
+    "thú cưng",
+    "pet",
+    "pet",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_316",
+   "kana": "せんげつ",
+   "kanji": "先月",
+   "reading": "sengetsu",
+   "distractors": "かきくけ",
+   "meanings": [
+    "tháng trước",
+    "last month",
+    "last month",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_393",
+   "kana": "でる",
+   "kanji": "出る",
+   "reading": "deru",
+   "distractors": "おかきく",
+   "meanings": [
+    "ra, xuất hiện",
+    "to appear, to leave",
+    "to appear, to leave",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_119",
+   "kana": "おねえさん",
+   "kanji": "お姉さん",
+   "reading": "oneesan",
+   "distractors": "けこしす",
+   "meanings": [
+    "chị gái",
+    "older sister",
+    "older sister",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_597",
+   "kana": "やおや",
+   "kanji": "八百屋",
+   "reading": "yaoya",
+   "distractors": "せそたち",
+   "meanings": [
+    "cửa hàng rau",
+    "greengrocer",
+    "greengrocer",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_607",
+   "kana": "ゆうはん",
+   "kanji": "夕飯",
+   "reading": "yuuhan",
+   "distractors": "えおかき",
+   "meanings": [
+    "bữa tối",
+    "dinner, supper",
+    "dinner, supper",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_052",
+   "kana": "いたい",
+   "kanji": "痛い",
+   "reading": "itai",
+   "distractors": "となにぬ",
+   "meanings": [
+    "đau",
+    "hurt",
+    "hurt",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_370",
+   "kana": "ちょっと",
+   "kanji": "",
+   "reading": "chotto",
+   "distractors": "えおかき",
+   "meanings": [
+    "một chút",
+    "a little, somewhat",
+    "a little, somewhat",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_591",
+   "kana": "もしもし",
+   "kanji": "",
+   "reading": "moshimoshi",
+   "distractors": "さすせそ",
+   "meanings": [
+    "a lô",
+    "Hello?",
+    "Hello?",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_301",
+   "kana": "ストーブ",
+   "kanji": "",
+   "reading": "sutoobu",
+   "distractors": "アイウエ",
+   "meanings": [
+    "lò sưởi",
+    "heater",
+    "heater",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_435",
+   "kana": "なぜ",
+   "kanji": "",
+   "reading": "naze",
+   "distractors": "てとにぬ",
+   "meanings": [
+    "tại sao",
+    "why",
+    "why",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_644",
+   "kana": "わたす",
+   "kanji": "渡す",
+   "reading": "watasu",
+   "distractors": "いうえお",
+   "meanings": [
+    "đưa, trao",
+    "to hand  over",
+    "to hand  over",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_234",
+   "kana": "こちら",
+   "kanji": "",
+   "reading": "kochira",
+   "distractors": "すせそた",
+   "meanings": [
+    "phía này (lịch sự)",
+    "this person",
+    "this person",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_338",
+   "kana": "たいせつ",
+   "kanji": "大切",
+   "reading": "taisetsu",
+   "distractors": "ねのまみ",
+   "meanings": [
+    "quan trọng",
+    "important",
+    "important",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_571",
+   "kana": "みせ",
+   "kanji": "店",
+   "reading": "mise",
+   "distractors": "さしすそ",
+   "meanings": [
+    "cửa hàng",
+    "store, shop",
+    "store, shop",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_314",
+   "kana": "ゼロ",
+   "kanji": "",
+   "reading": "zero",
+   "distractors": "シスセソ",
+   "meanings": [
+    "số không",
+    "zero",
+    "zero",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_290",
+   "kana": "しろ",
+   "kanji": "白",
+   "reading": "shiro",
+   "distractors": "えおかき",
+   "meanings": [
+    "màu trắng",
+    "white",
+    "white",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_621",
+   "kana": "よわい",
+   "kanji": "弱い",
+   "reading": "yowai",
+   "distractors": "あうえお",
+   "meanings": [
+    "yếu",
+    "weak",
+    "weak",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_321",
+   "kana": "そう",
+   "kanji": "",
+   "reading": "sou",
+   "distractors": "あいえお",
+   "meanings": [
+    "vâng, đúng vậy",
+    "yes",
+    "yes",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_051",
+   "kana": "いそがしい",
+   "kanji": "忙しい",
+   "reading": "isogashii",
+   "distractors": "すせたち",
+   "meanings": [
+    "bận rộn",
+    "busy",
+    "busy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_438",
+   "kana": "ななつ",
+   "kanji": "七つ",
+   "reading": "nanatsu",
+   "distractors": "にぬねの",
+   "meanings": [
+    "bảy cái",
+    "seven things",
+    "seven things",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_396",
+   "kana": "でんき",
+   "kanji": "電気",
+   "reading": "denki",
+   "distractors": "かくけこ",
+   "meanings": [
+    "điện, đèn",
+    "electricity, light",
+    "electricity, light",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_272",
+   "kana": "じどうしゃ",
+   "kanji": "自動車",
+   "reading": "jidousha",
+   "distractors": "となにぬ",
+   "meanings": [
+    "xe hơi",
+    "automobile",
+    "automobile",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_303",
+   "kana": "スポーツ",
+   "kanji": "",
+   "reading": "supootsu",
+   "distractors": "タチテト",
+   "meanings": [
+    "thể thao",
+    "sport",
+    "sport",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_242",
+   "kana": "コピーする",
+   "kanji": "",
+   "reading": "kopiisuru",
+   "distractors": "クケサシ",
+   "meanings": [
+    "sao chép",
+    "to copy",
+    "to copy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_136",
+   "kana": "かいしゃ",
+   "kanji": "会社",
+   "reading": "kaisha",
+   "distractors": "くけこさ",
+   "meanings": [
+    "công ty",
+    "company, corporation",
+    "company, corporation",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_068",
+   "kana": "いれる",
+   "kanji": "入れる",
+   "reading": "ireru",
+   "distractors": "さしすせ",
+   "meanings": [
+    "cho vào",
+    "to put in",
+    "to put in",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_016",
+   "kana": "あした",
+   "kanji": "明日",
+   "reading": "ashita",
+   "distractors": "きくけこ",
+   "meanings": [
+    "ngày mai",
+    "tomorrow",
+    "tomorrow",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_245",
+   "kana": "こんげつ",
+   "kanji": "今月",
+   "reading": "kongetsu",
+   "distractors": "けさしす",
+   "meanings": [
+    "tháng này",
+    "this month",
+    "this month",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_559",
+   "kana": "まち",
+   "kanji": "町",
+   "reading": "machi",
+   "distractors": "きくけこ",
+   "meanings": [
+    "thị trấn",
+    "town",
+    "town",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_248",
+   "kana": "こんばん",
+   "kanji": "今晩",
+   "reading": "konban",
+   "distractors": "さしすせ",
+   "meanings": [
+    "tối nay",
+    "tonight, this evening",
+    "tonight, this evening",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_173",
+   "kana": "きいろ",
+   "kanji": "黄色",
+   "reading": "kiiro",
+   "distractors": "かくけこ",
+   "meanings": [
+    "màu vàng",
+    "yellow",
+    "yellow",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_073",
+   "kana": "うすい",
+   "kanji": "薄い",
+   "reading": "usui",
+   "distractors": "きくけこ",
+   "meanings": [
+    "mỏng, nhạt",
+    "thin, weak",
+    "thin, weak",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_096",
+   "kana": "おかね",
+   "kanji": "お金",
+   "reading": "okane",
+   "distractors": "くけこさ",
+   "meanings": [
+    "tiền",
+    "money",
+    "money",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_406",
+   "kana": "とおい",
+   "kanji": "遠い",
+   "reading": "tooi",
+   "distractors": "つてなに",
+   "meanings": [
+    "xa",
+    "far, distant",
+    "far, distant",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_373",
+   "kana": "つかれる",
+   "kanji": "疲れる",
+   "reading": "tsukareru",
+   "distractors": "おきくけ",
+   "meanings": [
+    "mệt",
+    "to get  tired",
+    "to get  tired",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_634",
+   "kana": "レストラン",
+   "kanji": "",
+   "reading": "resutoran",
+   "distractors": "シセソタ",
+   "meanings": [
+    "nhà hàng",
+    "restaurant",
+    "restaurant",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_320",
+   "kana": "ぜんぶ",
+   "kanji": "全部",
+   "reading": "zenbu",
+   "distractors": "せそたち",
+   "meanings": [
+    "tất cả",
+    "all, entire",
+    "all, entire",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_622",
+   "kana": "らいげつ",
+   "kanji": "来月",
+   "reading": "raigetsu",
+   "distractors": "けこさし",
+   "meanings": [
+    "tháng sau",
+    "next month",
+    "next month",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_150",
+   "kana": "かぜ",
+   "kanji": "風",
+   "reading": "kaze",
+   "distractors": "えおきく",
+   "meanings": [
+    "gió",
+    "wind, breeze",
+    "wind, breeze",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_378",
+   "kana": "つける",
+   "kanji": "",
+   "reading": "tsukeru",
+   "distractors": "にぬねの",
+   "meanings": [
+    "bật (đèn)",
+    "to turn on",
+    "to turn on",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_156",
+   "kana": "かてい",
+   "kanji": "家庭",
+   "reading": "katei",
+   "distractors": "くけこさ",
+   "meanings": [
+    "gia đình, tổ ấm",
+    "home",
+    "home",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_496",
+   "kana": "ひがし",
+   "kanji": "東",
+   "reading": "higashi",
+   "distractors": "かきくけ",
+   "meanings": [
+    "phía đông",
+    "east",
+    "east",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_619",
+   "kana": "よむ",
+   "kanji": "読む",
+   "reading": "yomu",
+   "distractors": "きくけこ",
+   "meanings": [
+    "đọc",
+    "to read",
+    "to read",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_294",
+   "kana": "すう",
+   "kanji": "吸う",
+   "reading": "suu",
+   "distractors": "せそたち",
+   "meanings": [
+    "hút, hít",
+    "to breathe in, to suck",
+    "to breathe in, to suck",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_300",
+   "kana": "すずしい",
+   "kanji": "涼しい",
+   "reading": "suzushii",
+   "distractors": "ちつてと",
+   "meanings": [
+    "mát mẻ",
+    "cool, refreshing",
+    "cool, refreshing",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_311",
+   "kana": "せっけん",
+   "kanji": "石鹸",
+   "reading": "sekken",
+   "distractors": "しすそた",
+   "meanings": [
+    "xà phòng",
+    "soap",
+    "soap",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_519",
+   "kana": "ぶたにく",
+   "kanji": "豚肉",
+   "reading": "butaniku",
+   "distractors": "きけこさ",
+   "meanings": [
+    "thịt lợn",
+    "pork",
+    "pork",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_034",
+   "kana": "あまり",
+   "kanji": "余り",
+   "reading": "amari",
+   "distractors": "すせそた",
+   "meanings": [
+    "không… lắm",
+    "not very",
+    "not very",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_032",
+   "kana": "あぶない",
+   "kanji": "危ない",
+   "reading": "abunai",
+   "distractors": "とにぬね",
+   "meanings": [
+    "nguy hiểm",
+    "dangerous, critical",
+    "dangerous, critical",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_541",
+   "kana": "ポスト",
+   "kanji": "",
+   "reading": "posuto",
+   "distractors": "アイウエ",
+   "meanings": [
+    "hòm thư",
+    "mailbox",
+    "mailbox",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_557",
+   "kana": "また",
+   "kanji": "",
+   "reading": "mata",
+   "distractors": "すせそち",
+   "meanings": [
+    "lại, thêm",
+    "and",
+    "and",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_598",
+   "kana": "やさい",
+   "kanji": "野菜",
+   "reading": "yasai",
+   "distractors": "にぬねの",
+   "meanings": [
+    "rau",
+    "vegetable",
+    "vegetable",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_535",
+   "kana": "べんり",
+   "kanji": "便利",
+   "reading": "benri",
+   "distractors": "てとなに",
+   "meanings": [
+    "tiện lợi",
+    "convenient, handy",
+    "convenient, handy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_171",
+   "kana": "かわいい",
+   "kanji": "可愛い",
+   "reading": "kawaii",
+   "distractors": "すせそた",
+   "meanings": [
+    "dễ thương",
+    "cute, adorable",
+    "cute, adorable",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_018",
+   "kana": "あそぶ",
+   "kanji": "遊ぶ",
+   "reading": "asobu",
+   "distractors": "にぬねの",
+   "meanings": [
+    "chơi",
+    "to play",
+    "to play",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_203",
+   "kana": "くに",
+   "kanji": "国",
+   "reading": "kuni",
+   "distractors": "たちつて",
+   "meanings": [
+    "đất nước",
+    "country",
+    "country",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_250",
+   "kana": "さいふ",
+   "kanji": "財布",
+   "reading": "saifu",
+   "distractors": "おかきく",
+   "meanings": [
+    "cái ví",
+    "wallet",
+    "wallet",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_074",
+   "kana": "うた",
+   "kanji": "歌",
+   "reading": "uta",
+   "distractors": "すせそち",
+   "meanings": [
+    "bài hát",
+    "a song",
+    "a song",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_281",
+   "kana": "シャワー",
+   "kanji": "",
+   "reading": "shawaa",
+   "distractors": "アイウエ",
+   "meanings": [
+    "vòi sen",
+    "shower",
+    "shower",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_432",
+   "kana": "ながい",
+   "kanji": "長い",
+   "reading": "nagai",
+   "distractors": "てとにぬ",
+   "meanings": [
+    "dài",
+    "long, lengthy",
+    "long, lengthy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_196",
+   "kana": "きんようび",
+   "kanji": "金曜日",
+   "reading": "kinyoubi",
+   "distractors": "くけこさ",
+   "meanings": [
+    "thứ Sáu",
+    "Friday",
+    "Friday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_347",
+   "kana": "たてもの",
+   "kanji": "建物",
+   "reading": "tatemono",
+   "distractors": "うえおか",
+   "meanings": [
+    "tòa nhà",
+    "building",
+    "building",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_041",
+   "kana": "いいえ",
+   "kanji": "",
+   "reading": "iie",
+   "distractors": "あうおか",
+   "meanings": [
+    "không",
+    "no, not at all",
+    "no, not at all",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_623",
+   "kana": "らいしゅう",
+   "kanji": "来週",
+   "reading": "raishuu",
+   "distractors": "つてとな",
+   "meanings": [
+    "tuần sau",
+    "next week",
+    "next week",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_131",
+   "kana": "おんがく",
+   "kanji": "音楽",
+   "reading": "ongaku",
+   "distractors": "すせそた",
+   "meanings": [
+    "âm nhạc",
+    "Music",
+    "Music",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_573",
+   "kana": "みち",
+   "kanji": "道",
+   "reading": "michi",
+   "distractors": "おかきく",
+   "meanings": [
+    "con đường",
+    "road, street",
+    "road, street",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_400",
+   "kana": "トイレ",
+   "kanji": "",
+   "reading": "toire",
+   "distractors": "ソタチツ",
+   "meanings": [
+    "nhà vệ sinh",
+    "bathroom",
+    "bathroom",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_549",
+   "kana": "まいげつ",
+   "kanji": "毎月",
+   "reading": "maigetsu",
+   "distractors": "てとなに",
+   "meanings": [
+    "mỗi tháng",
+    "every month, monthly",
+    "every month, monthly",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_599",
+   "kana": "やさしい",
+   "kanji": "易しい",
+   "reading": "yasashii",
+   "distractors": "くけこす",
+   "meanings": [
+    "dễ",
+    "easy, plain",
+    "easy, plain",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_507",
+   "kana": "びょういん",
+   "kanji": "病院",
+   "reading": "byouin",
+   "distractors": "おかきく",
+   "meanings": [
+    "bệnh viện",
+    "hospital",
+    "hospital",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_334",
+   "kana": "だいがく",
+   "kanji": "大学",
+   "reading": "daigaku",
+   "distractors": "せそたち",
+   "meanings": [
+    "trường đại học",
+    "college",
+    "college",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_089",
+   "kana": "おいしい",
+   "kanji": "美味しい",
+   "reading": "oishii",
+   "distractors": "となにぬ",
+   "meanings": [
+    "ngon",
+    "delicious, tasty",
+    "delicious, tasty",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_120",
+   "kana": "おばさん",
+   "kanji": "伯母さん",
+   "reading": "obasan",
+   "distractors": "たちつて",
+   "meanings": [
+    "cô, dì",
+    "aunt",
+    "aunt",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_550",
+   "kana": "まいしゅう",
+   "kanji": "毎週",
+   "reading": "maishuu",
+   "distractors": "かきくけ",
+   "meanings": [
+    "mỗi tuần",
+    "every week",
+    "every week",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_155",
+   "kana": "カップ",
+   "kanji": "",
+   "reading": "kappu",
+   "distractors": "トナニヌ",
+   "meanings": [
+    "cái cốc",
+    "cup",
+    "cup",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_358",
+   "kana": "だんだん",
+   "kanji": "段々",
+   "reading": "dandan",
+   "distractors": "となにぬ",
+   "meanings": [
+    "dần dần",
+    "gradually, by degrees",
+    "gradually, by degrees",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_325",
+   "kana": "そちら",
+   "kanji": "",
+   "reading": "sochira",
+   "distractors": "けこさし",
+   "meanings": [
+    "phía đó",
+    "over there",
+    "over there",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_021",
+   "kana": "あたらしい",
+   "kanji": "新しい",
+   "reading": "atarashii",
+   "distractors": "うえおか",
+   "meanings": [
+    "mới",
+    "new",
+    "new",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_579",
+   "kana": "みみ",
+   "kanji": "耳",
+   "reading": "mimi",
+   "distractors": "きくけこ",
+   "meanings": [
+    "cái tai",
+    "ear",
+    "ear",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_458",
+   "kana": "ノート",
+   "kanji": "",
+   "reading": "nooto",
+   "distractors": "ナニヌネ",
+   "meanings": [
+    "quyển vở",
+    "notebook",
+    "notebook",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_055",
+   "kana": "いちばん",
+   "kanji": "一番",
+   "reading": "ichiban",
+   "distractors": "なにぬね",
+   "meanings": [
+    "nhất, số một",
+    "best, first",
+    "best, first",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_308",
+   "kana": "せい",
+   "kanji": "背",
+   "reading": "sei",
+   "distractors": "さしすそ",
+   "meanings": [
+    "chiều cao",
+    "height, stature",
+    "height, stature",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_614",
+   "kana": "よく",
+   "kanji": "",
+   "reading": "yoku",
+   "distractors": "すせそた",
+   "meanings": [
+    "thường, giỏi",
+    "frequently, often",
+    "frequently, often",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_063",
+   "kana": "いみ",
+   "kanji": "意味",
+   "reading": "imi",
+   "distractors": "たちつて",
+   "meanings": [
+    "ý nghĩa",
+    "meaning, significance",
+    "meaning, significance",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_163",
+   "kana": "かようび",
+   "kanji": "火曜日",
+   "reading": "kayoubi",
+   "distractors": "ちつてと",
+   "meanings": [
+    "thứ Ba",
+    "Tuesday",
+    "Tuesday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_465",
+   "kana": "はいざら",
+   "kanji": "灰皿",
+   "reading": "haizara",
+   "distractors": "こさしす",
+   "meanings": [
+    "gạt tàn",
+    "ashtray",
+    "ashtray",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_283",
+   "kana": "じゅぎょう",
+   "kanji": "授業",
+   "reading": "jugyou",
+   "distractors": "たちつて",
+   "meanings": [
+    "giờ học",
+    "a class",
+    "a class",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_243",
+   "kana": "こまる",
+   "kanji": "困る",
+   "reading": "komaru",
+   "distractors": "たちつて",
+   "meanings": [
+    "gặp khó khăn",
+    "to be bothered",
+    "to be bothered",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_204",
+   "kana": "くもり",
+   "kanji": "曇り",
+   "reading": "kumori",
+   "distractors": "いうえお",
+   "meanings": [
+    "trời nhiều mây",
+    "cloudiness, cloudy weather",
+    "cloudiness, cloudy weather",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_033",
+   "kana": "あまい",
+   "kanji": "甘い",
+   "reading": "amai",
+   "distractors": "きくけこ",
+   "meanings": [
+    "ngọt",
+    "generous, sweet",
+    "generous, sweet",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_354",
+   "kana": "たまご",
+   "kanji": "卵",
+   "reading": "tamago",
+   "distractors": "しすせそ",
+   "meanings": [
+    "quả trứng",
+    "egg",
+    "egg",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_278",
+   "kana": "じゃ",
+   "kanji": "",
+   "reading": "ja",
+   "distractors": "となにぬ",
+   "meanings": [
+    "vậy thì",
+    "well, well then",
+    "well, well then",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_137",
+   "kana": "かいだん",
+   "kanji": "階段",
+   "reading": "kaidan",
+   "distractors": "そたちつ",
+   "meanings": [
+    "cầu thang",
+    "stairs",
+    "stairs",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_602",
+   "kana": "やすむ",
+   "kanji": "休む",
+   "reading": "yasumu",
+   "distractors": "くけこさ",
+   "meanings": [
+    "nghỉ ngơi",
+    "to rest, to have a break",
+    "to rest, to have a break",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_257",
+   "kana": "さとう",
+   "kanji": "砂糖",
+   "reading": "satou",
+   "distractors": "そたちつ",
+   "meanings": [
+    "đường",
+    "sugar",
+    "sugar",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_345",
+   "kana": "たつ",
+   "kanji": "立つ",
+   "reading": "tatsu",
+   "distractors": "けこさし",
+   "meanings": [
+    "đứng",
+    "to stand up",
+    "to stand up",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_265",
+   "kana": "しごと",
+   "kanji": "仕事",
+   "reading": "shigoto",
+   "distractors": "けこさす",
+   "meanings": [
+    "công việc",
+    "work, job",
+    "work, job",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_469",
+   "kana": "はこ",
+   "kanji": "箱",
+   "reading": "hako",
+   "distractors": "つてとな",
+   "meanings": [
+    "cái hộp",
+    "box",
+    "box",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_147",
+   "kana": "かける",
+   "kanji": "掛ける",
+   "reading": "kakeru",
+   "distractors": "うえおき",
+   "meanings": [
+    "đeo, treo",
+    "to put on",
+    "to put on",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_359",
+   "kana": "ちいさい",
+   "kanji": "小さい",
+   "reading": "chiisai",
+   "distractors": "くけこし",
+   "meanings": [
+    "nhỏ",
+    "small, little",
+    "small, little",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_315",
+   "kana": "せん",
+   "kanji": "千",
+   "reading": "sen",
+   "distractors": "となにぬ",
+   "meanings": [
+    "một nghìn",
+    "thousand",
+    "thousand",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_495",
+   "kana": "はんぶん",
+   "kanji": "半分",
+   "reading": "hanbun",
+   "distractors": "てとなに",
+   "meanings": [
+    "một nửa",
+    "half",
+    "half",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_293",
+   "kana": "すいようび",
+   "kanji": "水曜日",
+   "reading": "suiyoubi",
+   "distractors": "きくけこ",
+   "meanings": [
+    "thứ Tư",
+    "Wednesday",
+    "Wednesday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_512",
+   "kana": "ひろい",
+   "kanji": "広い",
+   "reading": "hiroi",
+   "distractors": "てとなに",
+   "meanings": [
+    "rộng",
+    "spacious",
+    "spacious",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_569",
+   "kana": "みじかい",
+   "kanji": "短い",
+   "reading": "mijikai",
+   "distractors": "てとなに",
+   "meanings": [
+    "ngắn",
+    "short",
+    "short",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_077",
+   "kana": "うまれる",
+   "kanji": "生まれる",
+   "reading": "umareru",
+   "distractors": "せそたち",
+   "meanings": [
+    "được sinh ra",
+    "to be born",
+    "to be born",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_588",
+   "kana": "めがね",
+   "kanji": "眼鏡",
+   "reading": "megane",
+   "distractors": "こさしす",
+   "meanings": [
+    "kính mắt",
+    "eye glasses",
+    "eye glasses",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_115",
+   "kana": "おとな",
+   "kanji": "大人",
+   "reading": "otona",
+   "distractors": "にぬねの",
+   "meanings": [
+    "người lớn",
+    "adult",
+    "adult",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_367",
+   "kana": "ちゃいろ",
+   "kanji": "茶色",
+   "reading": "chairo",
+   "distractors": "えおかき",
+   "meanings": [
+    "màu nâu",
+    "brown",
+    "brown",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_567",
+   "kana": "みがく",
+   "kanji": "磨く",
+   "reading": "migaku",
+   "distractors": "うえおか",
+   "meanings": [
+    "đánh (răng), mài",
+    "to brush",
+    "to brush",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_258",
+   "kana": "さむい",
+   "kanji": "寒い",
+   "reading": "samui",
+   "distractors": "にぬねの",
+   "meanings": [
+    "lạnh (thời tiết)",
+    "cold",
+    "cold",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_513",
+   "kana": "フィルム",
+   "kanji": "",
+   "reading": "firumu",
+   "distractors": "オカキク",
+   "meanings": [
+    "cuộn phim",
+    "film",
+    "film",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_483",
+   "kana": "はなす",
+   "kanji": "話す",
+   "reading": "hanasu",
+   "distractors": "たちつて",
+   "meanings": [
+    "nói chuyện",
+    "to speak",
+    "to speak",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_008",
+   "kana": "あき",
+   "kanji": "秋",
+   "reading": "aki",
+   "distractors": "しすせそ",
+   "meanings": [
+    "mùa thu",
+    "fall",
+    "fall",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_419",
+   "kana": "どの",
+   "kanji": "",
+   "reading": "dono",
+   "distractors": "きくけこ",
+   "meanings": [
+    "cái nào",
+    "which",
+    "which",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_349",
+   "kana": "たのむ",
+   "kanji": "頼む",
+   "reading": "tanomu",
+   "distractors": "つてとな",
+   "meanings": [
+    "nhờ vả",
+    "to request, to ask",
+    "to request, to ask",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_220",
+   "kana": "げんき",
+   "kanji": "元気",
+   "reading": "genki",
+   "distractors": "そたちつ",
+   "meanings": [
+    "khỏe mạnh",
+    "health, energetic",
+    "health, energetic",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_183",
+   "kana": "きのう",
+   "kanji": "昨日",
+   "reading": "kinou",
+   "distractors": "ちつてと",
+   "meanings": [
+    "hôm qua",
+    "yesterday",
+    "yesterday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_020",
+   "kana": "あたま",
+   "kanji": "頭",
+   "reading": "atama",
+   "distractors": "そちつて",
+   "meanings": [
+    "cái đầu",
+    "head",
+    "head",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_628",
+   "kana": "りょうしん",
+   "kanji": "両親",
+   "reading": "ryoushin",
+   "distractors": "さすせそ",
+   "meanings": [
+    "bố mẹ",
+    "parents",
+    "parents",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_229",
+   "kana": "ごご",
+   "kanji": "午後",
+   "reading": "gogo",
+   "distractors": "ちつてと",
+   "meanings": [
+    "buổi chiều",
+    "afternoon, P.M.",
+    "afternoon, P.M.",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_259",
+   "kana": "さらいねん",
+   "kanji": "さ来年",
+   "reading": "sarainen",
+   "distractors": "くけこし",
+   "meanings": [
+    "năm sau nữa",
+    "year after next",
+    "year after next",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_012",
+   "kana": "あさ",
+   "kanji": "朝",
+   "reading": "asa",
+   "distractors": "となにぬ",
+   "meanings": [
+    "buổi sáng",
+    "morning",
+    "morning",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_369",
+   "kana": "ちょうど",
+   "kanji": "丁度",
+   "reading": "choudo",
+   "distractors": "てとなに",
+   "meanings": [
+    "vừa đúng",
+    "just, right",
+    "just, right",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_124",
+   "kana": "おぼえる",
+   "kanji": "覚える",
+   "reading": "oboeru",
+   "distractors": "いうかき",
+   "meanings": [
+    "ghi nhớ",
+    "to learn",
+    "to learn",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_377",
+   "kana": "つくる",
+   "kanji": "作る",
+   "reading": "tsukuru",
+   "distractors": "せそたち",
+   "meanings": [
+    "làm, chế tạo",
+    "to make, to create",
+    "to make, to create",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_577",
+   "kana": "みなさん",
+   "kanji": "皆さん",
+   "reading": "minasan",
+   "distractors": "せそたち",
+   "meanings": [
+    "mọi người",
+    "all of you, everyone",
+    "all of you, everyone",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_216",
+   "kana": "けっこう",
+   "kanji": "結構",
+   "reading": "kekkou",
+   "distractors": "きくさし",
+   "meanings": [
+    "được rồi, khá",
+    "splendid",
+    "splendid",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_036",
+   "kana": "あらう",
+   "kanji": "洗う",
+   "reading": "arau",
+   "distractors": "くけこさ",
+   "meanings": [
+    "rửa",
+    "to wash",
+    "to wash",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_558",
+   "kana": "まだ",
+   "kanji": "",
+   "reading": "mada",
+   "distractors": "となにぬ",
+   "meanings": [
+    "vẫn còn, chưa",
+    "yet, still",
+    "yet, still",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_327",
+   "kana": "そと",
+   "kanji": "外",
+   "reading": "soto",
+   "distractors": "うえおか",
+   "meanings": [
+    "bên ngoài",
+    "outside, exterior",
+    "outside, exterior",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_553",
+   "kana": "まいばん",
+   "kanji": "毎晩",
+   "reading": "maiban",
+   "distractors": "かきくけ",
+   "meanings": [
+    "mỗi tối",
+    "every night",
+    "every night",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_630",
+   "kana": "りょこう",
+   "kanji": "旅行",
+   "reading": "ryokou",
+   "distractors": "おかきく",
+   "meanings": [
+    "du lịch",
+    "travel, trip",
+    "travel, trip",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_025",
+   "kana": "あと",
+   "kanji": "後",
+   "reading": "ato",
+   "distractors": "こさしす",
+   "meanings": [
+    "sau đó",
+    "afterwards",
+    "afterwards",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_624",
+   "kana": "らいねん",
+   "kanji": "来年",
+   "reading": "rainen",
+   "distractors": "うえおか",
+   "meanings": [
+    "năm sau",
+    "next year",
+    "next year",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_360",
+   "kana": "ちいさな",
+   "kanji": "小さな",
+   "reading": "chiisana",
+   "distractors": "たつてと",
+   "meanings": [
+    "nhỏ bé",
+    "small, little",
+    "small, little",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_431",
+   "kana": "なか",
+   "kanji": "中",
+   "reading": "naka",
+   "distractors": "しすせそ",
+   "meanings": [
+    "bên trong",
+    "inside, middle",
+    "inside, middle",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_381",
+   "kana": "つめたい",
+   "kanji": "冷たい",
+   "reading": "tsumetai",
+   "distractors": "あうえお",
+   "meanings": [
+    "lạnh (đồ vật)",
+    "cold",
+    "cold",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_139",
+   "kana": "かう",
+   "kanji": "買う",
+   "reading": "kau",
+   "distractors": "けこさし",
+   "meanings": [
+    "mua",
+    "to buy",
+    "to buy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_366",
+   "kana": "ちち",
+   "kanji": "父",
+   "reading": "chichi",
+   "distractors": "たつてと",
+   "meanings": [
+    "bố (mình)",
+    "father",
+    "father",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_420",
+   "kana": "とぶ",
+   "kanji": "飛ぶ",
+   "reading": "tobu",
+   "distractors": "せそたち",
+   "meanings": [
+    "bay",
+    "to fly, to hop",
+    "to fly, to hop",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_405",
+   "kana": "どうも",
+   "kanji": "",
+   "reading": "doumo",
+   "distractors": "こさしす",
+   "meanings": [
+    "cảm ơn",
+    "Thank you",
+    "Thank you",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_546",
+   "kana": "ほんだな",
+   "kanji": "本棚",
+   "reading": "hondana",
+   "distractors": "たちつて",
+   "meanings": [
+    "giá sách",
+    "bookshelf",
+    "bookshelf",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_497",
+   "kana": "ひく",
+   "kanji": "引く",
+   "reading": "hiku",
+   "distractors": "せそたち",
+   "meanings": [
+    "kéo",
+    "to pull, to draw",
+    "to pull, to draw",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_372",
+   "kana": "つかう",
+   "kanji": "使う",
+   "reading": "tsukau",
+   "distractors": "なにぬね",
+   "meanings": [
+    "sử dụng",
+    "to use",
+    "to use",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_540",
+   "kana": "ほしい",
+   "kanji": "欲しい",
+   "reading": "hoshii",
+   "distractors": "たちつて",
+   "meanings": [
+    "muốn",
+    "to want, in need of",
+    "to want, in need of",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_387",
+   "kana": "できる",
+   "kanji": "",
+   "reading": "dekiru",
+   "distractors": "うえおか",
+   "meanings": [
+    "có thể",
+    "to be able to",
+    "to be able to",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_047",
+   "kana": "いくら",
+   "kanji": "",
+   "reading": "ikura",
+   "distractors": "えおかき",
+   "meanings": [
+    "bao nhiêu tiền",
+    "how much, how many",
+    "how much, how many",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_013",
+   "kana": "あさごはん",
+   "kanji": "朝御飯",
+   "reading": "asagohan",
+   "distractors": "かきくけ",
+   "meanings": [
+    "bữa sáng",
+    "breakfast",
+    "breakfast",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_076",
+   "kana": "うち",
+   "kanji": "",
+   "reading": "uchi",
+   "distractors": "きくけこ",
+   "meanings": [
+    "nhà (mình)",
+    "home",
+    "home",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_223",
+   "kana": "こうちゃ",
+   "kanji": "紅茶",
+   "reading": "koucha",
+   "distractors": "つてとな",
+   "meanings": [
+    "hồng trà",
+    "black tea",
+    "black tea",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_070",
+   "kana": "いろいろ",
+   "kanji": "色々",
+   "reading": "iroiro",
+   "distractors": "おかきく",
+   "meanings": [
+    "nhiều loại",
+    "various",
+    "various",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_385",
+   "kana": "でかける",
+   "kanji": "出かける",
+   "reading": "dekakeru",
+   "distractors": "さしすせ",
+   "meanings": [
+    "ra ngoài",
+    "to go out",
+    "to go out",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_430",
+   "kana": "ナイフ",
+   "kanji": "",
+   "reading": "naifu",
+   "distractors": "オカキク",
+   "meanings": [
+    "con dao",
+    "knife",
+    "knife",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_528",
+   "kana": "へた",
+   "kanji": "下手",
+   "reading": "heta",
+   "distractors": "こさしす",
+   "meanings": [
+    "kém, dở",
+    "unskillful, poor",
+    "unskillful, poor",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_040",
+   "kana": "いい",
+   "kanji": "",
+   "reading": "ii",
+   "distractors": "そたちつ",
+   "meanings": [
+    "tốt",
+    "good",
+    "good",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_167",
+   "kana": "かるい",
+   "kanji": "軽い",
+   "reading": "karui",
+   "distractors": "えおきく",
+   "meanings": [
+    "nhẹ",
+    "light, non-serious",
+    "light, non-serious",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_523",
+   "kana": "ふゆ",
+   "kanji": "冬",
+   "reading": "fuyu",
+   "distractors": "そたちつ",
+   "meanings": [
+    "mùa đông",
+    "winter",
+    "winter",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_445",
+   "kana": "なる",
+   "kanji": "",
+   "reading": "naru",
+   "distractors": "けこさし",
+   "meanings": [
+    "trở thành",
+    "to become",
+    "to become",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_520",
+   "kana": "ふたり",
+   "kanji": "二人",
+   "reading": "futari",
+   "distractors": "せそちつ",
+   "meanings": [
+    "hai người",
+    "two people",
+    "two people",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_282",
+   "kana": "じゅう",
+   "kanji": "十",
+   "reading": "juu",
+   "distractors": "けこさし",
+   "meanings": [
+    "số mười",
+    "ten",
+    "ten",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_506",
+   "kana": "ひゃく",
+   "kanji": "百",
+   "reading": "hyaku",
+   "distractors": "ちつてと",
+   "meanings": [
+    "một trăm",
+    "hundred",
+    "hundred",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_182",
+   "kana": "きっぷ",
+   "kanji": "切符",
+   "reading": "kippu",
+   "distractors": "けこさし",
+   "meanings": [
+    "vé",
+    "a ticket",
+    "a ticket",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_219",
+   "kana": "げんかん",
+   "kanji": "玄関",
+   "reading": "genkan",
+   "distractors": "くけこさ",
+   "meanings": [
+    "cửa ra vào",
+    "entrance",
+    "entrance",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_048",
+   "kana": "いけ",
+   "kanji": "池",
+   "reading": "ike",
+   "distractors": "しすせそ",
+   "meanings": [
+    "cái ao",
+    "pond",
+    "pond",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_140",
+   "kana": "かえす",
+   "kanji": "返す",
+   "reading": "kaesu",
+   "distractors": "ちつてと",
+   "meanings": [
+    "trả lại",
+    "to return something",
+    "to return something",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_225",
+   "kana": "こえ",
+   "kanji": "声",
+   "reading": "koe",
+   "distractors": "さしすせ",
+   "meanings": [
+    "giọng nói",
+    "voice",
+    "voice",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_186",
+   "kana": "ぎゅうにゅう",
+   "kanji": "牛乳",
+   "reading": "gyuunyuu",
+   "distractors": "ちつてと",
+   "meanings": [
+    "sữa bò",
+    "milk",
+    "milk",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_014",
+   "kana": "あさって",
+   "kanji": "明後日",
+   "reading": "asatte",
+   "distractors": "せそたち",
+   "meanings": [
+    "ngày kia",
+    "day after tomorrow",
+    "day after tomorrow",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_436",
+   "kana": "なつ",
+   "kanji": "夏",
+   "reading": "natsu",
+   "distractors": "かきくけ",
+   "meanings": [
+    "mùa hè",
+    "summer",
+    "summer",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_210",
+   "kana": "くるま",
+   "kanji": "車",
+   "reading": "kuruma",
+   "distractors": "えおかき",
+   "meanings": [
+    "xe ô tô",
+    "car, vehicle",
+    "car, vehicle",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_488",
+   "kana": "はれる",
+   "kanji": "晴れる",
+   "reading": "hareru",
+   "distractors": "こさしす",
+   "meanings": [
+    "trời quang",
+    "to be sunny",
+    "to be sunny",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_482",
+   "kana": "はなし",
+   "kanji": "話",
+   "reading": "hanashi",
+   "distractors": "くけこさ",
+   "meanings": [
+    "câu chuyện",
+    "talk, story",
+    "talk, story",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_595",
+   "kana": "もん",
+   "kanji": "門",
+   "reading": "mon",
+   "distractors": "てとなに",
+   "meanings": [
+    "cổng",
+    "gate",
+    "gate",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_029",
+   "kana": "アパート",
+   "kanji": "",
+   "reading": "apaato",
+   "distractors": "ツテナニ",
+   "meanings": [
+    "căn hộ",
+    "apartment",
+    "apartment",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_611",
+   "kana": "ゆっくりと",
+   "kanji": "",
+   "reading": "yukkurito",
+   "distractors": "しすせそ",
+   "meanings": [
+    "thong thả",
+    "slowly, at ease",
+    "slowly, at ease",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_289",
+   "kana": "しる",
+   "kanji": "知る",
+   "reading": "shiru",
+   "distractors": "つてとな",
+   "meanings": [
+    "biết",
+    "to know, to understand",
+    "to know, to understand",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_202",
+   "kana": "くつした",
+   "kanji": "靴下",
+   "reading": "kutsushita",
+   "distractors": "けこさす",
+   "meanings": [
+    "tất",
+    "socks",
+    "socks",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_433",
+   "kana": "なく",
+   "kanji": "鳴く",
+   "reading": "naku",
+   "distractors": "おかきけ",
+   "meanings": [
+    "kêu (con vật)",
+    "to make sound",
+    "to make sound",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_125",
+   "kana": "おまわりさん",
+   "kanji": "",
+   "reading": "omawarisan",
+   "distractors": "こしすせ",
+   "meanings": [
+    "chú cảnh sát",
+    "policeman",
+    "policeman",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_423",
+   "kana": "どようび",
+   "kanji": "土曜日",
+   "reading": "doyoubi",
+   "distractors": "たちつて",
+   "meanings": [
+    "thứ Bảy",
+    "Saturday",
+    "Saturday",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_217",
+   "kana": "けっこん",
+   "kanji": "結婚",
+   "reading": "kekkon",
+   "distractors": "そたちつ",
+   "meanings": [
+    "kết hôn",
+    "marriage",
+    "marriage",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_492",
+   "kana": "ハンカチ",
+   "kanji": "",
+   "reading": "hankachi",
+   "distractors": "トナニヌ",
+   "meanings": [
+    "khăn tay",
+    "handkerchief",
+    "handkerchief",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_187",
+   "kana": "きょう",
+   "kanji": "今日",
+   "reading": "kyou",
+   "distractors": "えおかく",
+   "meanings": [
+    "hôm nay",
+    "today, this day",
+    "today, this day",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_582",
+   "kana": "むいか",
+   "kanji": "六日",
+   "reading": "muika",
+   "distractors": "こさしす",
+   "meanings": [
+    "ngày mùng 6",
+    "six days",
+    "six days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_517",
+   "kana": "ふく",
+   "kanji": "吹く",
+   "reading": "fuku",
+   "distractors": "せそたち",
+   "meanings": [
+    "thổi",
+    "to blow",
+    "to blow",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_101",
+   "kana": "おさら",
+   "kanji": "お皿",
+   "reading": "osara",
+   "distractors": "あいうえ",
+   "meanings": [
+    "cái đĩa",
+    "plate, dish",
+    "plate, dish",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_050",
+   "kana": "いす",
+   "kanji": "椅子",
+   "reading": "isu",
+   "distractors": "おかきく",
+   "meanings": [
+    "cái ghế",
+    "chair",
+    "chair",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_011",
+   "kana": "あげる",
+   "kanji": "上げる",
+   "reading": "ageru",
+   "distractors": "しすせそ",
+   "meanings": [
+    "nâng lên",
+    "to raise, to lift",
+    "to raise, to lift",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_547",
+   "kana": "ほんとう",
+   "kanji": "本当",
+   "reading": "hontou",
+   "distractors": "えおかき",
+   "meanings": [
+    "thật",
+    "real, true",
+    "real, true",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_457",
+   "kana": "ねる",
+   "kanji": "寝る",
+   "reading": "neru",
+   "distractors": "すせそた",
+   "meanings": [
+    "ngủ",
+    "to sleep",
+    "to sleep",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_355",
+   "kana": "だれ",
+   "kanji": "誰",
+   "reading": "dare",
+   "distractors": "てとなに",
+   "meanings": [
+    "ai",
+    "who",
+    "who",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_538",
+   "kana": "ほか",
+   "kanji": "外",
+   "reading": "hoka",
+   "distractors": "なにぬね",
+   "meanings": [
+    "khác",
+    "other, the rest",
+    "other, the rest",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_641",
+   "kana": "わすれる",
+   "kanji": "忘れる",
+   "reading": "wasureru",
+   "distractors": "あいうえ",
+   "meanings": [
+    "quên",
+    "to forget",
+    "to forget",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_254",
+   "kana": "さくぶん",
+   "kanji": "作文",
+   "reading": "sakubun",
+   "distractors": "せそたち",
+   "meanings": [
+    "bài văn",
+    "essay",
+    "essay",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_214",
+   "kana": "けさ",
+   "kanji": "今朝",
+   "reading": "kesa",
+   "distractors": "せそたち",
+   "meanings": [
+    "sáng nay",
+    "this morning",
+    "this morning",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_502",
+   "kana": "ひとつ",
+   "kanji": "一つ",
+   "reading": "hitotsu",
+   "distractors": "くけこさ",
+   "meanings": [
+    "một cái",
+    "one thing",
+    "one thing",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_275",
+   "kana": "じぶん",
+   "kanji": "自分",
+   "reading": "jibun",
+   "distractors": "てとなに",
+   "meanings": [
+    "bản thân",
+    "myself, oneself",
+    "myself, oneself",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_632",
+   "kana": "れいぞうこ",
+   "kanji": "冷蔵庫",
+   "reading": "reizouko",
+   "distractors": "なにぬね",
+   "meanings": [
+    "tủ lạnh",
+    "refrigerator",
+    "refrigerator",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_542",
+   "kana": "ほそい",
+   "kanji": "細い",
+   "reading": "hosoi",
+   "distractors": "けこさし",
+   "meanings": [
+    "gầy, mảnh",
+    "thin, slender",
+    "thin, slender",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_299",
+   "kana": "すこし",
+   "kanji": "少し",
+   "reading": "sukoshi",
+   "distractors": "きくけさ",
+   "meanings": [
+    "một chút",
+    "little, few",
+    "little, few",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_544",
+   "kana": "ホテル",
+   "kanji": "",
+   "reading": "hoteru",
+   "distractors": "イウエオ",
+   "meanings": [
+    "khách sạn",
+    "hotel",
+    "hotel",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_586",
+   "kana": "むら",
+   "kanji": "村",
+   "reading": "mura",
+   "distractors": "たちつて",
+   "meanings": [
+    "ngôi làng",
+    "village",
+    "village",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_336",
+   "kana": "だいじょうぶ",
+   "kanji": "大丈夫",
+   "reading": "daijoubu",
+   "distractors": "くけこさ",
+   "meanings": [
+    "không sao",
+    "It's ok",
+    "It's ok",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_501",
+   "kana": "ひと",
+   "kanji": "人",
+   "reading": "hito",
+   "distractors": "あいうえ",
+   "meanings": [
+    "người",
+    "man, person",
+    "man, person",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_205",
+   "kana": "くもる",
+   "kanji": "曇る",
+   "reading": "kumoru",
+   "distractors": "こさしす",
+   "meanings": [
+    "trời âm u",
+    "to become cloudy",
+    "to become cloudy",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_555",
+   "kana": "まがる",
+   "kanji": "曲る",
+   "reading": "magaru",
+   "distractors": "てとなに",
+   "meanings": [
+    "rẽ, cong",
+    "to turn, to bend",
+    "to turn, to bend",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_037",
+   "kana": "ある",
+   "kanji": "在る",
+   "reading": "aru",
+   "distractors": "せそたち",
+   "meanings": [
+    "có (đồ vật)",
+    "to be, to have",
+    "to be, to have",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_004",
+   "kana": "あおい",
+   "kanji": "青い",
+   "reading": "aoi",
+   "distractors": "えかきく",
+   "meanings": [
+    "xanh",
+    "blue",
+    "blue",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_362",
+   "kana": "ちがう",
+   "kanji": "違う",
+   "reading": "chigau",
+   "distractors": "けこさし",
+   "meanings": [
+    "khác, sai",
+    "to be different",
+    "to be different",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_331",
+   "kana": "それ",
+   "kanji": "",
+   "reading": "sore",
+   "distractors": "さしすせ",
+   "meanings": [
+    "cái đó",
+    "that one",
+    "that one",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_429",
+   "kana": "ない",
+   "kanji": "",
+   "reading": "nai",
+   "distractors": "つてとに",
+   "meanings": [
+    "không có",
+    "there isn't, doesn't have",
+    "there isn't, doesn't have",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_566",
+   "kana": "まんねんひつ",
+   "kanji": "万年筆",
+   "reading": "mannenhitsu",
+   "distractors": "たちてと",
+   "meanings": [
+    "bút máy",
+    "fountain pen",
+    "fountain pen",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_244",
+   "kana": "これ",
+   "kanji": "",
+   "reading": "kore",
+   "distractors": "いうえお",
+   "meanings": [
+    "cái này",
+    "this one",
+    "this one",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_059",
+   "kana": "いつつ",
+   "kanji": "五つ",
+   "reading": "itsutsu",
+   "distractors": "くけこさ",
+   "meanings": [
+    "năm cái",
+    "five things",
+    "five things",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_284",
+   "kana": "しゅくだい",
+   "kanji": "宿題",
+   "reading": "shukudai",
+   "distractors": "うえおか",
+   "meanings": [
+    "bài tập về nhà",
+    "homework",
+    "homework",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_179",
+   "kana": "きたない",
+   "kanji": "汚い",
+   "reading": "kitanai",
+   "distractors": "けこさし",
+   "meanings": [
+    "bẩn",
+    "dirty, unclean",
+    "dirty, unclean",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_637",
+   "kana": "ろく",
+   "kanji": "六",
+   "reading": "roku",
+   "distractors": "せそたち",
+   "meanings": [
+    "số sáu",
+    "six",
+    "six",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_434",
+   "kana": "なくす",
+   "kanji": "無くす",
+   "reading": "nakusu",
+   "distractors": "せそたち",
+   "meanings": [
+    "làm mất",
+    "to lose something",
+    "to lose something",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_402",
+   "kana": "どうして",
+   "kanji": "",
+   "reading": "doushite",
+   "distractors": "けこさす",
+   "meanings": [
+    "tại sao",
+    "why, for what reason",
+    "why, for what reason",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_620",
+   "kana": "よる",
+   "kanji": "夜",
+   "reading": "yoru",
+   "distractors": "せそたち",
+   "meanings": [
+    "buổi tối",
+    "evening, night",
+    "evening, night",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_288",
+   "kana": "しょくどう",
+   "kanji": "食堂",
+   "reading": "shokudou",
+   "distractors": "すせそた",
+   "meanings": [
+    "nhà ăn",
+    "cafeteria, dining hall",
+    "cafeteria, dining hall",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_128",
+   "kana": "およぐ",
+   "kanji": "泳ぐ",
+   "reading": "oyogu",
+   "distractors": "さしすせ",
+   "meanings": [
+    "bơi",
+    "to swim",
+    "to swim",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_364",
+   "kana": "ちかてつ",
+   "kanji": "地下鉄",
+   "reading": "chikatetsu",
+   "distractors": "いうえお",
+   "meanings": [
+    "tàu điện ngầm",
+    "underground train, subway",
+    "underground train, subway",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_562",
+   "kana": "マッチ",
+   "kanji": "",
+   "reading": "matchi",
+   "distractors": "クケコサ",
+   "meanings": [
+    "que diêm",
+    "match",
+    "match",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_269",
+   "kana": "しち",
+   "kanji": "七",
+   "reading": "shichi",
+   "distractors": "てとなに",
+   "meanings": [
+    "số bảy",
+    "seven",
+    "seven",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_494",
+   "kana": "ばんごはん",
+   "kanji": "晩御飯",
+   "reading": "bangohan",
+   "distractors": "しすせそ",
+   "meanings": [
+    "bữa tối",
+    "dinner, evening meal",
+    "dinner, evening meal",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_071",
+   "kana": "うえ",
+   "kanji": "上",
+   "reading": "ue",
+   "distractors": "すせそた",
+   "meanings": [
+    "bên trên",
+    "above, over",
+    "above, over",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_499",
+   "kana": "ひこうき",
+   "kanji": "飛行機",
+   "reading": "hikouki",
+   "distractors": "けさしす",
+   "meanings": [
+    "máy bay",
+    "airplane",
+    "airplane",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_509",
+   "kana": "ひらがな",
+   "kanji": "平仮名",
+   "reading": "hiragana",
+   "distractors": "ちつてと",
+   "meanings": [
+    "chữ hiragana",
+    "hiragana",
+    "hiragana",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_463",
+   "kana": "パーティー",
+   "kanji": "",
+   "reading": "paateii",
+   "distractors": "ソタチツ",
+   "meanings": [
+    "bữa tiệc",
+    "a party",
+    "a party",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_425",
+   "kana": "とりにく",
+   "kanji": "鶏肉",
+   "reading": "toriniku",
+   "distractors": "こさしす",
+   "meanings": [
+    "thịt gà",
+    "chicken meat",
+    "chicken meat",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_086",
+   "kana": "えき",
+   "kanji": "駅",
+   "reading": "eki",
+   "distractors": "つてとな",
+   "meanings": [
+    "nhà ga",
+    "station",
+    "station",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_129",
+   "kana": "おりる",
+   "kanji": "降りる",
+   "reading": "oriru",
+   "distractors": "つてとな",
+   "meanings": [
+    "xuống (xe)",
+    "to get off",
+    "to get off",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_277",
+   "kana": "しめる",
+   "kanji": "閉める",
+   "reading": "shimeru",
+   "distractors": "せそたち",
+   "meanings": [
+    "đóng",
+    "to close, to shut",
+    "to close, to shut",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_322",
+   "kana": "そうじ",
+   "kanji": "掃除",
+   "reading": "souji",
+   "distractors": "けこさし",
+   "meanings": [
+    "dọn dẹp",
+    "cleaning, sweeping",
+    "cleaning, sweeping",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_306",
+   "kana": "する",
+   "kanji": "",
+   "reading": "suru",
+   "distractors": "ちつてと",
+   "meanings": [
+    "làm",
+    "to do, to try",
+    "to do, to try",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_267",
+   "kana": "しずか",
+   "kanji": "静か",
+   "reading": "shizuka",
+   "distractors": "うえおき",
+   "meanings": [
+    "yên tĩnh",
+    "quiet, calm",
+    "quiet, calm",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_058",
+   "kana": "いっしょ",
+   "kanji": "一緒",
+   "reading": "issho",
+   "distractors": "にぬねの",
+   "meanings": [
+    "cùng nhau",
+    "together",
+    "together",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_261",
+   "kana": "さんぽ",
+   "kanji": "散歩",
+   "reading": "sanpo",
+   "distractors": "あいうえ",
+   "meanings": [
+    "đi dạo",
+    "walk, stroll",
+    "walk, stroll",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_081",
+   "kana": "うわぎ",
+   "kanji": "上着",
+   "reading": "uwagi",
+   "distractors": "あいえお",
+   "meanings": [
+    "áo khoác",
+    "coat, jacket",
+    "coat, jacket",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_409",
+   "kana": "とけい",
+   "kanji": "時計",
+   "reading": "tokei",
+   "distractors": "てなにぬ",
+   "meanings": [
+    "đồng hồ",
+    "a watch",
+    "a watch",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_605",
+   "kana": "やる",
+   "kanji": "",
+   "reading": "yaru",
+   "distractors": "けこさし",
+   "meanings": [
+    "làm",
+    "to do",
+    "to do",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_481",
+   "kana": "はな",
+   "kanji": "花",
+   "reading": "hana",
+   "distractors": "あいうえ",
+   "meanings": [
+    "bông hoa",
+    "flower",
+    "flower",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_426",
+   "kana": "とる",
+   "kanji": "取る",
+   "reading": "toru",
+   "distractors": "たちつて",
+   "meanings": [
+    "lấy",
+    "to take",
+    "to take",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_134",
+   "kana": "がいこく",
+   "kanji": "外国",
+   "reading": "gaikoku",
+   "distractors": "そたちつ",
+   "meanings": [
+    "nước ngoài",
+    "foreign country",
+    "foreign country",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_309",
+   "kana": "せいと",
+   "kanji": "生徒",
+   "reading": "seito",
+   "distractors": "てなにぬ",
+   "meanings": [
+    "học sinh",
+    "student",
+    "student",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_215",
+   "kana": "けす",
+   "kanji": "消す",
+   "reading": "kesu",
+   "distractors": "なにぬね",
+   "meanings": [
+    "xóa, tắt",
+    "to erase, to delete",
+    "to erase, to delete",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_451",
+   "kana": "ニュース",
+   "kanji": "",
+   "reading": "nyuusu",
+   "distractors": "サシセソ",
+   "meanings": [
+    "tin tức",
+    "news",
+    "news",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_166",
+   "kana": "かりる",
+   "kanji": "借りる",
+   "reading": "kariru",
+   "distractors": "ちつてと",
+   "meanings": [
+    "mượn",
+    "to borrow, to owe",
+    "to borrow, to owe",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_568",
+   "kana": "みぎ",
+   "kanji": "右",
+   "reading": "migi",
+   "distractors": "こさしす",
+   "meanings": [
+    "bên phải",
+    "right hand side",
+    "right hand side",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_317",
+   "kana": "せんしゅう",
+   "kanji": "先週",
+   "reading": "senshuu",
+   "distractors": "たちつて",
+   "meanings": [
+    "tuần trước",
+    "last week",
+    "last week",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_227",
+   "kana": "コーヒー",
+   "kanji": "",
+   "reading": "koohii",
+   "distractors": "ウエオカ",
+   "meanings": [
+    "cà phê",
+    "coffee",
+    "coffee",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_169",
+   "kana": "カレンダー",
+   "kanji": "",
+   "reading": "karendaa",
+   "distractors": "ツテトナ",
+   "meanings": [
+    "lịch",
+    "calendar",
+    "calendar",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_180",
+   "kana": "きっさてん",
+   "kanji": "喫茶店",
+   "reading": "kissaten",
+   "distractors": "たちつと",
+   "meanings": [
+    "quán cà phê",
+    "café",
+    "café",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_480",
+   "kana": "はつか",
+   "kanji": "二十日",
+   "reading": "hatsuka",
+   "distractors": "そたちて",
+   "meanings": [
+    "ngày 20",
+    "twenty days, twentieth",
+    "twenty days, twentieth",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_247",
+   "kana": "こんな",
+   "kanji": "",
+   "reading": "konna",
+   "distractors": "うえおか",
+   "meanings": [
+    "như thế này",
+    "such, like this",
+    "such, like this",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_208",
+   "kana": "グラム",
+   "kanji": "",
+   "reading": "guramu",
+   "distractors": "コサシス",
+   "meanings": [
+    "gam",
+    "gram",
+    "gram",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_371",
+   "kana": "ついたち",
+   "kanji": "一日",
+   "reading": "tsuitachi",
+   "distractors": "しすせそ",
+   "meanings": [
+    "ngày mùng 1",
+    "one day",
+    "one day",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_333",
+   "kana": "それでは",
+   "kanji": "",
+   "reading": "soredeha",
+   "distractors": "おかきく",
+   "meanings": [
+    "vậy thì",
+    "in that situation",
+    "in that situation",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_318",
+   "kana": "せんせい",
+   "kanji": "先生",
+   "reading": "sensei",
+   "distractors": "にぬねの",
+   "meanings": [
+    "giáo viên",
+    "teacher, professor",
+    "teacher, professor",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_610",
+   "kana": "ゆき",
+   "kanji": "雪",
+   "reading": "yuki",
+   "distractors": "えおかく",
+   "meanings": [
+    "tuyết",
+    "snow",
+    "snow",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_110",
+   "kana": "おとうと",
+   "kanji": "弟",
+   "reading": "otouto",
+   "distractors": "かきくけ",
+   "meanings": [
+    "em trai",
+    "younger brother",
+    "younger brother",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_009",
+   "kana": "あく",
+   "kanji": "開く",
+   "reading": "aku",
+   "distractors": "てとなに",
+   "meanings": [
+    "mở (cửa tự mở)",
+    "to open, to become open",
+    "to open, to become open",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_339",
+   "kana": "だいどころ",
+   "kanji": "台所",
+   "reading": "daidokoro",
+   "distractors": "くけさし",
+   "meanings": [
+    "nhà bếp",
+    "kitchen",
+    "kitchen",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_313",
+   "kana": "せまい",
+   "kanji": "狭い",
+   "reading": "semai",
+   "distractors": "かきくけ",
+   "meanings": [
+    "chật, hẹp",
+    "narrow",
+    "narrow",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_175",
+   "kana": "きえる",
+   "kanji": "消える",
+   "reading": "kieru",
+   "distractors": "なにぬね",
+   "meanings": [
+    "biến mất",
+    "to vanish, to disappear",
+    "to vanish, to disappear",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_421",
+   "kana": "とまる",
+   "kanji": "止まる",
+   "reading": "tomaru",
+   "distractors": "あいうえ",
+   "meanings": [
+    "dừng lại",
+    "to come to a halt",
+    "to come to a halt",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_211",
+   "kana": "くろ",
+   "kanji": "黒",
+   "reading": "kuro",
+   "distractors": "しすせそ",
+   "meanings": [
+    "màu đen",
+    "black",
+    "black",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_233",
+   "kana": "こたえる",
+   "kanji": "答える",
+   "reading": "kotaeru",
+   "distractors": "かきくけ",
+   "meanings": [
+    "trả lời",
+    "to answer, to reply",
+    "to answer, to reply",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_200",
+   "kana": "くち",
+   "kanji": "口",
+   "reading": "kuchi",
+   "distractors": "そたつて",
+   "meanings": [
+    "miệng",
+    "job opening",
+    "job opening",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_439",
+   "kana": "なん",
+   "kanji": "何",
+   "reading": "nan",
+   "distractors": "きくけこ",
+   "meanings": [
+    "cái gì",
+    "what",
+    "what",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_515",
+   "kana": "プール",
+   "kanji": "",
+   "reading": "puuru",
+   "distractors": "テトナニ",
+   "meanings": [
+    "bể bơi",
+    "swimming pool",
+    "swimming pool",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_639",
+   "kana": "わかい",
+   "kanji": "若い",
+   "reading": "wakai",
+   "distractors": "けこさし",
+   "meanings": [
+    "trẻ",
+    "young",
+    "young",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_238",
+   "kana": "ことば",
+   "kanji": "言葉",
+   "reading": "kotoba",
+   "distractors": "にぬねの",
+   "meanings": [
+    "từ ngữ",
+    "language",
+    "language",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_388",
+   "kana": "でぐち",
+   "kanji": "出口",
+   "reading": "deguchi",
+   "distractors": "こさしす",
+   "meanings": [
+    "lối ra",
+    "an exit",
+    "an exit",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_054",
+   "kana": "いちにち",
+   "kanji": "一日",
+   "reading": "ichinichi",
+   "distractors": "すせそた",
+   "meanings": [
+    "một ngày",
+    "one day",
+    "one day",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_230",
+   "kana": "ここのか",
+   "kanji": "九日",
+   "reading": "kokonoka",
+   "distractors": "えおきく",
+   "meanings": [
+    "ngày mùng 9",
+    "nine days",
+    "nine days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_476",
+   "kana": "バター",
+   "kanji": "",
+   "reading": "bataa",
+   "distractors": "カキクケ",
+   "meanings": [
+    "bơ",
+    "butter",
+    "butter",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_585",
+   "kana": "むっつ",
+   "kanji": "六つ",
+   "reading": "muttsu",
+   "distractors": "けこさし",
+   "meanings": [
+    "sáu cái",
+    "six things",
+    "six things",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_015",
+   "kana": "あし",
+   "kanji": "足",
+   "reading": "ashi",
+   "distractors": "なにぬね",
+   "meanings": [
+    "chân",
+    "foot",
+    "foot",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_526",
+   "kana": "ぶんしょう",
+   "kanji": "文章",
+   "reading": "bunshou",
+   "distractors": "つてとな",
+   "meanings": [
+    "câu văn",
+    "sentence, text",
+    "sentence, text",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_237",
+   "kana": "ことし",
+   "kanji": "今年",
+   "reading": "kotoshi",
+   "distractors": "そたちつ",
+   "meanings": [
+    "năm nay",
+    "this year",
+    "this year",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_043",
+   "kana": "いえ",
+   "kanji": "家",
+   "reading": "ie",
+   "distractors": "ちつてと",
+   "meanings": [
+    "ngôi nhà",
+    "house, home",
+    "house, home",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_264",
+   "kana": "じかん",
+   "kanji": "時間",
+   "reading": "jikan",
+   "distractors": "いうえお",
+   "meanings": [
+    "thời gian",
+    "time",
+    "time",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_042",
+   "kana": "いう",
+   "kanji": "言う",
+   "reading": "iu",
+   "distractors": "こさしす",
+   "meanings": [
+    "nói",
+    "to say",
+    "to say",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_548",
+   "kana": "まいあさ",
+   "kanji": "毎朝",
+   "reading": "maiasa",
+   "distractors": "すせそた",
+   "meanings": [
+    "mỗi sáng",
+    "every morning",
+    "every morning",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_440",
+   "kana": "なのか",
+   "kanji": "七日",
+   "reading": "nanoka",
+   "distractors": "そたちつ",
+   "meanings": [
+    "ngày mùng 7",
+    "seven days",
+    "seven days",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_326",
+   "kana": "そっち",
+   "kanji": "",
+   "reading": "sotchi",
+   "distractors": "つてとな",
+   "meanings": [
+    "phía đó",
+    "over there",
+    "over there",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_416",
+   "kana": "とても",
+   "kanji": "",
+   "reading": "totemo",
+   "distractors": "かきくけ",
+   "meanings": [
+    "rất",
+    "very, greatly",
+    "very, greatly",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_516",
+   "kana": "フォーク",
+   "kanji": "",
+   "reading": "fooku",
+   "distractors": "カキケコ",
+   "meanings": [
+    "cái nĩa",
+    "fork",
+    "fork",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_398",
+   "kana": "でんわ",
+   "kanji": "電話",
+   "reading": "denwa",
+   "distractors": "となにぬ",
+   "meanings": [
+    "điện thoại",
+    "a telephone",
+    "a telephone",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_395",
+   "kana": "てんき",
+   "kanji": "天気",
+   "reading": "tenki",
+   "distractors": "なにぬね",
+   "meanings": [
+    "thời tiết",
+    "weather",
+    "weather",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_554",
+   "kana": "まえ",
+   "kanji": "前",
+   "reading": "mae",
+   "distractors": "すせそた",
+   "meanings": [
+    "phía trước",
+    "before, in front",
+    "before, in front",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_484",
+   "kana": "はは",
+   "kanji": "母",
+   "reading": "haha",
+   "distractors": "いうえお",
+   "meanings": [
+    "mẹ (mình)",
+    "mother",
+    "mother",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_361",
+   "kana": "ちかい",
+   "kanji": "近い",
+   "reading": "chikai",
+   "distractors": "あうえお",
+   "meanings": [
+    "gần",
+    "near, close by",
+    "near, close by",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_091",
+   "kana": "おおきい",
+   "kanji": "大きい",
+   "reading": "ookii",
+   "distractors": "せそたち",
+   "meanings": [
+    "to, lớn",
+    "big, large",
+    "big, large",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_643",
+   "kana": "わたくし",
+   "kanji": "私",
+   "reading": "watakushi",
+   "distractors": "つてとな",
+   "meanings": [
+    "tôi (trang trọng)",
+    "I, myself",
+    "I, myself",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_189",
+   "kana": "きょうだい",
+   "kanji": "兄弟",
+   "reading": "kyoudai",
+   "distractors": "となにぬ",
+   "meanings": [
+    "anh chị em",
+    "siblings",
+    "siblings",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_082",
+   "kana": "えいが",
+   "kanji": "映画",
+   "reading": "eiga",
+   "distractors": "こさしす",
+   "meanings": [
+    "phim",
+    "movie, film",
+    "movie, film",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_310",
+   "kana": "セーター",
+   "kanji": "",
+   "reading": "seetaa",
+   "distractors": "エオカキ",
+   "meanings": [
+    "áo len",
+    "sweater",
+    "sweater",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_154",
+   "kana": "がっこう",
+   "kanji": "学校",
+   "reading": "gakkou",
+   "distractors": "せそたち",
+   "meanings": [
+    "trường học",
+    "a school",
+    "a school",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_201",
+   "kana": "くつ",
+   "kanji": "靴",
+   "reading": "kutsu",
+   "distractors": "あいうえ",
+   "meanings": [
+    "giày",
+    "shoes, footwear",
+    "shoes, footwear",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "n5_093",
+   "kana": "おおぜい",
+   "kanji": "大勢",
+   "reading": "oozei",
+   "distractors": "きくけこ",
+   "meanings": [
+    "đông người",
+    "great number of people",
+    "great number of people",
+    "",
+    ""
+   ]
+  }
+ ]
+}
