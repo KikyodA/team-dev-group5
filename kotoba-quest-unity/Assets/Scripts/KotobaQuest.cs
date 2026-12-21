@@ -623,7 +623,7 @@ public sealed partial class KotobaQuest : MonoBehaviour
             float progress = (float)(round.Question + 1) / round.Total;
             Filled(header, "Current progress", accent, 700, 45, trackWidth * progress, 8, true);
         }
-        Label(header, round.CurrentWord.IsCustom ? T("custom_word") : T("category_fruit"), Muted, 16,
+        Label(header, T(round.CurrentWord.CategoryKey), Muted, 16,
             24, 42, 300, 24, TextAnchor.MiddleLeft);
         AttachAudioSettings(layout, SettingsButton(header, 960, 7), canExitLevel: true);
 

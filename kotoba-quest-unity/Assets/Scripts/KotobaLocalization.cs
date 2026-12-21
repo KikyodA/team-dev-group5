@@ -54,6 +54,7 @@ public static class KotobaLocalization
         { "level_short", new[] { "Ải {0}", "Level {0}", "ステージ{0}", "스테이지 {0}", "第{0}关" } },
         { "question_n", new[] { "Câu {0}/{1}", "Question {0}/{1}", "問題 {0}/{1}", "문제 {0}/{1}", "第{0}/{1}题" } },
         { "custom_word", new[] { "Từ đã thêm", "Your word", "追加した単語", "추가한 단어", "已添加的单词" } },
+        { "category_n5", new[] { "JLPT N5", "JLPT N5", "JLPT N5", "JLPT N5", "JLPT N5" } },
         { "category_fruit", new[] { "Trái cây", "Fruit", "くだもの", "과일", "水果" } },
         { "guess_picture", new[] { "Đoán từ qua hình", "Guess from the picture", "絵を見て当てよう", "그림 보고 맞히기", "看图猜词" } },
         { "listen", new[] { "Nghe phát âm", "Listen", "発音を聞く", "발음 듣기", "听发音" } },
