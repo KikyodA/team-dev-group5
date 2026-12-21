@@ -308,7 +308,7 @@ public sealed partial class KotobaQuest
     {
         int blockers = StudyBlockingTileCount(index);
         if (blockers == 0) return true;
-        ShowStudyDropHint($"Dời {blockers} khối đang chắn trước.");
+        ShowStudyDropHint(F("move_blockers", blockers));
         return false;
     }
 
@@ -329,14 +329,14 @@ public sealed partial class KotobaQuest
                 StartCoroutine(Pulse(slots[answerSlot].Rect));
                 CheckStudyAnswer();
             }
-            else if (source.Index != answerSlot) ShowStudyDropHint("Ô đáp án này đã có chữ.");
+            else if (source.Index != answerSlot) ShowStudyDropHint(T("slot_taken"));
             return;
         }
 
         var target = FindStudyShelf(position, out var shelfPoint);
         if (target == studyMonkeyShelf || IsOverStudyMonkey(position))
         {
-            ShowStudyDropHint(source.FromSlot ? "Hãy trả khối về ván thường." : "Hàng đáp án đã đầy.");
+            ShowStudyDropHint(source.FromSlot ? T("return_block") : T("answer_full"));
             return;
         }
 
@@ -383,7 +383,7 @@ public sealed partial class KotobaQuest
         }
         if (row.Count == StudyLettersPerShelf)
         {
-            ShowStudyDropHint("Ván này đã đủ 6 khối.");
+            ShowStudyDropHint(T("board_full"));
             return;
         }
 
@@ -500,7 +500,7 @@ public sealed partial class KotobaQuest
         studyResolving = true;
         bool outOfLives = !correct && LoseChallengeHeart();
         feedback.color = correct ? Green : Coral;
-        feedback.text = correct ? "Chính xác!" : outOfLives ? "Hết mạng!" : "Chưa đúng. Đang xáo lại các khối…";
+        feedback.text = correct ? T("correct") : outOfLives ? T("out_of_lives") : T("wrong_shuffle");
         if (studyGuide != null) studyGuide.ShowReaction(correct);
         Play(correct ? "correct" : "wrong");
         if (correct) RefreshChallengeHealth();

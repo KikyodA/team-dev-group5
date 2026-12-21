@@ -6,16 +6,22 @@ internal sealed class KotobaRound
 {
     internal sealed class Word
     {
-        public readonly string Image, Kana, Reading, Meaning, Distractors, Kanji;
+        public readonly string Image, Kana, Reading, Distractors, Kanji;
         public readonly bool IsCustom;
+        private readonly string meaning;
+        private readonly string[] meanings;
+
+        /// <summary>Meaning in the current UI language. Words the player added keep the meaning they typed.</summary>
+        public string Meaning => meanings != null ? KotobaLocalization.Pick(meanings) : meaning;
 
         public Word(string image, string kana, string reading, string meaning, string distractors,
-            bool isCustom = false, string kanji = "")
+            bool isCustom = false, string kanji = "", string[] meanings = null)
         {
             Image = image;
             Kana = kana;
             Reading = reading;
-            Meaning = meaning;
+            this.meaning = meaning;
+            this.meanings = meanings;
             Distractors = distractors;
             IsCustom = isCustom;
             Kanji = kanji;
@@ -27,12 +33,18 @@ internal sealed class KotobaRound
 
     private static readonly Word[] Words =
     {
-        new Word("apple", "リンゴ", "ringo", "quả táo", "ラマクセ", kanji: "林檎"),
-        new Word("banana", "バナナ", "banana", "quả chuối", "ゴイマセ"),
-        new Word("grapes", "ぶどう", "budō", "quả nho", "みなすき", kanji: "葡萄"),
-        new Word("watermelon", "すいか", "suika", "quả dưa hấu", "うこもき", kanji: "西瓜"),
-        new Word("strawberry", "いちご", "ichigo", "quả dâu tây", "ぶかしき", kanji: "苺"),
-        new Word("peach", "もも", "momo", "quả đào", "みこかき", kanji: "桃")
+        new Word("apple", "リンゴ", "ringo", "quả táo", "ラマクセ", kanji: "林檎",
+            meanings: new[] { "quả táo", "apple", "apple", "사과", "苹果" }),
+        new Word("banana", "バナナ", "banana", "quả chuối", "ゴイマセ",
+            meanings: new[] { "quả chuối", "banana", "banana", "바나나", "香蕉" }),
+        new Word("grapes", "ぶどう", "budō", "quả nho", "みなすき", kanji: "葡萄",
+            meanings: new[] { "quả nho", "grapes", "grapes", "포도", "葡萄" }),
+        new Word("watermelon", "すいか", "suika", "quả dưa hấu", "うこもき", kanji: "西瓜",
+            meanings: new[] { "quả dưa hấu", "watermelon", "watermelon", "수박", "西瓜" }),
+        new Word("strawberry", "いちご", "ichigo", "quả dâu tây", "ぶかしき", kanji: "苺",
+            meanings: new[] { "quả dâu tây", "strawberry", "strawberry", "딸기", "草莓" }),
+        new Word("peach", "もも", "momo", "quả đào", "みこかき", kanji: "桃",
+            meanings: new[] { "quả đào", "peach", "peach", "복숭아", "桃子" })
     };
 
     public const int AdventureLevelsPerGroup = 4;

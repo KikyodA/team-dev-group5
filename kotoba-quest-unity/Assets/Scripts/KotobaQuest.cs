@@ -246,6 +246,26 @@ public sealed partial class KotobaQuest : MonoBehaviour
     }
 
     private string T(string key) => KotobaLocalization.Get(key);
+    private string F(string key, params object[] args) => KotobaLocalization.Format(key, args);
+
+    // Noto Sans CJK JP draws Simplified Chinese with Japanese glyph shapes. If a font named
+    // KotobaFontSC (e.g. Noto Sans SC) is placed in Assets/Resources, it is used for Chinese.
+    private Font chineseFont;
+    private bool chineseFontLoaded;
+
+    private Font UiFont
+    {
+        get
+        {
+            if (KotobaLocalization.Current != KotobaLanguage.Chinese) return font;
+            if (!chineseFontLoaded)
+            {
+                chineseFont = Resources.Load<Font>("KotobaFontSC");
+                chineseFontLoaded = true;
+            }
+            return chineseFont != null ? chineseFont : font;
+        }
+    }
 
     private void BuildLanguageSelector(RectTransform parent, bool firstLaunch, UnityEngine.Events.UnityAction onChosen)
     {
@@ -568,20 +588,20 @@ public sealed partial class KotobaQuest : MonoBehaviour
         var cover = Filled(card, "Summary art", challenge ? Lilac : WarmTile, 20, 20, 440, 220, true).rectTransform;
         Label(cover, challenge ? $"{round.Score}/{round.Total}" : fiveWords ? $"{round.Total}/{round.Total}" : round.CurrentWord.Kana,
             accent, 60, 20, 16, 400, 178, TextAnchor.MiddleCenter, true);
-        Label(card, challenge ? "THÁCH ĐẤU" : "PHIÊU LƯU",
+        Label(card, challenge ? T("challenge_caps") : T("adventure_caps"),
             accent, 16, 20, 260, 440, 35, TextAnchor.MiddleCenter, true);
-        Label(card, challenge ? (round.ChallengeFailed ? "THỬ LẠI!" : "CHIẾN THẮNG!") : $"Hoàn thành ải {round.LevelIndex + 1}",
+        Label(card, challenge ? (round.ChallengeFailed ? T("retry_caps") : T("victory_caps")) : F("level_complete", round.LevelIndex + 1),
             Ink, 35, 20, 306, 440, 60, TextAnchor.MiddleCenter, true);
-        Label(card, challenge ? (round.ChallengeFailed ? "Hết thời gian hoặc 3 trái tim. Hãy thử lại ải thách đấu."
-                : $"Bạn đánh bại phù thủy với {round.Score} từ đúng ngay lần thử đầu tiên.")
-            : fiveWords ? $"Bạn đã ghép đúng cả {round.Total} từ."
+        Label(card, challenge ? (round.ChallengeFailed ? T("challenge_failed")
+                : F("challenge_won", round.Score))
+            : fiveWords ? F("all_words_correct", round.Total)
                 : $"{round.CurrentWord.Reading} · {round.CurrentWord.Meaning}", Muted, 20, 38, 390, 404, 95);
 
         int nextLevel = round.LevelIndex + 1;
         bool hasNextLevel = nextLevel < round.LevelCount;
-        Action(card, hasNextLevel ? $"Sang ải {nextLevel + 1}  →" : "Chơi lại",
+        Action(card, hasNextLevel ? F("next_level", nextLevel + 1) : T("play_again"),
             true, 68, 566, 344, 59, () => PlayLevel(hasNextLevel ? nextLevel : round.LevelIndex));
-        Action(card, "Chọn ải", false, 68, 634, 344, 37, GoToLevelMap);
+        Action(card, T("choose_level"), false, 68, 634, 344, 37, GoToLevelMap);
     }
 
     private void ShowRound(RectTransform layout)
@@ -591,24 +611,24 @@ public sealed partial class KotobaQuest : MonoBehaviour
         var panelColor = new Color32(255, 247, 233, 255);
         Color surface = challenge ? new Color32(250, 230, 221, 255) : WarmTile;
         var header = Filled(layout, "Progress header", Paper, 0, 0, 1040, 74, true).rectTransform;
-        string levelType = challenge ? "Thách đấu" : "Phiêu lưu";
-        Label(header, $"Ải {round.LevelIndex + 1} · {levelType}", Ink, 25, 24, 7, 330, 36,
+        string levelType = challenge ? T("level_challenge") : T("level_adventure");
+        Label(header, F("level_header", round.LevelIndex + 1, levelType), Ink, 25, 24, 7, 330, 36,
             TextAnchor.MiddleLeft, true);
         if (challenge)
         {
-            Label(header, $"Câu {round.Question + 1}/{round.Total}", Ink, 18, 690, 8, 236, 30,
+            Label(header, F("question_n", round.Question + 1, round.Total), Ink, 18, 690, 8, 236, 30,
                 TextAnchor.MiddleRight, true);
             const float trackWidth = 226;
             Filled(header, "Progress track", WarmLine, 700, 45, trackWidth, 8, true);
             float progress = (float)(round.Question + 1) / round.Total;
             Filled(header, "Current progress", accent, 700, 45, trackWidth * progress, 8, true);
         }
-        Label(header, round.CurrentWord.IsCustom ? "Từ đã thêm" : "Trái cây", Muted, 16,
+        Label(header, round.CurrentWord.IsCustom ? T("custom_word") : T("category_fruit"), Muted, 16,
             24, 42, 300, 24, TextAnchor.MiddleLeft);
         AttachAudioSettings(layout, SettingsButton(header, 960, 7), canExitLevel: true);
 
         var question = Filled(layout, "Question card", panelColor, 0, 92, 390, 460, true).rectTransform;
-        Label(question, "Đoán từ qua hình", Ink, 26, 20, 10, 350, 45, TextAnchor.MiddleCenter, true);
+        Label(question, T("guess_picture"), Ink, 26, 20, 10, 350, 45, TextAnchor.MiddleCenter, true);
         const float pictureWidth = 354;
         const float pictureHeight = 300;
         const float imageSize = 242;
@@ -628,13 +648,13 @@ public sealed partial class KotobaQuest : MonoBehaviour
         if (art.texture == null)
             Debug.LogWarning("Missing question image: " + round.CurrentWord.Image);
         wordPronunciation = Resources.Load<AudioClip>("Audio/Pronunciation/" + round.CurrentWord.Image);
-        pronunciation = Action(question, "Nghe phát âm", false, 208, 385, 164, 52, PlayPronunciation);
+        pronunciation = Action(question, T("listen"), false, 208, 385, 164, 52, PlayPronunciation);
         pronunciation.image.color = WarmLine;
         pronunciation.interactable = wordPronunciation != null;
         pronunciation.gameObject.SetActive(!challenge && wordPronunciation != null);
         float hintWidth = wordPronunciation == null ? pictureWidth : 175;
         readingHint = Filled(question, "Reading hint", WarmTile, 18, 374, hintWidth, 67, true).rectTransform;
-        Label(readingHint, "Cách đọc", Muted, 14, 13, 4, hintWidth - 26, 22, TextAnchor.MiddleLeft);
+        Label(readingHint, T("reading"), Muted, 14, 13, 4, hintWidth - 26, 22, TextAnchor.MiddleLeft);
         var reading = Label(readingHint, round.CurrentWord.Reading, accent, 23, 13, 25, hintWidth - 26, 38,
             TextAnchor.MiddleLeft, true);
         reading.resizeTextForBestFit = true;
@@ -644,8 +664,8 @@ public sealed partial class KotobaQuest : MonoBehaviour
         StartCoroutine(FloatFruit(fruit));
 
         var answer = Filled(layout, "Answer card", panelColor, 408, 92, 632, 460, true).rectTransform;
-        Label(answer, "Ghép từ tiếng Nhật", Ink, 31, 23, 13, 586, 50, TextAnchor.MiddleLeft, true);
-        Label(answer, "Kéo chữ vào hàng đáp án. Chữ sẽ tự điền ô tiếp theo.", Muted, 17, 24, 64, 584, 34,
+        Label(answer, T("build_word"), Ink, 31, 23, 13, 586, 50, TextAnchor.MiddleLeft, true);
+        Label(answer, T("build_hint"), Muted, 17, 24, 64, 584, 34,
             TextAnchor.MiddleLeft);
 
         answerRow = Filled(answer, "Vùng thả đáp án", new Color32(251, 243, 233, 255), 22, 109, 588, 105, true).rectTransform;
@@ -676,14 +696,14 @@ public sealed partial class KotobaQuest : MonoBehaviour
         }
 
         feedback = Label(answer, "", Green, 18, 22, 332, 588, 40, TextAnchor.MiddleCenter, true);
-        clear = Action(answer, "Xóa chữ", false, 22, 382, 162, 57, () =>
+        clear = Action(answer, T("clear_letters"), false, 22, 382, 162, 57, () =>
         {
             if (dragSource != null) return;
             round.Clear();
             ChangeBoard("remove");
         });
         clear.image.color = WarmTile;
-        check = Action(answer, "Kiểm tra", true, 201, 382, 409, 57, CheckOrAdvance);
+        check = Action(answer, T("check"), true, 201, 382, 409, 57, CheckOrAdvance);
         check.image.color = accent;
         check.GetComponentInChildren<Text>().fontSize = 21;
         RenderLetters();
@@ -797,21 +817,21 @@ public sealed partial class KotobaQuest : MonoBehaviour
         if (outcome == KotobaRound.Answer.Retry)
         {
             feedback.color = Coral;
-            feedback.text = "Chưa đúng. Hãy đổi thứ tự các chữ và thử lại.";
+            feedback.text = T("wrong_retry");
             Play("wrong");
             StartCoroutine(Shake(answerRow));
             return;
         }
 
         feedback.color = Green;
-        feedback.text = $"Chính xác!   {round.CurrentWord.Kana}  ·  {round.CurrentWord.Meaning}";
+        feedback.text = $"{T("correct")}   {round.CurrentWord.Kana}  ·  {round.CurrentWord.Meaning}";
         readingHint.gameObject.SetActive(true);
         pronunciation.gameObject.SetActive(wordPronunciation != null);
         RenderLetters();
         tray.gameObject.SetActive(false);
         clear.gameObject.SetActive(false);
-        check.GetComponentInChildren<Text>().text = round.Question + 1 < round.Total ? "Câu tiếp theo  →"
-            : round.CurrentStage == KotobaRound.Stage.Challenge ? "Xem kết quả  →" : "Hoàn thành ải  →";
+        check.GetComponentInChildren<Text>().text = round.Question + 1 < round.Total ? T("next_question")
+            : round.CurrentStage == KotobaRound.Stage.Challenge ? T("see_results") : T("finish_level");
         Play("correct");
         StartCoroutine(Pulse(answerRow));
         StartCoroutine(Celebrate());
@@ -963,7 +983,7 @@ public sealed partial class KotobaQuest : MonoBehaviour
         float width, float height, TextAnchor alignment = TextAnchor.MiddleCenter, bool bold = false)
     {
         var label = Rect(parent, "Text", x, y, width, height).gameObject.AddComponent<Text>();
-        label.font = font;
+        label.font = UiFont;
         label.fontSize = size;
         label.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
         label.alignment = alignment;

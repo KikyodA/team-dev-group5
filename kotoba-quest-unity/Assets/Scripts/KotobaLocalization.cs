@@ -36,7 +36,78 @@ public static class KotobaLocalization
         { "exit_hint", new[] { "Bạn sẽ trở về bản đồ ải.", "You will return to the level map.", "ステージマップに戻ります。", "스테이지 맵으로 돌아갑니다.", "您将返回关卡地图。" } },
         { "stay", new[] { "Ở lại", "Stay", "続ける", "계속하기", "继续" } },
         { "drop_answer", new[] { "Đưa vào đáp án", "Drop into answer", "答えに入れる", "정답 칸에 놓기", "放入答案" } },
-        { "no_image", new[] { "Chưa có ảnh", "No image", "画像がありません", "이미지가 없습니다", "暂无图片" } }
+        { "no_image", new[] { "Chưa có ảnh", "No image", "画像がありません", "이미지가 없습니다", "暂无图片" } },
+        { "adventure_caps", new[] { "PHIÊU LƯU", "ADVENTURE", "アドベンチャー", "모험", "冒险" } },
+        { "challenge_caps", new[] { "THÁCH ĐẤU", "CHALLENGE", "チャレンジ", "도전", "挑战" } },
+        { "level_adventure", new[] { "Phiêu lưu", "Adventure", "アドベンチャー", "모험", "冒险" } },
+        { "level_challenge", new[] { "Thách đấu", "Challenge", "チャレンジ", "도전", "挑战" } },
+        { "retry_caps", new[] { "THỬ LẠI!", "TRY AGAIN!", "もう一度！", "다시 도전!", "再试一次！" } },
+        { "victory_caps", new[] { "CHIẾN THẮNG!", "VICTORY!", "勝利！", "승리!", "胜利！" } },
+        { "level_complete", new[] { "Hoàn thành ải {0}", "Level {0} complete", "ステージ{0}クリア", "스테이지 {0} 완료", "第{0}关完成" } },
+        { "challenge_failed", new[] { "Hết thời gian hoặc 3 trái tim. Hãy thử lại ải thách đấu.", "Out of time or hearts. Try the challenge again.", "時間切れか、ハートがなくなりました。もう一度挑戦しましょう。", "시간이 다 되었거나 하트를 모두 잃었습니다. 도전을 다시 해 보세요.", "时间到了或心已用完。请再次挑战。" } },
+        { "challenge_won", new[] { "Bạn đánh bại phù thủy với {0} từ đúng ngay lần thử đầu tiên.", "You beat the witch with {0} words right on the first try.", "{0}語を一回で正解して魔女を倒しました！", "첫 시도에 단어 {0}개를 맞혀 마녀를 물리쳤습니다.", "你一次答对{0}个单词，打败了女巫。" } },
+        { "all_words_correct", new[] { "Bạn đã ghép đúng cả {0} từ.", "You matched all {0} words.", "{0}語すべて正解しました。", "단어 {0}개를 모두 맞혔습니다.", "你答对了全部{0}个单词。" } },
+        { "next_level", new[] { "Sang ải {0}  →", "Level {0}  →", "ステージ{0}へ  →", "스테이지 {0}  →", "前往第{0}关  →" } },
+        { "play_again", new[] { "Chơi lại", "Play again", "もう一度", "다시 하기", "再玩一次" } },
+        { "choose_level", new[] { "Chọn ải", "Choose level", "ステージを選ぶ", "스테이지 선택", "选择关卡" } },
+        { "level_header", new[] { "Ải {0} · {1}", "Level {0} · {1}", "ステージ{0} · {1}", "스테이지 {0} · {1}", "第{0}关 · {1}" } },
+        { "level_short", new[] { "Ải {0}", "Level {0}", "ステージ{0}", "스테이지 {0}", "第{0}关" } },
+        { "question_n", new[] { "Câu {0}/{1}", "Question {0}/{1}", "問題 {0}/{1}", "문제 {0}/{1}", "第{0}/{1}题" } },
+        { "custom_word", new[] { "Từ đã thêm", "Your word", "追加した単語", "추가한 단어", "已添加的单词" } },
+        { "category_fruit", new[] { "Trái cây", "Fruit", "くだもの", "과일", "水果" } },
+        { "guess_picture", new[] { "Đoán từ qua hình", "Guess from the picture", "絵を見て当てよう", "그림 보고 맞히기", "看图猜词" } },
+        { "listen", new[] { "Nghe phát âm", "Listen", "発音を聞く", "발음 듣기", "听发音" } },
+        { "reading", new[] { "Cách đọc", "Reading", "読み方", "읽는 법", "读法" } },
+        { "build_word", new[] { "Ghép từ tiếng Nhật", "Build the Japanese word", "日本語の単語を作ろう", "일본어 단어 만들기", "拼出日语单词" } },
+        { "build_hint", new[] { "Kéo chữ vào hàng đáp án. Chữ sẽ tự điền ô tiếp theo.", "Drag letters into the answer row. Each one fills the next box.", "文字を答えの列にドラッグ。次のマスに自動で入ります。", "글자를 정답 줄로 끌어 놓으세요. 다음 칸에 자동으로 채워집니다.", "把字拖到答案行，会自动填入下一格。" } },
+        { "clear_letters", new[] { "Xóa chữ", "Clear", "消す", "지우기", "清除" } },
+        { "check", new[] { "Kiểm tra", "Check", "チェック", "확인", "检查" } },
+        { "wrong_retry", new[] { "Chưa đúng. Hãy đổi thứ tự các chữ và thử lại.", "Not quite. Rearrange the letters and try again.", "ちがいます。文字の順番を変えてもう一度。", "틀렸어요. 글자 순서를 바꿔 다시 해 보세요.", "不对。调整字的顺序再试一次。" } },
+        { "correct", new[] { "Chính xác!", "Correct!", "正解！", "정답!", "正确！" } },
+        { "next_question", new[] { "Câu tiếp theo  →", "Next question  →", "次の問題  →", "다음 문제  →", "下一题  →" } },
+        { "see_results", new[] { "Xem kết quả  →", "See results  →", "結果を見る  →", "결과 보기  →", "查看结果  →" } },
+        { "finish_level", new[] { "Hoàn thành ải  →", "Finish level  →", "ステージ完了  →", "스테이지 완료  →", "完成关卡  →" } },
+        { "jlpt_preparing", new[] { "N{0}: bộ từ vựng đang được chuẩn bị", "N{0}: vocabulary coming soon", "N{0}：単語を準備中です", "N{0}: 단어 준비 중", "N{0}：词汇准备中" } },
+        { "map_level_caps", new[] { "ẢI {0}", "LEVEL {0}", "ステージ{0}", "스테이지 {0}", "第{0}关" } },
+        { "map_challenge_caps", new[] { "ẢI {0} · THÁCH ĐẤU", "LEVEL {0} · CHALLENGE", "ステージ{0} · チャレンジ", "스테이지 {0} · 도전", "第{0}关 · 挑战" } },
+        { "challenge_n_caps", new[] { "THÁCH ĐẤU {0}", "CHALLENGE {0}", "チャレンジ{0}", "도전 {0}", "挑战 {0}" } },
+        { "play_caps", new[] { "CHƠI", "PLAY", "プレイ", "플레이", "开始" } },
+        { "progress", new[] { "N5 · Đã qua {0}/{1}", "N5 · Cleared {0}/{1}", "N5 · クリア {0}/{1}", "N5 · 클리어 {0}/{1}", "N5 · 已通过 {0}/{1}" } },
+        { "word_japanese", new[] { "Từ tiếng Nhật", "Japanese word", "日本語の単語", "일본어 단어", "日语单词" } },
+        { "word_romaji", new[] { "Cách đọc bằng chữ Latin", "Reading in Latin letters", "ローマ字の読み方", "로마자 읽기", "罗马字读法" } },
+        { "word_meaning", new[] { "Nghĩa tiếng Việt", "Meaning (English)", "意味", "뜻 (한국어)", "中文意思" } },
+        { "example_kana", new[] { "Ví dụ: さくら", "e.g. さくら", "例：さくら", "예: さくら", "例如：さくら" } },
+        { "example_reading", new[] { "Ví dụ: sakura", "e.g. sakura", "例：sakura", "예: sakura", "例如：sakura" } },
+        { "example_meaning", new[] { "Ví dụ: hoa anh đào", "e.g. cherry blossom", "例：cherry blossom", "예: 벚꽃", "例如：樱花" } },
+        { "illustration", new[] { "Ảnh minh họa", "Picture", "イラスト", "그림", "插图" } },
+        { "image_limits", new[] { "JPG hoặc PNG · tối đa 8 MB", "JPG or PNG · up to 8 MB", "JPGまたはPNG・最大8MB", "JPG 또는 PNG · 최대 8MB", "JPG或PNG · 最大8 MB" } },
+        { "image_path", new[] { "Đường dẫn tệp ảnh", "Image file path", "画像ファイルのパス", "이미지 파일 경로", "图片文件路径" } },
+        { "choose_image_title", new[] { "Chọn ảnh minh họa", "Choose a picture", "イラストを選ぶ", "그림 선택", "选择插图" } },
+        { "image_filter", new[] { "Ảnh JPG và PNG", "JPG and PNG images", "JPG・PNG画像", "JPG 및 PNG 이미지", "JPG和PNG图片" } },
+        { "image_chosen", new[] { "Đã chọn ảnh.", "Picture selected.", "画像を選びました。", "그림을 선택했습니다.", "已选择图片。" } },
+        { "choose_file", new[] { "Chọn tệp…", "Choose file…", "ファイルを選ぶ…", "파일 선택…", "选择文件…" } },
+        { "use_path", new[] { "Dùng đường dẫn", "Use path", "パスを使う", "경로 사용", "使用路径" } },
+        { "save_word", new[] { "Lưu từ", "Save word", "単語を保存", "단어 저장", "保存单词" } },
+        { "witch_caps", new[] { "PHÙ THỦY", "WITCH", "魔女", "마녀", "女巫" } },
+        { "move_blockers", new[] { "Dời {0} khối đang chắn trước.", "Move the {0} blocks in front first.", "前をふさぐ{0}個のブロックを先に動かそう。", "앞을 막는 블록 {0}개를 먼저 옮기세요.", "先移开挡在前面的{0}个方块。" } },
+        { "slot_taken", new[] { "Ô đáp án này đã có chữ.", "This answer box is already filled.", "この答えのマスはもう埋まっています。", "이 정답 칸에는 이미 글자가 있습니다.", "这个答案格已经有字了。" } },
+        { "return_block", new[] { "Hãy trả khối về ván thường.", "Put the block back on the board.", "ブロックを盤に戻してください。", "블록을 판으로 되돌리세요.", "请把方块放回棋盘。" } },
+        { "answer_full", new[] { "Hàng đáp án đã đầy.", "The answer row is full.", "答えの列がいっぱいです。", "정답 줄이 가득 찼습니다.", "答案行已满。" } },
+        { "board_full", new[] { "Ván này đã đủ 6 khối.", "This board already has 6 blocks.", "この盤はもう6個のブロックでいっぱいです。", "이 판에는 이미 블록 6개가 있습니다.", "这块棋盘已经有6个方块。" } },
+        { "out_of_lives", new[] { "Hết mạng!", "Out of lives!", "ライフがなくなりました！", "목숨을 모두 잃었습니다!", "生命用完了！" } },
+        { "wrong_shuffle", new[] { "Chưa đúng. Đang xáo lại các khối…", "Not quite. Shuffling the blocks…", "ちがいます。ブロックをシャッフル中…", "틀렸어요. 블록을 섞는 중…", "不对。正在重新打乱方块…" } },
+        { "err_invalid_chars", new[] { "Từ tiếng Nhật có ký tự không hợp lệ.", "The Japanese word has invalid characters.", "日本語の単語に使えない文字があります。", "일본어 단어에 사용할 수 없는 문자가 있습니다.", "日语单词含有无效字符。" } },
+        { "err_kana_length", new[] { "Nhập từ tiếng Nhật từ 1 đến 6 chữ hiragana hoặc katakana.", "Enter a Japanese word of 1 to 6 hiragana or katakana.", "ひらがなかカタカナで1〜6文字の単語を入力してください。", "히라가나 또는 가타카나 1~6자로 입력하세요.", "请输入1到6个平假名或片假名。" } },
+        { "err_need_reading", new[] { "Nhập cả cách đọc và nghĩa của từ.", "Enter both the reading and the meaning.", "読み方と意味を両方入力してください。", "읽는 법과 뜻을 모두 입력하세요.", "请同时输入读法和意思。" } },
+        { "err_duplicate", new[] { "Từ này đã có trong bộ câu hỏi.", "This word is already in the quiz.", "この単語はすでに問題にあります。", "이 단어는 이미 문제에 있습니다.", "这个单词已经在题库中。" } },
+        { "err_need_image", new[] { "Chọn ảnh minh họa trước khi lưu.", "Choose a picture before saving.", "保存する前にイラストを選んでください。", "저장하기 전에 그림을 선택하세요.", "保存前请选择插图。" } },
+        { "err_save_failed", new[] { "Không lưu được từ trên thiết bị này.", "Could not save the word on this device.", "この端末に単語を保存できませんでした。", "이 기기에 단어를 저장하지 못했습니다.", "无法在此设备上保存单词。" } },
+        { "saved_word", new[] { "Đã lưu {0}. Từ này sẽ có trong lượt vượt ải mới.", "Saved {0}. It will appear in your next adventure.", "{0}を保存しました。次の挑戦から出題されます。", "{0}을(를) 저장했습니다. 다음 모험부터 나옵니다.", "已保存{0}。下一轮闯关时会出现。" } },
+        { "err_choose_image", new[] { "Chọn ảnh JPG hoặc PNG.", "Choose a JPG or PNG picture.", "JPGかPNGの画像を選んでください。", "JPG 또는 PNG 그림을 선택하세요.", "请选择JPG或PNG图片。" } },
+        { "err_image_format", new[] { "Ảnh cần có định dạng JPG hoặc PNG.", "The picture must be JPG or PNG.", "画像はJPGかPNG形式にしてください。", "그림은 JPG 또는 PNG 형식이어야 합니다.", "图片必须是JPG或PNG格式。" } },
+        { "err_image_size", new[] { "Chọn tệp ảnh có sẵn và nhỏ hơn 8 MB.", "Choose an existing image file under 8 MB.", "8MB未満の画像ファイルを選んでください。", "8MB 미만의 이미지 파일을 선택하세요.", "请选择小于8 MB的图片文件。" } },
+        { "err_image_read", new[] { "Không đọc được tệp ảnh này.", "Could not read this image file.", "この画像ファイルを読み込めませんでした。", "이 이미지 파일을 읽을 수 없습니다.", "无法读取此图片文件。" } },
+        { "err_image_path", new[] { "Không mở được đường dẫn ảnh.", "Could not open the image path.", "画像のパスを開けませんでした。", "이미지 경로를 열 수 없습니다.", "无法打开图片路径。" } }
     };
 
     public static KotobaLanguage Current
@@ -56,7 +127,26 @@ public static class KotobaLocalization
     public static string Get(string key)
     {
         if (!Text.TryGetValue(key, out var translations)) return key;
-        return translations[(int)Current];
+        return Pick(translations);
+    }
+
+    /// <summary>Translated text with {0}, {1}… filled in, e.g. Format("level_short", 3).</summary>
+    public static string Format(string key, params object[] args)
+    {
+        string pattern = Get(key);
+        try { return string.Format(pattern, args); }
+        catch (FormatException) { return pattern; }
+    }
+
+    /// <summary>Picks the entry for the current language; falls back to English, then Vietnamese.</summary>
+    public static string Pick(string[] translations)
+    {
+        if (translations == null || translations.Length == 0) return string.Empty;
+        int index = (int)Current;
+        if (index < translations.Length && !string.IsNullOrEmpty(translations[index])) return translations[index];
+        int english = (int)KotobaLanguage.English;
+        if (english < translations.Length && !string.IsNullOrEmpty(translations[english])) return translations[english];
+        return translations[0];
     }
 
     public static string NativeName(KotobaLanguage language)
@@ -71,15 +161,19 @@ public static class KotobaLocalization
         }
     }
 
+    /// <summary>
+    /// Short language code shown on the language buttons. Flag emoji are not in KotobaFont
+    /// (Noto Sans CJK JP) and Unity's legacy Text cannot draw colour emoji, so they showed as boxes.
+    /// </summary>
     public static string Flag(KotobaLanguage language)
     {
         switch (language)
         {
-            case KotobaLanguage.English: return "🇬🇧";
-            case KotobaLanguage.Japanese: return "🇯🇵";
-            case KotobaLanguage.Korean: return "🇰🇷";
-            case KotobaLanguage.Chinese: return "🇨🇳";
-            default: return "🇻🇳";
+            case KotobaLanguage.English: return "EN";
+            case KotobaLanguage.Japanese: return "JA";
+            case KotobaLanguage.Korean: return "KO";
+            case KotobaLanguage.Chinese: return "ZH";
+            default: return "VI";
         }
     }
 }

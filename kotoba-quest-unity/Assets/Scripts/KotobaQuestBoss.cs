@@ -77,7 +77,7 @@ public sealed partial class KotobaQuest
                 12 + i * 59, 53, 55, 23, true);
             challengeHealthSegments[i] = Filled(socket.transform, "Máu còn lại", new Color32(235, 43, 69, 255),
                 2, 2, 51, 19, true);
-            Label(health, "Ải " + (round.LevelIndex - 3 + i), Paper, 13,
+            Label(health, F("level_short", round.LevelIndex - 3 + i), Paper, 13,
                 12 + i * 59, 78, 55, 20, TextAnchor.MiddleCenter, true);
         }
         RefreshChallengeHealth();
@@ -91,7 +91,7 @@ public sealed partial class KotobaQuest
         challengeTimeLabel.text = $"{wholeSeconds / 60:00}:{wholeSeconds % 60:00}";
         for (int i = 0; i < challengeHeartIcons.Length; i++)
             if (challengeHeartIcons[i] != null) challengeHeartIcons[i].enabled = i < challengeLives;
-        challengeHealthLabel.text = "PHÙ THỦY";
+        challengeHealthLabel.text = T("witch_caps");
         for (int i = 0; i < challengeHealthSegments.Length; i++)
             if (challengeHealthSegments[i] != null) challengeHealthSegments[i].enabled = i >= cleared;
     }
