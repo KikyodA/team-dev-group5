@@ -530,7 +530,11 @@ public sealed partial class KotobaQuest
                 ShowScreen();
                 yield break;
             }
-            if (round.Question % KotobaRound.StudyWordsPerLevel == 0) RebuildStudyTiles();
+            if (round.Question % KotobaRound.StudyWordsPerLevel == 0)
+            {
+                RebuildStudyTiles();
+                ResetChallengeTimer();
+            }
             BuildStudyQuestion();
         }
         else yield return AnimateStudyShuffle(view);

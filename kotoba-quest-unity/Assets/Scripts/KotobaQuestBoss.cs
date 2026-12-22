@@ -19,10 +19,13 @@ public sealed partial class KotobaQuest
     private Image[] challengeHeartIcons;
     private Sprite challengeHeartSprite, challengeClockSprite, challengeSuctionSprite;
 
+    // Time for each group of 5 words. The clock starts again whenever the next group begins.
+    private const float ChallengeSecondsPerGroup = 180f;
+
     private void BeginChallengeStatus(RectTransform view)
     {
         challengeLives = 3;
-        challengeSeconds = 180f;
+        challengeSeconds = ChallengeSecondsPerGroup;
         if (challengeTimer != null) StopCoroutine(challengeTimer);
         challengeTimer = StartCoroutine(RunChallengeTimer(view));
     }
@@ -43,6 +46,14 @@ public sealed partial class KotobaQuest
                 yield break;
             }
         }
+    }
+
+    /// <summary>Gives the full time back when the challenge moves on to its next 5 words.</summary>
+    private void ResetChallengeTimer()
+    {
+        if (!KotobaRound.IsChallengeLevel(round.LevelIndex)) return;
+        challengeSeconds = ChallengeSecondsPerGroup;
+        RefreshChallengeHealth();
     }
 
     private bool LoseChallengeHeart()
