@@ -24,8 +24,12 @@ public sealed partial class KotobaQuest
 
     private void BeginChallengeStatus(RectTransform view)
     {
-        challengeLives = 3;
-        challengeSeconds = ChallengeSecondsPerGroup;
+        // Laying the same screen out again (window resized) must not hand back lives or time.
+        if (!rebuildingScreen)
+        {
+            challengeLives = 3;
+            challengeSeconds = ChallengeSecondsPerGroup;
+        }
         if (challengeTimer != null) StopCoroutine(challengeTimer);
         challengeTimer = StartCoroutine(RunChallengeTimer(view));
     }
@@ -66,6 +70,11 @@ public sealed partial class KotobaQuest
 
     private void ShowChallengeHealth(RectTransform parent)
     {
+        if (portrait)
+        {
+            ShowPortraitChallengeHealth(parent);
+            return;
+        }
         var health = Filled(parent, "Thanh trạng thái thách đấu", new Color32(37, 17, 28, 235),
             0, 0, 264, 104, true).rectTransform;
         health.anchorMin = health.anchorMax = health.pivot = new Vector2(1f, 1f);
@@ -96,13 +105,13 @@ public sealed partial class KotobaQuest
 
     private void RefreshChallengeHealth()
     {
-        if (!KotobaRound.IsChallengeLevel(round.LevelIndex) || challengeHealthLabel == null) return;
+        if (!KotobaRound.IsChallengeLevel(round.LevelIndex) || challengeTimeLabel == null) return;
         int cleared = round.ChallengeGroupsCompleted;
         int wholeSeconds = Mathf.CeilToInt(challengeSeconds);
         challengeTimeLabel.text = $"{wholeSeconds / 60:00}:{wholeSeconds % 60:00}";
         for (int i = 0; i < challengeHeartIcons.Length; i++)
             if (challengeHeartIcons[i] != null) challengeHeartIcons[i].enabled = i < challengeLives;
-        challengeHealthLabel.text = T("witch_caps");
+        if (challengeHealthLabel != null) challengeHealthLabel.text = T("witch_caps");
         for (int i = 0; i < challengeHealthSegments.Length; i++)
             if (challengeHealthSegments[i] != null) challengeHealthSegments[i].enabled = i >= cleared;
     }
@@ -117,9 +126,8 @@ public sealed partial class KotobaQuest
         return image;
     }
 
-    private static Sprite CreateChallengeIcon(bool heart)
+    private static Sprite CreateChallengeIcon(bool heart, int size = 48)
     {
-        const int size = 48;
         var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
         {
             filterMode = FilterMode.Bilinear,
@@ -133,7 +141,9 @@ public sealed partial class KotobaQuest
             bool draw;
             if (heart)
             {
-                float value = Mathf.Pow(px * px + py * py - .72f, 3f) - px * px * Mathf.Pow(py, 3f);
+                // Scaled so the whole heart fits; otherwise its lobes are cut off by the texture's edge.
+                float hx = px * 1.16f, hy = py * 1.16f + .06f;
+                float value = Mathf.Pow(hx * hx + hy * hy - .72f, 3f) - hx * hx * Mathf.Pow(hy, 3f);
                 draw = value <= 0f;
             }
             else
@@ -171,16 +181,16 @@ public sealed partial class KotobaQuest
         return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(.5f, .5f), size);
     }
 
-    private void ShowChallengeWitch()
+    private void ShowChallengeWitch(RectTransform scene)
     {
-        if (!KotobaRound.IsChallengeLevel(round.LevelIndex) || backdrop == null) return;
+        if (!KotobaRound.IsChallengeLevel(round.LevelIndex) || scene == null) return;
         if (challengeReachFrames == null)
         {
             challengeReachFrames = Resources.LoadAll<Texture2D>("Backgrounds/ChallengeReach");
             System.Array.Sort(challengeReachFrames,
                 (a, b) => string.CompareOrdinal(a.name, b.name));
         }
-        challengeWitch = backdrop.GetComponent<RawImage>();
+        challengeWitch = scene.GetComponent<RawImage>();
         if (challengeReachFrames.Length == 0)
         {
             challengeWitch.texture = Resources.Load<Texture2D>("Backgrounds/ChallengeGate");
@@ -189,6 +199,15 @@ public sealed partial class KotobaQuest
         challengeWitch.texture = challengeReachFrames[0];
         challengeWitch.uvRect = new Rect(0f, 0f, 1f, 1f);
         challengeWitch.raycastTarget = false;
+    }
+
+    /// <summary>Shows one pose. The arm is also drawn in front of the shelves and the letter it holds.</summary>
+    private void SetWitchPose(RawImage witch, RawImage arm, int frame)
+    {
+        witch.texture = challengeReachFrames[frame];
+        if (arm == null) return;
+        arm.enabled = frame > 0 && frame <= challengeReachArms.Length;
+        if (arm.enabled) arm.texture = challengeReachArms[frame - 1];
     }
 
     private IEnumerator AnimateChallengeWitch(RectTransform view)
@@ -207,6 +226,8 @@ public sealed partial class KotobaQuest
                 if (tiles[i].Face.enabled) available.Add(i);
             if (available.Count == 0) continue;
             yield return ReachForStudyTile(view, available[Random.Range(0, available.Count)]);
+            // One letter at a time: she waits until the player has won it back.
+            while (stolenTile >= 0 && view != null && view.gameObject.activeInHierarchy) yield return null;
         }
     }
 
@@ -221,7 +242,11 @@ public sealed partial class KotobaQuest
         if (!cell.Face.enabled) yield break;
         studyBossBusy = true;
         RenderLetters();
-        var overlay = FillParent(view, "Phù thủy lấy khối chữ");
+        RawImage arm = AddWitchArm();
+        // Under the arm, so the letter ends up in her palm with the fingers in front.
+        var overlay = FillParent(studyControls, "Phù thủy lấy khối chữ");
+        overlay.SetSiblingIndex(arm != null ? arm.transform.GetSiblingIndex()
+            : studyQuestionLayer.GetSiblingIndex());
         var heldTile = Filled(overlay, "Khối đang bị phù thủy lấy", Clay,
             0, 0, StudyIceSize, StudyIceSize, true);
         var held = heldTile.rectTransform;
@@ -254,23 +279,23 @@ public sealed partial class KotobaQuest
             for (int frame = 1; frame < challengeReachFrames.Length; frame++)
             {
                 if (view == null || !view.gameObject.activeInHierarchy) yield break;
-                witch.texture = challengeReachFrames[frame];
+                SetWitchPose(witch, arm, frame);
                 yield return new WaitForSecondsRealtime(ChallengeFrameTime);
             }
 
             if (view == null || !view.gameObject.activeInHierarchy) yield break;
             Vector2 origin = StudyPoint(overlay, cell.Rect, .5f, .5f);
-            Vector2 grasp = StudyPoint(overlay, witch.rectTransform, .5f, .31f);
+            Vector2 grasp = StudyPoint(overlay, witch.rectTransform, StolenLetterSpot.x, StolenLetterSpot.y);
+            float palmScale = StolenLetterScale;
             cell.Face.enabled = false;
             cell.Label.enabled = false;
             if (cell.Snow != null) cell.Snow.enabled = false;
             heldTile.gameObject.SetActive(true);
             Play("pick");
 
-            const float liftTime = .18f;
-            const float holdTime = .24f;
-            const float returnTime = .18f;
-            const float total = liftTime + holdTime + returnTime;
+            const float liftTime = .28f;
+            const float holdTime = .12f;
+            const float total = liftTime + holdTime;
             for (float elapsed = 0f; elapsed < total; elapsed += Time.unscaledDeltaTime)
             {
                 if (view == null || !view.gameObject.activeInHierarchy) yield break;
@@ -278,7 +303,7 @@ public sealed partial class KotobaQuest
                 {
                     float pull = Mathf.SmoothStep(0f, 1f, elapsed / liftTime);
                     held.anchoredPosition = Vector2.Lerp(origin, grasp, pull);
-                    held.localScale = Vector3.one * Mathf.Lerp(1f, .10f, pull);
+                    held.localScale = Vector3.one * Mathf.Lerp(1f, palmScale, pull);
                     suctionGlow.anchoredPosition = held.anchoredPosition;
                     suctionGlow.GetComponent<Image>().color = new Color(1f, .3f, .72f, .42f * (1f - pull));
                     for (int i = 0; i < sparks.Length; i++)
@@ -292,48 +317,36 @@ public sealed partial class KotobaQuest
                         sparks[i].color = Color.Lerp(new Color(92f / 255f, .85f, 1f), new Color(1f, .28f, .68f), pull);
                     }
                 }
-                else if (elapsed < liftTime + holdTime)
-                {
-                    held.anchoredPosition = grasp;
-                    held.localScale = Vector3.one * .10f;
-                    suctionGlow.GetComponent<Image>().color = Color.clear;
-                    foreach (var spark in sparks) spark.enabled = false;
-                }
                 else
                 {
-                    float returnPull = Mathf.SmoothStep(0f, 1f, (elapsed - liftTime - holdTime) / returnTime);
-                    held.anchoredPosition = Vector2.Lerp(grasp, origin, returnPull);
-                    held.localScale = Vector3.one * Mathf.Lerp(.10f, 1f, returnPull);
+                    held.anchoredPosition = grasp;
+                    held.localScale = Vector3.one * palmScale;
                     suctionGlow.GetComponent<Image>().color = Color.clear;
                     foreach (var spark in sparks) spark.enabled = false;
                 }
                 yield return null;
             }
 
-            heldTile.gameObject.SetActive(false);
-            cell.Face.enabled = true;
-            cell.Label.enabled = true;
-            if (cell.Snow != null) cell.Snow.enabled = studyJewelIce == null;
-            Play("place");
-            for (int frame = challengeReachFrames.Length - 2; frame >= 0; frame--)
-            {
-                if (view == null || !view.gameObject.activeInHierarchy) yield break;
-                witch.texture = challengeReachFrames[frame];
-                yield return new WaitForSecondsRealtime(ChallengeFrameTime);
-            }
+            if (view == null || !view.gameObject.activeInHierarchy) yield break;
+            // Her arm stays out, with the letter closed inside her palm.
+            stolenTile = index;
+            stolenArm = arm;
         }
         finally
         {
             if (overlay != null) Destroy(overlay.gameObject);
-            if (witch != null) witch.texture = challengeReachFrames[0];
+            if (stolenTile != index)
+            {
+                if (arm != null) Destroy(arm.gameObject);
+                if (witch != null) witch.texture = challengeReachFrames[0];
+            }
             // An old screen must not unlock or redraw a newly opened level.
             if (view != null && view.gameObject.activeInHierarchy && witch == challengeWitch)
             {
-                cell.Face.enabled = true;
                 cell.Label.enabled = true;
-                if (cell.Snow != null) cell.Snow.enabled = studyJewelIce == null;
                 studyBossBusy = false;
                 RenderLetters();
+                if (stolenTile == index) ShowStolenLetter();
             }
         }
     }

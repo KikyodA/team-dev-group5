@@ -30,3 +30,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Word pictures (`Assets/Resources/Fruit/n5_*.png`) and hit icons (`Assets/Resources/Brand/WitchHit*.png`)
+
+These pictures use graphics from [Twemoji](https://github.com/jdecked/twemoji),
+Copyright Twitter, Inc and other contributors, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Changes: icons were resized to 128 x 128, and some pictures combine two or more icons or add simple shapes.

@@ -16,7 +16,12 @@ public sealed partial class KotobaQuest
     private Sprite studyIce, studySnow;
     private Sprite[] studyJewelIce;
     private const float StudyIceSize = 60f;
-    private const float StudyAnswerSize = StudyIceSize / 3f;
+    private float studyAnswerSize = 46f;
+    private static readonly Color StudyPanelFill = new Color32(255, 247, 234, 255);
+    private static readonly Color StudyWordInk = new Color32(92, 46, 24, 255);
+    private static readonly Color StudySoftInk = new Color32(150, 112, 88, 255);
+    private static readonly Color StudyDivider = new Color32(236, 208, 178, 255);
+    private static readonly Color StudyEmptySlot = new Color32(243, 229, 211, 255);
     private const int StudyLettersPerShelf = KotobaRound.StudyShelfCapacity;
     private const float StudyShelfLetterGap = 4f;
     private const float StudyShelfDropMargin = 22f;
@@ -33,6 +38,7 @@ public sealed partial class KotobaQuest
     private void ShowStudyPuzzle(RectTransform controls, RectTransform monkeyShelf,
         IReadOnlyList<RectTransform> letterShelves, KotobaStudyGuide guide)
     {
+        ClearStolenLetter();
         studyGuide = guide;
         studyControls = controls;
         studyQuestionLayer = null;
@@ -62,8 +68,9 @@ public sealed partial class KotobaQuest
         bool challenge = KotobaRound.IsChallengeLevel(round.LevelIndex);
         if (challenge) BeginChallengeStatus(page);
         var monkeyRect = Rect(monkeyShelf, "Khỉ nhặt chữ bằng hai tay", 0, 0,
-            challenge ? 98 : 130, challenge ? 94 : 124);
-        PlaceStudyItem(monkeyRect, .40f);
+            portrait ? (challenge ? 92 : 118) : challenge ? 98 : 130,
+            portrait ? (challenge ? 88 : 113) : challenge ? 94 : 124);
+        PlaceStudyItem(monkeyRect, portrait ? .12f : .40f);
         studyMonkey = monkeyRect.gameObject.AddComponent<RawImage>();
         studyMonkey.texture = Resources.Load<Texture2D>(challenge ? "Brand/StudyMonkeyScared" : "Brand/StudyMonkey");
         studyMonkey.enabled = studyMonkey.texture != null;
@@ -71,11 +78,11 @@ public sealed partial class KotobaQuest
         SetStudyMonkeyFrame(0);
         if (studyMonkey.enabled) StartCoroutine(AnimateStudyMonkeyIdle(monkeyRect));
 
-        const float dropWidth = 108f;
-        float dropHeight = challenge ? 30f : 56f;
+        float dropWidth = portrait ? 122f : 108f;
+        float dropHeight = portrait ? 56f : challenge ? 30f : 56f;
         studyDrop = Filled(monkeyShelf, "Khu vực đưa chữ vào đáp án", WarmLine, 0, 0, dropWidth, dropHeight, true);
-        PlaceStudyItem(studyDrop.rectTransform, .63f);
-        studyDrop.rectTransform.anchoredPosition = Vector2.up * (challenge ? 62f : StudyIceSize + 8f);
+        PlaceStudyItem(studyDrop.rectTransform, portrait ? .86f : .63f);
+        studyDrop.rectTransform.anchoredPosition = Vector2.up * (portrait ? 4f : challenge ? 62f : StudyIceSize + 8f);
         var dropLabel = Label(studyDrop.rectTransform, T("drop_answer"), Clay, 14, 0, 0, dropWidth, dropHeight,
             TextAnchor.MiddleCenter, true);
         dropLabel.resizeTextForBestFit = true;
@@ -90,6 +97,7 @@ public sealed partial class KotobaQuest
 
     private void RebuildStudyTiles()
     {
+        ClearStolenLetter();
         if (tiles != null)
             foreach (var cell in tiles)
                 if (cell.Rect != null) Destroy(cell.Rect.gameObject);
@@ -118,6 +126,11 @@ public sealed partial class KotobaQuest
         }
         studyQuestionLayer = FillParent(studyControls, "Từ vựng hiện tại");
         bool challenge = KotobaRound.IsChallengeLevel(round.LevelIndex);
+        if (portrait)
+        {
+            BuildPortraitQuestion(challenge);
+            return;
+        }
         float panelWidth = challenge ? 540f : 600f;
         float panelHeight = challenge ? 66f : 100f;
         var panel = Filled(studyQuestionLayer, "Khung gợi ý và đáp án", Clay,
@@ -125,68 +138,103 @@ public sealed partial class KotobaQuest
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(challenge ? 0f : .5f, 1f);
         panel.anchoredPosition = challenge ? new Vector2(16f, -16f) : new Vector2(0f, -38f);
         if (!challenge) panel.localScale = Vector3.one * .75f;
-        Filled(panel, "Nền khung chung", challenge ? Paper : WarmTile,
-            3, 3, panelWidth - 6f, panelHeight - 6f, true);
+        Filled(panel, "Nền khung chung", challenge ? Paper : StudyPanelFill,
+            2, 2, panelWidth - 4f, panelHeight - 4f, true);
 
+        // Hint on the left (picture, then word / reading / meaning in one column), answer on the right.
         var word = round.CurrentWord;
+        float pictureSize = challenge ? 46f : 60f;
+        float pictureX = challenge ? 25f : 20f;
+        float pictureY = (panelHeight - pictureSize) / 2f;
+        AddStudyPicture(panel, word, pictureX, pictureY, pictureSize);
+
         if (!challenge)
         {
             string hiragana = string.Concat(System.Linq.Enumerable.Select(word.Kana,
                 letter => letter >= 'ァ' && letter <= 'ヶ' ? (char)(letter - 0x60) : letter));
-            var kanji = Label(panel, word.Kanji, Clay, 28, 16, 8, 195, 40, TextAnchor.MiddleCenter, true);
-            kanji.verticalOverflow = VerticalWrapMode.Overflow;
-            var reading = Label(panel, hiragana, Clay, 26, 16, string.IsNullOrEmpty(word.Kanji) ? 31 : 48,
-                195, 34, TextAnchor.MiddleCenter, true);
-            reading.verticalOverflow = VerticalWrapMode.Overflow;
-            reading.resizeTextForBestFit = true;
-            reading.resizeTextMinSize = 14;
-            reading.resizeTextMaxSize = 26;
-            var meaning = Label(panel, word.Meaning, Clay, 20, 220, 72, 160, 24,
-                TextAnchor.MiddleCenter, true);
-            meaning.resizeTextForBestFit = true;
-            meaning.resizeTextMinSize = 11;
-            meaning.resizeTextMaxSize = 20;
+            bool hasKanji = !string.IsNullOrEmpty(word.Kanji);
+            StudyHintLine(panel, hasKanji ? word.Kanji : hiragana, StudyWordInk, 27, 15, hasKanji ? 7f : 17f, 42f, true);
+            if (hasKanji) StudyHintLine(panel, hiragana, Clay, 16, 11, 43f, 25f, false);
+            StudyHintLine(panel, word.Meaning, StudySoftInk, 14, 9, hasKanji ? 66f : 57f, 23f, false);
         }
+
+        float dividerX = challenge ? 96f : 246f;
+        float dividerInset = challenge ? 14f : 20f;
+        Filled(panel, "Vạch ngăn gợi ý và đáp án", StudyDivider, dividerX, dividerInset,
+            1.5f, panelHeight - 2f * dividerInset);
+
+        AddStudyCounter(panel, panelWidth);
+        float answerX = dividerX + 12f;
+        float answerWidth = panelWidth - 14f - answerX;
+        AddStudySlots(panel, answerX + answerWidth / 2f, panelHeight / 2f, answerWidth, challenge ? 42f : 46f);
+        AddStudyFeedback(panel, panelWidth, panelHeight);
+        if (challenge) ShowChallengeHealth(studyQuestionLayer);
+    }
+
+    private void AddStudyPicture(RectTransform panel, KotobaRound.Word word, float pictureX, float pictureY,
+        float pictureSize)
+    {
         var texture = LoadWordPicture(word);
-        float pictureHeight = challenge ? 50f : 70f;
-        float pictureWidth = challenge ? 140f : 160f;
-        float pictureX = challenge ? 120f : 220f;
         if (texture != null)
         {
-            float fit = Mathf.Min(pictureWidth / texture.width, pictureHeight / texture.height);
+            float fit = pictureSize / Mathf.Max(texture.width, texture.height);
             float width = texture.width * fit;
             float height = texture.height * fit;
-            var art = Rect(panel, "Ảnh của ải", pictureX + (pictureWidth - width) / 2f,
-                (challenge ? 9f : 3f) + (pictureHeight - height) / 2f, width, height).gameObject.AddComponent<RawImage>();
+            var art = Rect(panel, "Ảnh của ải", pictureX + (pictureSize - width) / 2f,
+                pictureY + (pictureSize - height) / 2f, width, height).gameObject.AddComponent<RawImage>();
             art.texture = texture;
             art.raycastTarget = false;
         }
-        else Label(panel, T("no_image"), Muted, 14, pictureX, 9, pictureWidth, pictureHeight);
-        Label(panel, $"{round.Question + 1}/{round.Total}", Clay, 15, panelWidth - 54f, 7, 42, 24,
-            TextAnchor.MiddleCenter, true);
+        else Label(panel, T("no_image"), Muted, 11, pictureX, pictureY, pictureSize, pictureSize);
+    }
 
-        float gap = challenge ? 4f : 12f;
+    private void AddStudyCounter(RectTransform panel, float panelWidth)
+    {
+        // The counter sits on the top edge of the frame, clear of the answer blocks.
+        var counter = Filled(panel, "Tiến độ từ vựng", Clay, panelWidth - 74f, -12f, 54f, 24f, true).rectTransform;
+        Label(counter, $"{round.Question + 1}/{round.Total}", Paper, 13, 0, 0, 54, 24,
+            TextAnchor.MiddleCenter, true);
+    }
+
+    private void AddStudySlots(RectTransform panel, float centerX, float centerY, float answerWidth, float maximumSize)
+    {
+        const float gap = 8f;
         int slotCount = round.Slots.Count;
-        float boardWidth = slotCount * (StudyAnswerSize + gap) - gap;
-        var board = Rect(panel, "Bảng đáp án", challenge ? 348 + (160 - boardWidth) / 2f
-            : 396 + (130 - boardWidth) / 2f,
-            (panelHeight - StudyAnswerSize) / 2f, boardWidth, StudyAnswerSize);
+        studyAnswerSize = Mathf.Min(maximumSize, (answerWidth - gap * (slotCount - 1)) / slotCount);
+        float boardWidth = slotCount * (studyAnswerSize + gap) - gap;
+        var board = Rect(panel, "Bảng đáp án", centerX - boardWidth / 2f,
+            centerY - studyAnswerSize / 2f, boardWidth, studyAnswerSize);
         answerRow = board;
         slots = new Cell[slotCount];
         for (int i = 0; i < slots.Length; i++)
         {
-            slots[i] = NewCell(board, i * (StudyAnswerSize + gap), 0f, StudyAnswerSize, StudyAnswerSize, null);
-            slots[i].Label.fontSize = 14;
+            slots[i] = NewCell(board, i * (studyAnswerSize + gap), 0f, studyAnswerSize, studyAnswerSize, null);
+            // The font's line height is about 1.45x its size; overflow keeps the letter from being clipped away.
+            slots[i].Label.fontSize = Mathf.RoundToInt(studyAnswerSize * .58f);
+            slots[i].Label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            slots[i].Label.verticalOverflow = VerticalWrapMode.Overflow;
             slots[i].Snow = AddStudySnow(slots[i].Face);
-            slots[i].Face.pixelsPerUnitMultiplier = 4f;
+            slots[i].Face.pixelsPerUnitMultiplier = 1.2f;
             WireDrag(slots[i], i, true);
         }
+    }
+
+    private void AddStudyFeedback(RectTransform panel, float panelWidth, float panelHeight)
+    {
         feedback = Label(panel, "", Green, 17, (panelWidth - 378f) / 2f, panelHeight + 1f, 378f, 26f,
             TextAnchor.MiddleCenter, true);
         var feedbackOutline = feedback.gameObject.AddComponent<Outline>();
         feedbackOutline.effectColor = Paper;
         feedbackOutline.effectDistance = new Vector2(1f, -1f);
-        if (challenge) ShowChallengeHealth(studyQuestionLayer);
+    }
+
+    private void StudyHintLine(RectTransform panel, string value, Color color, int size, int minimumSize,
+        float y, float height, bool bold)
+    {
+        var line = Label(panel, value, color, size, 94, y, 142, height, TextAnchor.MiddleLeft, bold);
+        line.resizeTextForBestFit = true;
+        line.resizeTextMinSize = minimumSize;
+        line.resizeTextMaxSize = size;
     }
 
     private void PlaceStudyTiles()
@@ -247,7 +295,7 @@ public sealed partial class KotobaQuest
         bool jewel = occupied && studyJewelIce != null;
         face.sprite = jewel ? studyJewelIce[tileIndex % studyJewelIce.Length] : frosted ? studyIce : rounded;
         face.type = frosted ? Image.Type.Simple : Image.Type.Sliced;
-        face.color = jewel ? Color.white : occupied ? StudyIceColor(tileIndex) : new Color32(226, 237, 243, 255);
+        face.color = jewel ? Color.white : occupied ? StudyIceColor(tileIndex) : StudyEmptySlot;
         Color linear = face.color.linear;
         float luminance = .2126f * linear.r + .7152f * linear.g + .0722f * linear.b;
         lettering.color = jewel ? Color.white : occupied ? (luminance < .22f ? Color.white : Ink) : Muted;
@@ -306,6 +354,8 @@ public sealed partial class KotobaQuest
 
     private bool CanLiftStudyTile(int index)
     {
+        // On a phone any block can be picked up; wide screens keep the "clear the way first" rule.
+        if (portrait) return true;
         int blockers = StudyBlockingTileCount(index);
         if (blockers == 0) return true;
         ShowStudyDropHint(F("move_blockers", blockers));
@@ -372,7 +422,8 @@ public sealed partial class KotobaQuest
             : StudyPoint(page, studyDrop.rectTransform, .5f, .5f);
     }
 
-    private void PlaceStudyLetterOnShelf(int tile, KotobaDrag source, RectTransform shelf, float requestedX)
+    // source is null when the letter comes back from the witch instead of the player's hand.
+    private bool PlaceStudyLetterOnShelf(int tile, KotobaDrag source, RectTransform shelf, float requestedX)
     {
         var row = new List<(RectTransform Block, float X)>(StudyLettersPerShelf);
         var incoming = tiles[tile].Rect;
@@ -383,8 +434,8 @@ public sealed partial class KotobaQuest
         }
         if (row.Count == StudyLettersPerShelf)
         {
-            ShowStudyDropHint(T("board_full"));
-            return;
+            if (source != null) ShowStudyDropHint(T("board_full"));
+            return false;
         }
 
         var bounds = shelf.rect;
@@ -396,11 +447,18 @@ public sealed partial class KotobaQuest
         const float preferredStep = StudyIceSize + StudyShelfLetterGap;
         float minimum = Mathf.Max(bounds.xMin, visibleLeft) + halfSize;
         float maximum = Mathf.Min(bounds.xMax, visibleRight) - halfSize;
-        if (maximum - minimum < row.Count * StudyIceSize) return;
-        if (source.FromSlot && !round.Remove(source.Index)) return;
+        if (maximum - minimum < row.Count * StudyIceSize) return false;
+        bool fromSlot = source != null && source.FromSlot;
+        if (fromSlot && !round.Remove(source.Index)) return false;
 
         row.Sort((a, b) => a.X.CompareTo(b.X));
         if (row.Count == 0) row.Add((incoming, requestedX));
+        else if (portrait || source == null)
+        {
+            // Blocks can leave gaps anywhere, so a block goes back exactly where it was dropped.
+            row.Add((incoming, requestedX));
+            row.Sort((a, b) => a.X.CompareTo(b.X));
+        }
         else if (shelf.pivot.x == 0f)
             row.Add((incoming, Mathf.Max(requestedX, row[row.Count - 1].X + preferredStep)));
         else
@@ -415,7 +473,8 @@ public sealed partial class KotobaQuest
             PlaceStudyItem(block, Mathf.InverseLerp(bounds.xMin, bounds.xMax, x));
             nextMinimum = x + step;
         }
-        ChangeBoard(source.FromSlot ? "remove" : "place");
+        ChangeBoard(fromSlot ? "remove" : "place");
+        return true;
     }
 
     private void TossStudyLetter(int index, Vector2 pickup)
@@ -467,10 +526,12 @@ public sealed partial class KotobaQuest
                 SetStudyMonkeyFrame(2);
                 float flight = (elapsed - grabTime - liftTime) / flightTime;
                 Vector2 target = StudyPoint(view, destination, .5f, .5f);
+                float answerScale = destination.rect.width * destination.lossyScale.x
+                    / (StudyIceSize * view.lossyScale.x);
                 token.anchoredPosition = Vector2.Lerp(launch, target, flight)
                     + Vector2.up * (4f * flight * (1f - flight) * 45f);
                 token.localRotation = Quaternion.Euler(0f, 0f, -22f * Mathf.Sin(flight * Mathf.PI));
-                token.localScale = Vector3.one * Mathf.Lerp(1f, StudyAnswerSize / StudyIceSize, flight);
+                token.localScale = Vector3.one * Mathf.Lerp(1f, answerScale, flight);
             }
             yield return null;
         }

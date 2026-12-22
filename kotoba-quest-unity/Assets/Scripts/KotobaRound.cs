@@ -124,6 +124,8 @@ internal sealed class KotobaRound
     public int ChallengeGroupsCompleted => (Question + (Solved ? 1 : 0)) / StudyWordsPerLevel;
     public int ChallengeSourceLevel => LevelIndex - AdventureLevelsPerGroup + ChallengeGroupsCompleted;
     public Word CurrentWord => order[Question];
+    /// <summary>The words of the level being played or just finished, in question order.</summary>
+    public IReadOnlyList<Word> PlayedWords => order;
     public bool Solved { get; private set; }
     public IReadOnlyList<char> Letters => letters;
     public IReadOnlyList<int> Slots => slots;
@@ -262,6 +264,18 @@ internal sealed class KotobaRound
         ChallengeFailed = true;
         CurrentStage = Stage.Results;
     }
+
+#if UNITY_EDITOR
+    /// <summary>Jumps to the end of a level so its result screen can be checked in the editor.</summary>
+    internal void PreviewEnd(bool lost)
+    {
+        Question = lost ? 7 : Total - 1;
+        Score = lost ? 5 : Math.Max(1, Total - 2);
+        Solved = !lost;
+        ChallengeFailed = lost;
+        CurrentStage = Stage.Results;
+    }
+#endif
 
     public int Add(int tile)
     {
