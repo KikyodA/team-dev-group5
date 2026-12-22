@@ -43,6 +43,11 @@ public sealed partial class KotobaQuest
 
     private void ShowJlptSelection()
     {
+        if (portrait)
+        {
+            ShowPortraitJlptSelection();
+            return;
+        }
         var controls = FillParent(page, "Chọn cấp độ JLPT");
         var layout = Centered(controls, "Các cấp độ JLPT", 900, 320);
         var heading = Label(layout, T("select_jlpt"), Clay, 36,
@@ -72,7 +77,7 @@ public sealed partial class KotobaQuest
                 }
                 else
                 {
-                    notice.text = $"N{level}: bộ từ vựng đang được chuẩn bị";
+                    notice.text = F("jlpt_preparing", level);
                 }
             }, 164f);
             button.name = "JLPT N" + level;
@@ -150,7 +155,7 @@ public sealed partial class KotobaQuest
             selected = index;
             tiles[selected].enabled = true;
             playLevelLabel.text = KotobaRound.IsChallengeLevel(index)
-                ? $"ẢI {index + 1} · THÁCH ĐẤU" : $"ẢI {index + 1}";
+                ? F("map_challenge_caps", index + 1) : F("map_level_caps", index + 1);
         }
 
         int firstUnfinished = -1;
@@ -188,13 +193,13 @@ public sealed partial class KotobaQuest
         play.anchoredPosition = new Vector2(-135, footerHeight + 112);
         Filled(play, "Viền vàng", new Color32(243, 168, 35, 255), 0, 4, 270, 88, true);
         Filled(play, "Đế nút chơi", new Color32(15, 103, 51, 255), 6, 6, 258, 79, true);
-        var playButton = Action(play, "CHƠI", true, 6, 0, 258, 77, () => PlayLevel(selected));
+        var playButton = Action(play, T("play_caps"), true, 6, 0, 258, 77, () => PlayLevel(selected));
         playButton.image.color = new Color32(19, 151, 66, 255);
         var playTitle = playButton.GetComponentInChildren<Text>();
         playTitle.fontSize = 36;
         playTitle.rectTransform.sizeDelta = new Vector2(250, 53);
         playLevelLabel = Label(playButton.transform, "", new Color32(255, 237, 129, 255), 17,
-            0, 49, 258, 23, TextAnchor.MiddleCenter, true);
+            0, 46, 258, 28, TextAnchor.MiddleCenter, true);
         SelectLevel(firstUnfinished < 0 ? round.LevelCount - 1 : firstUnfinished);
 
         void CenterSelected()
@@ -233,7 +238,7 @@ public sealed partial class KotobaQuest
         back.image.color = Clay;
         back.GetComponentInChildren<Text>().fontSize = 40;
 
-        var progress = Label(controls, $"N5 · Đã qua {completed}/{round.LevelCount}", Ink, 19,
+        var progress = Label(controls, F("progress", completed, round.LevelCount), Ink, 19,
             0, 12, 240, 54, TextAnchor.MiddleCenter, true);
         progress.rectTransform.anchorMin = progress.rectTransform.anchorMax = new Vector2(.5f, 1);
         progress.rectTransform.anchoredPosition = new Vector2(-120, -12);
@@ -245,13 +250,18 @@ public sealed partial class KotobaQuest
     private void ShowStudyRoom()
     {
         bool challenge = KotobaRound.IsChallengeLevel(round.LevelIndex);
+        if (portrait)
+        {
+            ShowPortraitStudyRoom(challenge);
+            return;
+        }
         var room = Resources.Load<Texture2D>(challenge ? "Backgrounds/ChallengeGateEmpty" : "Backgrounds/StudyRoom");
         if (room != null) ShowBackdrop(room, Color.white, (float)room.width / room.height);
         KotobaStudyGuide guide = null;
         challengeWitch = null;
         if (challenge)
         {
-            ShowChallengeWitch();
+            ShowChallengeWitch(backdrop);
         }
         else
         {
@@ -271,7 +281,8 @@ public sealed partial class KotobaQuest
             var title = Filled(controls, "Biển ải thách đấu", Paper, 0, 0, 150, 29, true).rectTransform;
             title.anchorMin = title.anchorMax = title.pivot = new Vector2(.5f, 1f);
             title.anchoredPosition = new Vector2(0f, -247f);
-            Label(title, $"THÁCH ĐẤU {round.LevelIndex + 1}", Clay, 17, 0, 0, 150, 29,
+            challengeTitle = title.gameObject;
+            Label(title, F("challenge_n_caps", round.LevelIndex + 1), Clay, 17, 0, 0, 150, 29,
                 TextAnchor.MiddleCenter, true);
         }
         var letterShelves = new List<RectTransform>(KotobaRound.StudyShelfCount);
@@ -419,7 +430,7 @@ public sealed partial class KotobaQuest
         var texture = LoadWordPicture(round.CurrentWord);
         if (texture == null)
         {
-            Label(frame, "Chưa có ảnh", Muted, 15, 0, 0, width, height);
+            Label(frame, T("no_image"), Muted, 15, 0, 0, width, height);
             return;
         }
 
@@ -480,6 +491,18 @@ public sealed partial class KotobaQuest
     private void AddMenuHeader(RectTransform layout, string heading, string backLabel,
         UnityEngine.Events.UnityAction navigateBack)
     {
+        if (portrait)
+        {
+            var bar = Filled(layout, "Menu header", Paper, 0, 0, 508, 72, true).rectTransform;
+            Action(bar, backLabel, false, 12, 13, 104, 46, navigateBack);
+            var title = Label(bar, heading, Ink, 24, 126, 10, 236, 52, TextAnchor.MiddleLeft, true);
+            title.resizeTextForBestFit = true;
+            title.resizeTextMinSize = 14;
+            title.resizeTextMaxSize = 24;
+            AttachAudioSettings(layout, SettingsButton(bar, 440, 6));
+            AddLanguageButton(bar, 380, 7);
+            return;
+        }
         var header = Filled(layout, "Menu header", Paper, 0, 0, 1040, 78, true).rectTransform;
         Action(header, backLabel, false, 17, 16, 142, 46, navigateBack);
         Label(header, heading, Ink, 30, 178, 13, 620, 53, TextAnchor.MiddleLeft, true);
@@ -489,35 +512,41 @@ public sealed partial class KotobaQuest
 
     private void ShowVocabulary()
     {
-        var layout = Centered(page, "Add vocabulary", 1040, 558);
+        // Upright phones stack the picture card under the word card.
+        float formWidth = portrait ? 508 : 585;
+        float pictureWidth = portrait ? 508 : 437;
+        float fieldWidth = formWidth - 50;
+        float previewWidth = pictureWidth - 44;
+        var layout = Centered(page, "Add vocabulary", portrait ? 508 : 1040, portrait ? 1026 : 558);
         AddMenuHeader(layout, T("add_words"), T("back"), GoToMenu);
-        var form = Filled(layout, "Word details", Paper, 0, 96, 585, 462, true).rectTransform;
-        var illustration = Filled(layout, "Word image", Paper, 603, 96, 437, 462, true).rectTransform;
-        Label(form, "Từ tiếng Nhật", Ink, 19, 25, 17, 517, 32, TextAnchor.MiddleLeft, true);
-        Label(form, "Cách đọc bằng chữ Latin", Ink, 19, 25, 114, 517, 32, TextAnchor.MiddleLeft, true);
-        Label(form, "Nghĩa tiếng Việt", Ink, 19, 25, 211, 517, 32, TextAnchor.MiddleLeft, true);
-        var kana = MakeTextField(form, "Ví dụ: さくら", 25, 52, 535, 50, 12);
-        var reading = MakeTextField(form, "Ví dụ: sakura", 25, 149, 535, 50, 30);
-        var meaning = MakeTextField(form, "Ví dụ: hoa anh đào", 25, 246, 535, 50, 48);
-        var feedback = Label(form, "", Muted, 16, 25, 308, 535, 61, TextAnchor.MiddleLeft);
+        var form = Filled(layout, "Word details", Paper, 0, portrait ? 86 : 96, formWidth, 462, true).rectTransform;
+        var illustration = Filled(layout, "Word image", Paper,
+            portrait ? 0 : 603, portrait ? 562 : 96, pictureWidth, 462, true).rectTransform;
+        Label(form, T("word_japanese"), Ink, 19, 25, 17, fieldWidth - 18, 32, TextAnchor.MiddleLeft, true);
+        Label(form, T("word_romaji"), Ink, 19, 25, 114, fieldWidth - 18, 32, TextAnchor.MiddleLeft, true);
+        Label(form, T("word_meaning"), Ink, 19, 25, 211, fieldWidth - 18, 32, TextAnchor.MiddleLeft, true);
+        var kana = MakeTextField(form, T("example_kana"), 25, 52, fieldWidth, 50, 12);
+        var reading = MakeTextField(form, T("example_reading"), 25, 149, fieldWidth, 50, 30);
+        var meaning = MakeTextField(form, T("example_meaning"), 25, 246, fieldWidth, 50, 48);
+        var feedback = Label(form, "", Muted, 16, 25, 308, fieldWidth, 61, TextAnchor.MiddleLeft);
         byte[] imageBytes = null;
 
-        Label(illustration, "Ảnh minh họa", Ink, 23, 23, 15, 391, 40, TextAnchor.MiddleLeft, true);
-        var frame = Filled(illustration, "Image preview frame", WarmTile, 22, 63, 393, 236, true).rectTransform;
-        var empty = Label(frame, "JPG hoặc PNG · tối đa 8 MB", Muted, 16, 15, 15, 363, 206);
-        var previewRect = Centered(frame, "Image preview", 363, 212);
+        Label(illustration, T("illustration"), Ink, 23, 23, 15, previewWidth - 2, 40, TextAnchor.MiddleLeft, true);
+        var frame = Filled(illustration, "Image preview frame", WarmTile, 22, 63, previewWidth, 236, true).rectTransform;
+        var empty = Label(frame, T("image_limits"), Muted, 16, 15, 15, previewWidth - 30, 206);
+        var previewRect = Centered(frame, "Image preview", previewWidth - 30, 212);
         var preview = previewRect.gameObject.AddComponent<RawImage>();
         preview.raycastTarget = false;
         preview.enabled = false;
-        var imagePath = MakeTextField(illustration, "Đường dẫn tệp ảnh", 22, 315, 393, 47, 0);
+        var imagePath = MakeTextField(illustration, T("image_path"), 22, 315, previewWidth, 47, 0);
 
         void ChooseImage()
         {
             string path = imagePath.text;
 #if UNITY_EDITOR
             if (string.IsNullOrWhiteSpace(path))
-                path = UnityEditor.EditorUtility.OpenFilePanelWithFilters("Chọn ảnh minh họa", "",
-                    new[] { "Ảnh JPG và PNG", "png,jpg,jpeg" });
+                path = UnityEditor.EditorUtility.OpenFilePanelWithFilters(T("choose_image_title"), "",
+                    new[] { T("image_filter"), "png,jpg,jpeg" });
 #endif
             if (string.IsNullOrWhiteSpace(path)) return;
             if (!KotobaVocabulary.TryReadImage(path, out var bytes, out var texture, out var message))
@@ -531,26 +560,27 @@ public sealed partial class KotobaQuest
             uploadedPicture = texture;
             imageBytes = bytes;
             preview.texture = texture;
-            float factor = Mathf.Min(363f / texture.width, 212f / texture.height);
+            float factor = Mathf.Min((previewWidth - 30f) / texture.width, 212f / texture.height);
             previewRect.sizeDelta = new Vector2(texture.width * factor, texture.height * factor);
             preview.enabled = true;
             empty.enabled = false;
-            feedback.text = "Đã chọn ảnh.";
+            feedback.text = T("image_chosen");
             feedback.color = Green;
         }
 
 #if UNITY_EDITOR
-        var choose = Action(illustration, "Chọn tệp…", false, 22, 379, 188, 54, () =>
+        var choose = Action(illustration, T("choose_file"), false, 22, 379, (previewWidth - 15) / 2f, 54, () =>
         {
             imagePath.text = "";
             ChooseImage();
         });
         choose.image.color = Lilac;
-        Action(illustration, "Dùng đường dẫn", false, 225, 379, 190, 54, ChooseImage);
+        Action(illustration, T("use_path"), false,
+            22 + (previewWidth + 15) / 2f, 379, (previewWidth - 15) / 2f, 54, ChooseImage);
 #else
-        Action(illustration, "Dùng đường dẫn", false, 22, 379, 393, 54, ChooseImage);
+        Action(illustration, T("use_path"), false, 22, 379, previewWidth, 54, ChooseImage);
 #endif
-        var save = Action(form, "Lưu từ", true, 25, 379, 535, 54, () =>
+        var save = Action(form, T("save_word"), true, 25, 379, fieldWidth, 54, () =>
         {
             bool saved = vocabulary.TrySave(kana.text, reading.text, meaning.text, imageBytes, out var message);
             feedback.text = message;

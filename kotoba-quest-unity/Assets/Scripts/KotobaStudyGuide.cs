@@ -21,6 +21,8 @@ public sealed class KotobaStudyGuide : MonoBehaviour
     private Pose pose;
     private float reactionStartedAt;
     private Vector2Int screenSize;
+    private float centerX = .5f;
+    private float fixedHeight;
 
     private void Awake()
     {
@@ -43,6 +45,15 @@ public sealed class KotobaStudyGuide : MonoBehaviour
         reaction.raycastTarget = false;
 
         SetBlend(0f);
+        FitAtDesk();
+    }
+
+    /// <summary>Used by the upright layout, where the room is only the top part of the screen.</summary>
+    public void FitCompactRoom(float center, float height)
+    {
+        centerX = center;
+        fixedHeight = height;
+        screenSize = Vector2Int.zero;
         FitAtDesk();
     }
 
@@ -114,10 +125,11 @@ public sealed class KotobaStudyGuide : MonoBehaviour
         screenSize = size;
         float visibleWidth = Mathf.Clamp01((float)size.x / size.y / RoomAspect);
         float height = Mathf.Min(.57f, visibleWidth * .94f * RoomAspect / PortraitAspect);
+        if (fixedHeight > 0f) height = fixedHeight;
         float halfWidth = height * PortraitAspect / RoomAspect / 2f;
         var rect = portrait.rectTransform;
-        rect.anchorMin = new Vector2(.5f - halfWidth, DeskItemsBottom);
-        rect.anchorMax = new Vector2(.5f + halfWidth, DeskItemsBottom + height);
+        rect.anchorMin = new Vector2(centerX - halfWidth, DeskItemsBottom);
+        rect.anchorMax = new Vector2(centerX + halfWidth, DeskItemsBottom + height);
         rect.offsetMin = rect.offsetMax = Vector2.zero;
     }
 

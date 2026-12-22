@@ -64,7 +64,7 @@ internal sealed class KotobaVocabulary
         }
         catch (ArgumentException)
         {
-            message = "Từ tiếng Nhật có ký tự không hợp lệ.";
+            message = KotobaLocalization.Get("err_invalid_chars");
             return false;
         }
         reading = reading.Trim();
@@ -72,22 +72,22 @@ internal sealed class KotobaVocabulary
 
         if (kana.Length < 1 || kana.Length > 6 || !kana.All(IsKana) || kana.All(letter => letter == 'ー'))
         {
-            message = "Nhập từ tiếng Nhật từ 1 đến 6 chữ hiragana hoặc katakana.";
+            message = KotobaLocalization.Get("err_kana_length");
             return false;
         }
         if (reading.Length == 0 || meaning.Length == 0)
         {
-            message = "Nhập cả cách đọc và nghĩa của từ.";
+            message = KotobaLocalization.Get("err_need_reading");
             return false;
         }
         if (KotobaRound.HasBuiltInWord(kana) || library.entries.Any(entry => SameKana(entry.kana, kana)))
         {
-            message = "Từ này đã có trong bộ câu hỏi.";
+            message = KotobaLocalization.Get("err_duplicate");
             return false;
         }
         if (image == null)
         {
-            message = "Chọn ảnh minh họa trước khi lưu.";
+            message = KotobaLocalization.Get("err_need_image");
             return false;
         }
 
@@ -103,11 +103,11 @@ internal sealed class KotobaVocabulary
         catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is PlayerPrefsException)
         {
             library.entries.Remove(entryToAdd);
-            message = "Không lưu được từ trên thiết bị này.";
+            message = KotobaLocalization.Get("err_save_failed");
             return false;
         }
 
-        message = $"Đã lưu {kana}. Từ này sẽ có trong lượt vượt ải mới.";
+        message = KotobaLocalization.Format("saved_word", kana);
         return true;
     }
 
@@ -118,7 +118,7 @@ internal sealed class KotobaVocabulary
         var file = path.Trim().Trim('"');
         if (file.Length == 0)
         {
-            message = "Chọn ảnh JPG hoặc PNG.";
+            message = KotobaLocalization.Get("err_choose_image");
             return false;
         }
 
@@ -127,29 +127,29 @@ internal sealed class KotobaVocabulary
             var extension = Path.GetExtension(file).ToLowerInvariant();
             if (extension != ".jpg" && extension != ".jpeg" && extension != ".png")
             {
-                message = "Ảnh cần có định dạng JPG hoặc PNG.";
+                message = KotobaLocalization.Get("err_image_format");
                 return false;
             }
             var info = new FileInfo(file);
             if (!info.Exists || info.Length == 0 || info.Length > MaximumImageBytes)
             {
-                message = "Chọn tệp ảnh có sẵn và nhỏ hơn 8 MB.";
+                message = KotobaLocalization.Get("err_image_size");
                 return false;
             }
             var data = File.ReadAllBytes(file);
             texture = DecodeImage(data);
             if (texture == null)
             {
-                message = "Không đọc được tệp ảnh này.";
+                message = KotobaLocalization.Get("err_image_read");
                 return false;
             }
             bytes = data;
-            message = "Đã chọn ảnh.";
+            message = KotobaLocalization.Get("image_chosen");
             return true;
         }
         catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is ArgumentException)
         {
-            message = "Không mở được đường dẫn ảnh.";
+            message = KotobaLocalization.Get("err_image_path");
             return false;
         }
     }
