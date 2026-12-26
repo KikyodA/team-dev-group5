@@ -174,6 +174,9 @@ public sealed partial class KotobaQuest
     private void AddStudyPicture(RectTransform panel, KotobaRound.Word word, float pictureX, float pictureY,
         float pictureSize)
     {
+        // Every picture sits in a frame of the same size, whatever its own shape.
+        Filled(panel, "Picture frame", Clay, pictureX - 4f, pictureY - 4f, pictureSize + 8f, pictureSize + 8f, true);
+        Filled(panel, "Picture mat", Paper, pictureX - 2f, pictureY - 2f, pictureSize + 4f, pictureSize + 4f, true);
         var texture = LoadWordPicture(word);
         if (texture != null)
         {
@@ -186,6 +189,9 @@ public sealed partial class KotobaQuest
             art.raycastTarget = false;
         }
         else Label(panel, T("no_image"), Muted, 11, pictureX, pictureY, pictureSize, pictureSize);
+        if (word.Jlpt.Length == 0) return;
+        var badge = Filled(panel, "JLPT badge", Clay, pictureX - 8f, pictureY - 8f, 28f, 18f, true).rectTransform;
+        Label(badge, word.Jlpt, Paper, 11, 0, 0, 28, 18, TextAnchor.MiddleCenter, true);
     }
 
     private void AddStudyCounter(RectTransform panel, float panelWidth)
@@ -586,8 +592,11 @@ public sealed partial class KotobaQuest
             round.Advance();
             if (round.CurrentStage == KotobaRound.Stage.Results)
             {
-                PlayerPrefs.SetInt(CompletedLevelKey + round.LevelIndex, 1);
-                PlayerPrefs.Save();
+                if (!round.IsReview)
+                {
+                    PlayerPrefs.SetInt(CompletedLevelKey + round.LevelIndex, 1);
+                    PlayerPrefs.Save();
+                }
                 ShowScreen();
                 yield break;
             }

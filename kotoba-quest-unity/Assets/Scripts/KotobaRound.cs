@@ -9,6 +9,8 @@ internal sealed class KotobaRound
     {
         public readonly string Image, Kana, Reading, Distractors, Kanji;
         public readonly bool IsCustom;
+        /// <summary>JLPT level shown with the word; empty for words the player added.</summary>
+        public string Jlpt => IsCustom ? "" : "N5";
         /// <summary>Localization key of the word's topic, shown in the level header.</summary>
         public readonly string CategoryKey;
         private readonly string meaning;
@@ -32,7 +34,7 @@ internal sealed class KotobaRound
         }
     }
 
-    public enum Stage { Home, Menu, Vocabulary, Levels, Study, Adventure, Challenge, Results, Jlpt }
+    public enum Stage { Home, Menu, Vocabulary, Levels, Study, Adventure, Challenge, Results, Jlpt, Stats, MyLevel }
     public enum Answer { Incomplete, Retry, Correct }
 
     private static readonly Word[] FruitWords =
@@ -110,6 +112,21 @@ internal sealed class KotobaRound
     private int[] slots;
     private bool[] studySpent;
     private bool attempted;
+    // Wrong answers and solved words of the level being played or just finished, by kana.
+    private readonly Dictionary<string, int> levelWrong = new Dictionary<string, int>();
+    private readonly HashSet<string> levelSolved = new HashSet<string>();
+    public int WrongInLevel(string kana) => levelWrong.TryGetValue(kana, out int count) ? count : 0;
+    public bool SolvedInLevel(string kana) => levelSolved.Contains(kana);
+    public int LevelMistakes => levelWrong.Values.Sum();
+    public IReadOnlyList<Word> MissedWords => order.Where(word => WrongInLevel(word.Kana) > 0)
+        .GroupBy(word => word.Kana).Select(group => group.First())
+        .OrderByDescending(word => WrongInLevel(word.Kana)).ToList();
+
+    private void ResetLevelStats()
+    {
+        levelWrong.Clear();
+        levelSolved.Clear();
+    }
     public Stage CurrentStage { get; private set; }
     public int Question { get; private set; }
     public int Score { get; private set; }
@@ -127,6 +144,11 @@ internal sealed class KotobaRound
     /// <summary>The words of the level being played or just finished, in question order.</summary>
     public IReadOnlyList<Word> PlayedWords => order;
     public bool Solved { get; private set; }
+    /// <summary>True while playing the extra level made of often-missed words.</summary>
+    public bool IsReview { get; private set; }
+    /// <summary>Localization key naming the extra level being played.</summary>
+    public string ReviewKey { get; private set; }
+    public bool IsMyLevel => IsReview && ReviewKey == "my_level";
     public IReadOnlyList<char> Letters => letters;
     public IReadOnlyList<int> Slots => slots;
     public bool Complete => slots.All(index => index >= 0);
@@ -138,10 +160,17 @@ internal sealed class KotobaRound
     public void ShowVocabulary() => CurrentStage = Stage.Vocabulary;
     public void ShowLevels() => CurrentStage = Stage.Levels;
     public void ShowJlpt() => CurrentStage = Stage.Jlpt;
+    public void ShowStats() => CurrentStage = Stage.Stats;
+    public void ShowMyLevel() => CurrentStage = Stage.MyLevel;
+
+    public static Word FindWord(string kana, IEnumerable<Word> addedWords)
+        => Words.Concat(addedWords).FirstOrDefault(word => word.Kana == kana);
 
     public void ShowStudy(int index)
     {
         ChallengeFailed = false;
+        IsReview = false;
+        ResetLevelStats();
         LevelIndex = index;
         bool challenge = IsChallengeLevel(index);
         // Each adventure level has its own 5 words (no overlap with the next level);
@@ -149,6 +178,22 @@ internal sealed class KotobaRound
         int first = StudyWordIndex(index);
         int count = (challenge ? AdventureLevelsPerGroup : 1) * StudyWordsPerLevel;
         order = Enumerable.Range(first, count).Select(position => levelWords[position % levelWords.Length]).ToArray();
+        Question = 0;
+        Score = 0;
+        CurrentStage = Stage.Study;
+        SetupStudyLetters();
+    }
+
+    /// <summary>Plays the given words in the study room, outside the level map.</summary>
+    public void ShowReview(IEnumerable<Word> words, string titleKey = "review_level",
+        int maximum = StudyWordsPerLevel)
+    {
+        ChallengeFailed = false;
+        IsReview = true;
+        ReviewKey = titleKey;
+        ResetLevelStats();
+        LevelIndex = 0;
+        order = words.Take(maximum).ToArray();
         Question = 0;
         Score = 0;
         CurrentStage = Stage.Study;
@@ -225,6 +270,7 @@ internal sealed class KotobaRound
     public void StartLevel(int index)
     {
         studySpent = null;
+        ResetLevelStats();
         LevelIndex = index;
         bool challenge = IsChallengeLevel(index);
         order = new Word[challenge ? AdventureLevelsPerGroup : 1];
@@ -315,6 +361,9 @@ internal sealed class KotobaRound
         Solved = guess == CurrentWord.Kana;
         if (Solved && !attempted && (CurrentStage == Stage.Challenge
             || (CurrentStage == Stage.Study && IsChallengeLevel(LevelIndex)))) Score++;
+        KotobaStats.Record(CurrentWord.Kana, Solved, !attempted);
+        if (Solved) levelSolved.Add(CurrentWord.Kana);
+        else levelWrong[CurrentWord.Kana] = WrongInLevel(CurrentWord.Kana) + 1;
         attempted = true;
         return Solved ? Answer.Correct : Answer.Retry;
     }

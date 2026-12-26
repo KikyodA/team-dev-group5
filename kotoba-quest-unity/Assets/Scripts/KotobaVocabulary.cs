@@ -8,7 +8,9 @@ using UnityEngine;
 internal sealed class KotobaVocabulary
 {
     private const string StoreKey = "Kotoba.CustomVocabulary";
-    private const int MaximumImageBytes = 8 * 1024 * 1024;
+    private const int MaximumImageBytes = 30 * 1024 * 1024;
+    // Larger pictures are shrunk to this many pixels on their longer side before saving.
+    private const int MaximumImageSide = 1024;
     private static string Images => Path.Combine(Application.persistentDataPath, "VocabularyImages");
 
     [Serializable]
@@ -18,6 +20,7 @@ internal sealed class KotobaVocabulary
         public string kana;
         public string reading;
         public string meaning;
+        public string kanji;
     }
 
     [Serializable]
@@ -52,12 +55,16 @@ internal sealed class KotobaVocabulary
             string palette = entry.kana.Any(letter => letter >= 'ァ' && letter <= 'ヺ') ? katakana : hiragana;
             string candidates = new string(palette.Where(letter => !entry.kana.Contains(letter)).ToArray());
             string distractions = new string(candidates.Take(KotobaRound.AdventureLevelsPerGroup).ToArray());
-            yield return new KotobaRound.Word(entry.id, entry.kana, entry.reading, entry.meaning, distractions, true);
+            yield return new KotobaRound.Word(entry.id, entry.kana, entry.reading, entry.meaning, distractions, true, entry.kanji ?? "");
         }
     }
 
-    public bool TrySave(string kana, string reading, string meaning, byte[] image, out string message)
+    /// <summary>Adds a word, or changes the word with editId. When editing, a null image keeps the old one.</summary>
+    public bool TrySave(string kana, string reading, string meaning, byte[] image, out string message,
+        string editId = null, string kanji = "")
     {
+        kanji = kanji.Trim();
+        var existing = editId == null ? null : library.entries.FirstOrDefault(entry => entry.id == editId);
         try
         {
             kana = kana.Trim().Normalize(NormalizationForm.FormKC);
@@ -80,35 +87,78 @@ internal sealed class KotobaVocabulary
             message = KotobaLocalization.Get("err_need_reading");
             return false;
         }
-        if (KotobaRound.HasBuiltInWord(kana) || library.entries.Any(entry => SameKana(entry.kana, kana)))
+        if (KotobaRound.HasBuiltInWord(kana) || library.entries.Any(entry => entry != existing && SameKana(entry.kana, kana)))
         {
             message = KotobaLocalization.Get("err_duplicate");
             return false;
         }
-        if (image == null)
+        if (image == null && existing == null)
         {
             message = KotobaLocalization.Get("err_need_image");
             return false;
         }
 
-        var entryToAdd = new Entry { id = Guid.NewGuid().ToString("N"), kana = kana, reading = reading, meaning = meaning };
+        var saved = new Entry
+        {
+            id = existing?.id ?? Guid.NewGuid().ToString("N"), kana = kana, reading = reading, meaning = meaning, kanji = kanji
+        };
+        int position = existing == null ? library.entries.Count : library.entries.IndexOf(existing);
         try
         {
             Directory.CreateDirectory(Images);
-            File.WriteAllBytes(ImagePath(entryToAdd.id), image);
-            library.entries.Add(entryToAdd);
-            PlayerPrefs.SetString(StoreKey, JsonUtility.ToJson(library));
-            PlayerPrefs.Save();
+            if (image != null) File.WriteAllBytes(ImagePath(saved.id), image);
+            if (existing == null) library.entries.Add(saved);
+            else library.entries[position] = saved;
+            Store();
         }
         catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is PlayerPrefsException)
         {
-            library.entries.Remove(entryToAdd);
+            if (existing == null) library.entries.Remove(saved);
+            else library.entries[position] = existing;
             message = KotobaLocalization.Get("err_save_failed");
             return false;
         }
 
+        // A changed spelling is a new word to learn, so its old record goes.
+        if (existing != null && existing.kana != saved.kana) KotobaStats.Remove(existing.kana);
         message = KotobaLocalization.Format("saved_word", kana);
         return true;
+    }
+
+    public bool Delete(string id)
+    {
+        int position = library.entries.FindIndex(entry => entry.id == id);
+        if (position < 0) return false;
+        var removed = library.entries[position];
+        library.entries.RemoveAt(position);
+        try
+        {
+            Store();
+        }
+        catch (PlayerPrefsException)
+        {
+            library.entries.Insert(position, removed);
+            return false;
+        }
+        KotobaStats.Remove(removed.kana);
+        try { File.Delete(ImagePath(id)); }
+        catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+        {
+            Debug.LogWarning("Could not delete the picture: " + error.Message);
+        }
+        return true;
+    }
+
+    private void Store()
+    {
+        PlayerPrefs.SetString(StoreKey, JsonUtility.ToJson(library));
+        PlayerPrefs.Save();
+    }
+
+    public static bool IsImagePath(string path)
+    {
+        var extension = Path.GetExtension(path).ToLowerInvariant();
+        return extension == ".jpg" || extension == ".jpeg" || extension == ".png";
     }
 
     public static bool TryReadImage(string path, out byte[] bytes, out Texture2D texture, out string message)
@@ -124,8 +174,7 @@ internal sealed class KotobaVocabulary
 
         try
         {
-            var extension = Path.GetExtension(file).ToLowerInvariant();
-            if (extension != ".jpg" && extension != ".jpeg" && extension != ".png")
+            if (!IsImagePath(file))
             {
                 message = KotobaLocalization.Get("err_image_format");
                 return false;
@@ -143,6 +192,13 @@ internal sealed class KotobaVocabulary
                 message = KotobaLocalization.Get("err_image_read");
                 return false;
             }
+            if (Mathf.Max(texture.width, texture.height) > MaximumImageSide)
+            {
+                var smaller = Shrink(texture);
+                UnityEngine.Object.Destroy(texture);
+                texture = smaller;
+                data = ImageConversion.EncodeToPNG(smaller);
+            }
             bytes = data;
             message = KotobaLocalization.Get("image_chosen");
             return true;
@@ -152,6 +208,23 @@ internal sealed class KotobaVocabulary
             message = KotobaLocalization.Get("err_image_path");
             return false;
         }
+    }
+
+    private static Texture2D Shrink(Texture2D source)
+    {
+        float scale = (float)MaximumImageSide / Mathf.Max(source.width, source.height);
+        int width = Mathf.Max(1, Mathf.RoundToInt(source.width * scale));
+        int height = Mathf.Max(1, Mathf.RoundToInt(source.height * scale));
+        var target = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
+        var previous = RenderTexture.active;
+        Graphics.Blit(source, target);
+        RenderTexture.active = target;
+        var result = new Texture2D(width, height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        result.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+        result.Apply();
+        RenderTexture.active = previous;
+        RenderTexture.ReleaseTemporary(target);
+        return result;
     }
 
     public static Texture2D LoadImage(string id)

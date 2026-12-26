@@ -192,8 +192,18 @@ public sealed partial class KotobaQuest : MonoBehaviour
             return;
         }
 
-        if (round.CurrentStage == KotobaRound.Stage.Menu || round.CurrentStage == KotobaRound.Stage.Vocabulary
-            || round.CurrentStage == KotobaRound.Stage.Levels || round.CurrentStage == KotobaRound.Stage.Jlpt)
+        if (round.CurrentStage == KotobaRound.Stage.Menu)
+        {
+            UseScale(1120, 650);
+            page = FillParent(safeRect, "Lobby");
+            ShowOrchardBackdrop();
+            ShowLobby();
+            return;
+        }
+
+        if (round.CurrentStage == KotobaRound.Stage.Vocabulary
+            || round.CurrentStage == KotobaRound.Stage.Levels || round.CurrentStage == KotobaRound.Stage.Jlpt
+            || round.CurrentStage == KotobaRound.Stage.Stats || round.CurrentStage == KotobaRound.Stage.MyLevel)
         {
             if (round.CurrentStage == KotobaRound.Stage.Levels) UseScale(480, 700);
             else UseScale(1120, 650);
@@ -205,8 +215,9 @@ public sealed partial class KotobaQuest : MonoBehaviour
                 if (levelMap) ShowBackdrop(background, Color.white, (float)background.width / background.height);
                 else ShowBackdrop(background, new Color(1f, .98f, .94f, .75f));
             }
-            if (round.CurrentStage == KotobaRound.Stage.Menu) ShowMenu();
-            else if (round.CurrentStage == KotobaRound.Stage.Jlpt) ShowJlptSelection();
+            if (round.CurrentStage == KotobaRound.Stage.Jlpt) ShowJlptSelection();
+            else if (round.CurrentStage == KotobaRound.Stage.Stats) ShowStats();
+            else if (round.CurrentStage == KotobaRound.Stage.MyLevel) ShowMyLevelBuilder();
             else if (round.CurrentStage == KotobaRound.Stage.Levels) ShowLevelMap();
             else ShowVocabulary();
             return;
@@ -285,28 +296,7 @@ public sealed partial class KotobaQuest : MonoBehaviour
 
     private void ShowHome()
     {
-        var treeTexture = Resources.Load<Texture2D>("Backgrounds/PeachTree");
-        var orchard = treeTexture != null ? Resources.Load<Texture2D>("Backgrounds/HomeOrchardPlate") : null;
-        bool layeredOrchard = orchard != null;
-        if (!layeredOrchard) orchard = Resources.Load<Texture2D>("Backgrounds/HomeOrchard");
-        if (orchard != null)
-        {
-            ShowBackdrop(orchard, Color.white, focusX: .62f);
-            if (layeredOrchard)
-            {
-                var tree = FillParent(backdrop, "Peach tree wind pivot");
-                tree.anchorMin = new Vector2(.495f, .166f);
-                tree.anchorMax = new Vector2(1.115f, 1.032f);
-                tree.pivot = new Vector2(.616f, .028f);
-                tree.offsetMin = tree.offsetMax = Vector2.zero;
-                var treeArt = tree.gameObject.AddComponent<RawImage>();
-                treeArt.texture = treeTexture;
-                treeArt.raycastTarget = false;
-                tree.gameObject.AddComponent<PeachTreeMotion>();
-            }
-            FillParent(backdrop, "Floating leaves").gameObject.AddComponent<OrchardWind>();
-            FillParent(backdrop, "Continuous peach blossom wind").gameObject.AddComponent<PeachBlossomWind>();
-        }
+        ShowOrchardBackdrop();
 
         var home = FillParent(page, "Home controls");
         AddCornerAudioSettings(home);
@@ -338,6 +328,33 @@ public sealed partial class KotobaQuest : MonoBehaviour
             ShowScreen();
         }, portrait ? 280 : OrangeButtonWidth);
         StartCoroutine(Enter(panel.gameObject.AddComponent<CanvasGroup>()));
+    }
+
+    // Shared by the title screen and the lobby.
+    private void ShowOrchardBackdrop()
+    {
+        var treeTexture = Resources.Load<Texture2D>("Backgrounds/PeachTree");
+        var orchard = treeTexture != null ? Resources.Load<Texture2D>("Backgrounds/HomeOrchardPlate") : null;
+        bool layeredOrchard = orchard != null;
+        if (!layeredOrchard) orchard = Resources.Load<Texture2D>("Backgrounds/HomeOrchard");
+        if (orchard != null)
+        {
+            ShowBackdrop(orchard, Color.white, focusX: .62f);
+            if (layeredOrchard)
+            {
+                var tree = FillParent(backdrop, "Peach tree wind pivot");
+                tree.anchorMin = new Vector2(.495f, .166f);
+                tree.anchorMax = new Vector2(1.115f, 1.032f);
+                tree.pivot = new Vector2(.616f, .028f);
+                tree.offsetMin = tree.offsetMax = Vector2.zero;
+                var treeArt = tree.gameObject.AddComponent<RawImage>();
+                treeArt.texture = treeTexture;
+                treeArt.raycastTarget = false;
+                tree.gameObject.AddComponent<PeachTreeMotion>();
+            }
+            FillParent(backdrop, "Floating leaves").gameObject.AddComponent<OrchardWind>();
+            FillParent(backdrop, "Continuous peach blossom wind").gameObject.AddComponent<PeachBlossomWind>();
+        }
     }
 
     private Button SettingsButton(RectTransform parent, float x, float y)
@@ -750,7 +767,7 @@ public sealed partial class KotobaQuest : MonoBehaviour
         bool challenge = round.CurrentStage == KotobaRound.Stage.Challenge;
         bool study = round.CurrentStage == KotobaRound.Stage.Study;
         bool locked = round.Solved && !study;
-        bool waitingForToss = study && (studyFlyingTile >= 0 || studyResolving || studyBossBusy);
+        bool waitingForToss = study && (studyFlyingTile >= 0 || studyResolving || studyBossBusy || stolenTile >= 0);
         for (int i = 0; i < slots.Length; i++)
         {
             int tile = selected[i];
@@ -789,7 +806,8 @@ public sealed partial class KotobaQuest : MonoBehaviour
         if (round.Solved)
         {
             round.Advance();
-            if (round.CurrentStage == KotobaRound.Stage.Results && !IsLevelComplete(round.LevelIndex))
+            if (round.CurrentStage == KotobaRound.Stage.Results && !round.IsReview
+                && !IsLevelComplete(round.LevelIndex))
             {
                 PlayerPrefs.SetInt(CompletedLevelKey + round.LevelIndex, 1);
                 PlayerPrefs.Save();
@@ -832,6 +850,14 @@ public sealed partial class KotobaQuest : MonoBehaviour
         int number = source.FromSlot ? round.Slots[source.Index] : source.Index;
         if (number < 0 || (!source.FromSlot && !tiles[number].Button.interactable)) return;
         if (study && !source.FromSlot && !CanLiftStudyTile(number)) return;
+
+        // While the witch holds a letter, nothing can be moved: point the player at her instead.
+        if (study && stolenTile >= 0)
+        {
+            ShowStudyDropHint(F("witch_hit_guide", WitchHitsNeeded - witchHits));
+            if (witchGuide != null) StartCoroutine(Pulse(witchGuide));
+            return;
+        }
 
         dragSource = source;
         pointerId = evt.pointerId;

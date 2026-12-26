@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Challenge levels: the witch keeps one letter she grabbed until the player hits her three times.
+/// Until then no letter can be picked up or placed.
 /// </summary>
 public sealed partial class KotobaQuest
 {
@@ -21,6 +22,8 @@ public sealed partial class KotobaQuest
     private RawImage stolenArm;
     private Vector2 stolenBlockRest;
     private RawImage[] stolenPips;
+    private RectTransform witchGuide;
+    private Text witchGuideText;
     private GameObject challengeTitle;
     private Coroutine witchFlinch;
     private RawImage flinchingWitch;
@@ -71,9 +74,39 @@ public sealed partial class KotobaQuest
             stolenPips[i].texture = fist;
             stolenPips[i].raycastTarget = false;
         }
+        AddWitchGuide(fist, bar);
         RefreshWitchHits();
         AddStolenGap();
         ShowStudyDropHint(F("witch_stole", round.Letters[stolenTile]));
+    }
+
+    // A punching fist and a sign, shown for as long as she holds a letter.
+    private void AddWitchGuide(Texture2D fist, RectTransform bar)
+    {
+        var sign = Filled(bar, "Hit guide sign", Paper, -81, -44, 300, 38, true).rectTransform;
+        sign.GetComponent<Image>().raycastTarget = false;
+        witchGuideText = AddResultText(sign, "", 17, Coral, 8, 2, 284, 34, true);
+        witchGuideText.raycastTarget = false;
+
+        witchGuide = Centered(stolenView, "Punching fist", 96, 96);
+        var art = witchGuide.gameObject.AddComponent<RawImage>();
+        art.texture = fist;
+        art.raycastTarget = false;
+        StartCoroutine(PunchGuide(witchGuide));
+    }
+
+    private static IEnumerator PunchGuide(RectTransform fist)
+    {
+        const float period = .8f;
+        for (float time = 0f; fist != null; time += Time.unscaledDeltaTime)
+        {
+            // Draws back slowly, then jabs towards her.
+            float phase = Mathf.Repeat(time, period) / period;
+            float reach = phase < .7f ? Mathf.SmoothStep(0f, 1f, phase / .7f) : 1f - (phase - .7f) / .3f;
+            fist.anchoredPosition = new Vector2(70f, -50f) * reach;
+            fist.localScale = Vector3.one * (1f + .3f * reach);
+            yield return null;
+        }
     }
 
     private void PlaceOverWitch(RectTransform item, Vector2 spot)
@@ -106,6 +139,8 @@ public sealed partial class KotobaQuest
     {
         for (int i = 0; i < stolenPips.Length; i++)
             stolenPips[i].color = i < witchHits ? Color.white : new Color(.62f, .56f, .62f, .38f);
+        if (witchGuideText != null) witchGuideText.text = F("witch_hit_guide", WitchHitsNeeded - witchHits);
+        if (witchGuide != null) witchGuide.gameObject.SetActive(witchHits < WitchHitsNeeded);
     }
 
     private void HitWitch()
@@ -229,6 +264,7 @@ public sealed partial class KotobaQuest
         ClearStolenLetter();
         studyBossBusy = false;
         PutLetterBack(tile, home);
+        RenderLetters();
         StartCoroutine(Pulse(home));
     }
 
@@ -262,7 +298,8 @@ public sealed partial class KotobaQuest
         if (stolenBlock != null) Destroy(stolenBlock.gameObject);
         if (stolenView != null) Destroy(stolenView.gameObject);
         if (stolenGap != null) Destroy(stolenGap.gameObject);
-        stolenBlock = stolenView = stolenGap = null;
+        stolenBlock = stolenView = stolenGap = witchGuide = null;
+        witchGuideText = null;
         stolenPipBar = null;
         if (challengeTitle != null) challengeTitle.SetActive(true);
     }

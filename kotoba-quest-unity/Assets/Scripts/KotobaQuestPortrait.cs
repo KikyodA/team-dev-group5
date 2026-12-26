@@ -169,7 +169,7 @@ public sealed partial class KotobaQuest
         var controls = FillParent(page, "Điều hướng phòng học");
         if (!challenge)
         {
-            var title = Label(controls, F("level_short", round.LevelIndex + 1), Paper, 24, 22, 6, 320, 46,
+            var title = Label(controls, round.IsReview ? T(round.ReviewKey) : F("level_short", round.LevelIndex + 1), Paper, 24, 22, 6, 320, 46,
                 TextAnchor.MiddleLeft, true);
             var edge = title.gameObject.AddComponent<Outline>();
             edge.effectColor = StudyWordInk;

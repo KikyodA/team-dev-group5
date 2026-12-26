@@ -34,12 +34,15 @@ public sealed partial class KotobaQuest
         else
         {
             ShowHappyGuide(controls, stage);
-            var card = AddResultCard(stage, portrait ? 24 : 470, portrait ? 270 : 80, portrait ? 492 : 600,
-                portrait ? 790 : 500);
+            bool missedButton = challenge && round.LevelMistakes > 0;
+            var card = AddResultCard(stage, portrait ? 24 : 470, portrait ? 270 : missedButton ? 50 : 80,
+                portrait ? 492 : 600, portrait ? 790 : missedButton ? 560 : 500);
             if (challenge) FillVictoryCard(card);
             else FillWordsCard(card);
-            AddLevelProgress(card, portrait ? 482 : challenge ? 264 : 250, challenge || portrait);
+            if (!round.IsReview)
+                AddLevelProgress(card, portrait ? 482 : challenge ? 264 : 250, challenge || portrait);
             AddWinButtons(card, portrait ? 580 : 322);
+            if (missedButton) AddMissedButton(card, portrait ? 736 : 484);
             var confetti = FillParent(stage, "Pháo giấy");
             StartCoroutine(RainConfetti(confetti, portrait ? new Vector2(540, 262) : new Vector2(460, 420)));
         }
@@ -50,10 +53,16 @@ public sealed partial class KotobaQuest
     private void FillWordsCard(RectTransform card)
     {
         float width = card.sizeDelta.x;
-        AddRibbon(card, F("level_complete", round.LevelIndex + 1), 400, new Color32(188, 73, 23, 255),
+        AddRibbon(card, round.IsReview ? T(round.ReviewKey) : F("level_complete", round.LevelIndex + 1), 400, new Color32(188, 73, 23, 255),
             new Color32(129, 49, 22, 255));
-        AddResultText(card, F("all_words_correct", round.Total), 17, StudySoftInk, 0, 48, width, 30);
-        var words = round.PlayedWords;
+        string summary = round.LevelMistakes == 0 ? F("all_words_correct", round.Total)
+            : F("level_mistakes", round.LevelMistakes, round.MissedWords.Count);
+        AddResultText(card, summary, 17, StudySoftInk, 0, 48, width, 30);
+        // In an extra level with more words than fit here, the missed ones come first.
+        var words = round.IsReview
+            ? System.Linq.Enumerable.ToList(System.Linq.Enumerable.OrderByDescending(round.PlayedWords,
+                word => round.WrongInLevel(word.Kana)))
+            : round.PlayedWords;
         int shown = Mathf.Min(words.Count, KotobaRound.StudyWordsPerLevel);
         for (int i = 0; i < shown; i++)
         {
@@ -77,9 +86,11 @@ public sealed partial class KotobaQuest
             var reading = AddResultText(row, word.Kana, 14, Clay, readingX, 9, width - 40 - readingX, 24);
             reading.alignment = TextAnchor.MiddleLeft;
         }
-        var meaning = AddResultText(row, word.Meaning, 14, StudySoftInk, 74, 35, width - 116, 23);
+        var meaning = AddResultText(row, word.Jlpt.Length > 0 ? word.Jlpt + " · " + word.Meaning : word.Meaning, 14, StudySoftInk, 74, 35, width - 116, 23);
         meaning.alignment = TextAnchor.MiddleLeft;
-        Label(row, "✓", ResultGreen, 22, width - 42, 14, 32, 35, TextAnchor.MiddleCenter, true);
+        int wrong = round.WrongInLevel(word.Kana);
+        if (wrong == 0) Label(row, "✓", ResultGreen, 22, width - 42, 14, 32, 35, TextAnchor.MiddleCenter, true);
+        else AddResultText(row, F("stats_wrong_count", wrong), 14, Coral, width - 50, 18, 46, 28, true);
         return row;
     }
 
@@ -161,6 +172,11 @@ public sealed partial class KotobaQuest
         var retry = OrangeAction(card, T("try_again"), left, buttons, () => PlayLevel(round.LevelIndex), 400);
         retry.image.color = new Color32(178, 40, 66, 255);
         AddQuietButton(card, T("choose_level"), left, buttons + 92, 400, GoToLevelMap);
+        if (round.LevelMistakes > 0)
+        {
+            if (!portrait) card.sizeDelta = new Vector2(card.sizeDelta.x, 540);
+            AddMissedButton(card, buttons + 160);
+        }
     }
 
     // Height of ChallengeWitchHands.png compared with the whole drawing (326 of 724 pixels).
@@ -308,6 +324,7 @@ public sealed partial class KotobaQuest
 
     private void AddResultPicture(RectTransform parent, KotobaRound.Word word, float x, float y, float size)
     {
+        Filled(parent, "Picture frame", Paper, x - 2f, y - 2f, size + 4f, size + 4f, true);
         Texture2D texture;
         if (word.IsCustom)
         {
@@ -355,6 +372,27 @@ public sealed partial class KotobaQuest
 
     private void AddWinButtons(RectTransform card, float y)
     {
+        if (round.IsMyLevel)
+        {
+            float x = (card.sizeDelta.x - 400) / 2f;
+            OrangeAction(card, T("play_again"), x, y, PlayMyLevel, 400);
+            AddQuietButton(card, T("choose_words"), x, y + 92, 400, () =>
+            {
+                round.ShowMyLevel();
+                Play("next");
+                ShowScreen();
+            });
+            return;
+        }
+        if (round.IsReview)
+        {
+            float start = (card.sizeDelta.x - 400) / 2f;
+            bool more = ReviewWords().Count > 0;
+            OrangeAction(card, more ? T("review_again") : T("choose_level"), start, y,
+                more ? PlayReview : (UnityEngine.Events.UnityAction)GoToLevelMap, 400);
+            if (more) AddQuietButton(card, T("choose_level"), start, y + 92, 400, GoToLevelMap);
+            return;
+        }
         int next = round.LevelIndex + 1;
         bool hasNext = next < round.LevelCount;
         float left = (card.sizeDelta.x - 400) / 2f;

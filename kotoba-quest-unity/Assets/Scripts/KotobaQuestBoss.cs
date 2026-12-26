@@ -214,7 +214,8 @@ public sealed partial class KotobaQuest
     {
         while (view != null && view.gameObject.activeInHierarchy)
         {
-            yield return new WaitForSecondsRealtime(Random.Range(9f, 15f));
+            // Long enough to build a word or two between her grabs.
+            yield return new WaitForSecondsRealtime(Random.Range(25f, 35f));
             if (view == null || !view.gameObject.activeInHierarchy
                 || !KotobaRound.IsChallengeLevel(round.LevelIndex)) yield break;
             if (dragSource != null || studyFlyingTile >= 0 || studyResolving || studyBossBusy
