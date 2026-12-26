@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>The level the player builds from any words they want to practise.</summary>
+/// <summary>The level the player builds from the words they added themselves.</summary>
 public sealed partial class KotobaQuest
 {
     private const string MyLevelKey = "Kotoba.MyLevel";
@@ -39,7 +39,7 @@ public sealed partial class KotobaQuest
     private void PlayMyLevel()
     {
         var added = vocabulary.Words().ToList();
-        var words = LoadMyLevel().kana.Select(kana => KotobaRound.FindWord(kana, added))
+        var words = LoadMyLevel().kana.Select(kana => added.FirstOrDefault(word => word.Kana == kana))
             .Where(word => word != null).Take(MaximumMyLevelWords).ToList();
         if (words.Count == 0) round.ShowMyLevel();
         else
@@ -58,14 +58,26 @@ public sealed partial class KotobaQuest
         var layout = Centered(page, "My level", width, height);
         AddMenuHeader(layout, T("my_level"), T("back"), GoToMenu);
 
-        // The player's own words come first.
-        var all = KotobaRound.AllWords(vocabulary.Words()).OrderByDescending(word => word.IsCustom).ToList();
+        var all = vocabulary.Words().ToList();
         var level = LoadMyLevel();
         // Words deleted since they were picked drop out.
         level.kana.RemoveAll(kana => all.All(word => word.Kana != kana));
 
         var panel = Filled(layout, "Word picker", Paper, 0, 86, width, height - 86, true).rectTransform;
         float panelHeight = height - 86;
+        if (all.Count == 0)
+        {
+            AddResultText(panel, T("my_words_empty"), 20, StudySoftInk, 20, 40, width - 40, 60);
+            var add = Action(panel, T("add_words"), true, (width - 320) / 2f, 130, 320, 56, () =>
+            {
+                round.ShowVocabulary();
+                Play("next");
+                ShowScreen();
+            });
+            add.image.color = Clay;
+            StartCoroutine(Enter(layout.GetComponent<CanvasGroup>()));
+            return;
+        }
         var search = MakeTextField(panel, T("search_word"), 16, 12, width - 32, 46, 30);
         search.text = myLevelSearch;
 

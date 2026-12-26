@@ -163,8 +163,6 @@ internal sealed class KotobaRound
     public void ShowStats() => CurrentStage = Stage.Stats;
     public void ShowMyLevel() => CurrentStage = Stage.MyLevel;
 
-    public static IEnumerable<Word> AllWords(IEnumerable<Word> addedWords) => Words.Concat(addedWords);
-
     public static Word FindWord(string kana, IEnumerable<Word> addedWords)
         => Words.Concat(addedWords).FirstOrDefault(word => word.Kana == kana);
 
