@@ -9,7 +9,7 @@ public sealed partial class KotobaQuest
     // "Back" from any feature returns to the lobby.
     private void GoToMenu()
     {
-        round.ShowHome();
+        round.ShowMenu();
         Play("next");
         ShowScreen();
     }
@@ -199,12 +199,7 @@ public sealed partial class KotobaQuest
         var horizontal = footer.gameObject.AddComponent<HorizontalLayoutGroup>();
         horizontal.spacing = 2;
         horizontal.childControlWidth = horizontal.childControlHeight = true;
-        AddMapTab(footer, T("home"), false, () =>
-        {
-            round.ShowHome();
-            Play("next");
-            ShowScreen();
-        });
+        AddMapTab(footer, T("home"), false, GoToMenu);
         AddMapTab(footer, T("adventure"), true, CenterSelected);
         AddMapTab(footer, T("review_level"), false, PlayReview);
         AddMapTab(footer, T("add_words"), false, () =>

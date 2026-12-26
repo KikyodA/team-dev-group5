@@ -192,6 +192,15 @@ public sealed partial class KotobaQuest : MonoBehaviour
             return;
         }
 
+        if (round.CurrentStage == KotobaRound.Stage.Menu)
+        {
+            UseScale(1120, 650);
+            page = FillParent(safeRect, "Lobby");
+            ShowOrchardBackdrop();
+            ShowLobby();
+            return;
+        }
+
         if (round.CurrentStage == KotobaRound.Stage.Vocabulary
             || round.CurrentStage == KotobaRound.Stage.Levels || round.CurrentStage == KotobaRound.Stage.Jlpt
             || round.CurrentStage == KotobaRound.Stage.Stats || round.CurrentStage == KotobaRound.Stage.MyLevel)
@@ -287,6 +296,43 @@ public sealed partial class KotobaQuest : MonoBehaviour
 
     private void ShowHome()
     {
+        ShowOrchardBackdrop();
+
+        var home = FillParent(page, "Home controls");
+        AddCornerAudioSettings(home);
+
+        // On a phone held upright the title fills the width and the button sits right below it.
+        var panel = Centered(home, "Home title and start", portrait ? 540 : 890, 420);
+        if (portrait) panel.anchoredPosition = new Vector2(0f, 60f);
+        var titleArea = portrait ? new Rect(20, 80, 500, 500f / 3f) : new Rect(121, 70, 648, 216);
+        var glow = Rect(panel, "Soft light behind title", portrait ? -130 : -75, -92, portrait ? 800 : 1040, 590).gameObject.AddComponent<RawImage>();
+        glow.texture = CreateTitleGlow();
+        glow.raycastTarget = false;
+
+        var logoTexture = Resources.Load<Texture2D>("Brand/KotobaQuestLogo");
+        if (logoTexture != null)
+        {
+            var logo = Rect(panel, "Kotoba Quest logo", titleArea.x, titleArea.y, titleArea.width, titleArea.height).gameObject.AddComponent<RawImage>();
+            logo.texture = logoTexture;
+            logo.raycastTarget = false;
+        }
+        else
+        {
+            Label(panel, "ことばクエスト", Ink, 57, titleArea.x, 103, titleArea.width, 82, TextAnchor.MiddleCenter, true);
+            Label(panel, "Kotoba Quest", Ink, 29, titleArea.x, 182, titleArea.width, 45);
+        }
+        OrangeAction(panel, T("start"), portrait ? 130 : 315, 294, () =>
+        {
+            round.ShowMenu();
+            Play("next");
+            ShowScreen();
+        }, portrait ? 280 : OrangeButtonWidth);
+        StartCoroutine(Enter(panel.gameObject.AddComponent<CanvasGroup>()));
+    }
+
+    // Shared by the title screen and the lobby.
+    private void ShowOrchardBackdrop()
+    {
         var treeTexture = Resources.Load<Texture2D>("Backgrounds/PeachTree");
         var orchard = treeTexture != null ? Resources.Load<Texture2D>("Backgrounds/HomeOrchardPlate") : null;
         bool layeredOrchard = orchard != null;
@@ -309,8 +355,6 @@ public sealed partial class KotobaQuest : MonoBehaviour
             FillParent(backdrop, "Floating leaves").gameObject.AddComponent<OrchardWind>();
             FillParent(backdrop, "Continuous peach blossom wind").gameObject.AddComponent<PeachBlossomWind>();
         }
-
-        ShowLobby();
     }
 
     private Button SettingsButton(RectTransform parent, float x, float y)

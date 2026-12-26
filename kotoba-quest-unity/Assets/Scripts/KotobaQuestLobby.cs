@@ -2,10 +2,10 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>The lobby shown when the game opens: continue playing, or pick any feature.</summary>
+/// <summary>The lobby behind the Start button: continue playing, or pick any feature.</summary>
 public sealed partial class KotobaQuest
 {
-    // The welcome notice appears once each time the game is opened.
+    // The welcome notice appears the first time the lobby is shown.
     private bool welcomeClosed;
     private System.Collections.Generic.List<KotobaStats.Entry> lastMisses;
 
@@ -18,7 +18,7 @@ public sealed partial class KotobaQuest
         // The level to continue: the first one not yet completed.
         round.LoadLevels(vocabulary.Words());
         int levels = round.LevelCount;
-        round.ShowHome();
+        round.ShowMenu();
         int completed = Enumerable.Range(0, levels).Count(IsLevelComplete);
         int current = Enumerable.Range(0, levels).Where(index => !IsLevelComplete(index))
             .DefaultIfEmpty(levels - 1).First();
