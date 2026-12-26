@@ -65,7 +65,7 @@ public sealed partial class KotobaQuest
                 var row = Filled(content, "Word " + word.Kana, ResultTile, 0, i * rowStep, rowWidth, 68, true)
                     .rectTransform;
                 AddResultPicture(row, word, 10, 8, 52);
-                var kana = AddResultText(row, word.Kana, 21, StudyWordInk, 74, 5, rowWidth - 270, 32, true);
+                var kana = AddResultText(row, WordTitle(word), 21, StudyWordInk, 74, 5, rowWidth - 270, 32, true);
                 kana.alignment = TextAnchor.MiddleLeft;
                 var meaning = AddResultText(row, word.Meaning, 14, StudySoftInk, 74, 38, rowWidth - 270, 24);
                 meaning.alignment = TextAnchor.MiddleLeft;

@@ -34,7 +34,7 @@ internal sealed class KotobaRound
         }
     }
 
-    public enum Stage { Home, Menu, Vocabulary, Levels, Study, Adventure, Challenge, Results, Jlpt, Stats }
+    public enum Stage { Home, Menu, Vocabulary, Levels, Study, Adventure, Challenge, Results, Jlpt, Stats, MyLevel }
     public enum Answer { Incomplete, Retry, Correct }
 
     private static readonly Word[] FruitWords =
@@ -146,6 +146,9 @@ internal sealed class KotobaRound
     public bool Solved { get; private set; }
     /// <summary>True while playing the extra level made of often-missed words.</summary>
     public bool IsReview { get; private set; }
+    /// <summary>Localization key naming the extra level being played.</summary>
+    public string ReviewKey { get; private set; }
+    public bool IsMyLevel => IsReview && ReviewKey == "my_level";
     public IReadOnlyList<char> Letters => letters;
     public IReadOnlyList<int> Slots => slots;
     public bool Complete => slots.All(index => index >= 0);
@@ -158,6 +161,9 @@ internal sealed class KotobaRound
     public void ShowLevels() => CurrentStage = Stage.Levels;
     public void ShowJlpt() => CurrentStage = Stage.Jlpt;
     public void ShowStats() => CurrentStage = Stage.Stats;
+    public void ShowMyLevel() => CurrentStage = Stage.MyLevel;
+
+    public static IEnumerable<Word> AllWords(IEnumerable<Word> addedWords) => Words.Concat(addedWords);
 
     public static Word FindWord(string kana, IEnumerable<Word> addedWords)
         => Words.Concat(addedWords).FirstOrDefault(word => word.Kana == kana);
@@ -180,14 +186,16 @@ internal sealed class KotobaRound
         SetupStudyLetters();
     }
 
-    /// <summary>Plays up to one level's worth of the given words in the study room.</summary>
-    public void ShowReview(IEnumerable<Word> words)
+    /// <summary>Plays the given words in the study room, outside the level map.</summary>
+    public void ShowReview(IEnumerable<Word> words, string titleKey = "review_level",
+        int maximum = StudyWordsPerLevel)
     {
         ChallengeFailed = false;
         IsReview = true;
+        ReviewKey = titleKey;
         ResetLevelStats();
         LevelIndex = 0;
-        order = words.Take(StudyWordsPerLevel).ToArray();
+        order = words.Take(maximum).ToArray();
         Question = 0;
         Score = 0;
         CurrentStage = Stage.Study;

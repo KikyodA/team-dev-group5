@@ -53,12 +53,16 @@ public sealed partial class KotobaQuest
     private void FillWordsCard(RectTransform card)
     {
         float width = card.sizeDelta.x;
-        AddRibbon(card, round.IsReview ? T("review_level") : F("level_complete", round.LevelIndex + 1), 400, new Color32(188, 73, 23, 255),
+        AddRibbon(card, round.IsReview ? T(round.ReviewKey) : F("level_complete", round.LevelIndex + 1), 400, new Color32(188, 73, 23, 255),
             new Color32(129, 49, 22, 255));
         string summary = round.LevelMistakes == 0 ? F("all_words_correct", round.Total)
             : F("level_mistakes", round.LevelMistakes, round.MissedWords.Count);
         AddResultText(card, summary, 17, StudySoftInk, 0, 48, width, 30);
-        var words = round.PlayedWords;
+        // In an extra level with more words than fit here, the missed ones come first.
+        var words = round.IsReview
+            ? System.Linq.Enumerable.ToList(System.Linq.Enumerable.OrderByDescending(round.PlayedWords,
+                word => round.WrongInLevel(word.Kana)))
+            : round.PlayedWords;
         int shown = Mathf.Min(words.Count, KotobaRound.StudyWordsPerLevel);
         for (int i = 0; i < shown; i++)
         {
@@ -368,6 +372,18 @@ public sealed partial class KotobaQuest
 
     private void AddWinButtons(RectTransform card, float y)
     {
+        if (round.IsMyLevel)
+        {
+            float x = (card.sizeDelta.x - 400) / 2f;
+            OrangeAction(card, T("play_again"), x, y, PlayMyLevel, 400);
+            AddQuietButton(card, T("choose_words"), x, y + 92, 400, () =>
+            {
+                round.ShowMyLevel();
+                Play("next");
+                ShowScreen();
+            });
+            return;
+        }
         if (round.IsReview)
         {
             float start = (card.sizeDelta.x - 400) / 2f;

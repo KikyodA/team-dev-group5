@@ -18,8 +18,9 @@ public sealed partial class KotobaQuest
         const float secondButtonTop = OrangeButtonHeight + 34;
         var controls = FillParent(page, "Main menu controls");
         const float thirdButtonTop = secondButtonTop * 2;
+        const float fourthButtonTop = secondButtonTop * 3;
         var layout = Centered(controls, "Main menu", OrangeButtonWidth,
-            thirdButtonTop + OrangeButtonHeight + OrangeButtonDepth);
+            fourthButtonTop + OrangeButtonHeight + OrangeButtonDepth);
         OrangeAction(layout, T("adventure"), 0, 0, () =>
         {
             round.ShowJlpt();
@@ -35,6 +36,12 @@ public sealed partial class KotobaQuest
         OrangeAction(layout, T("stats"), 0, thirdButtonTop, () =>
         {
             round.ShowStats();
+            Play("next");
+            ShowScreen();
+        });
+        OrangeAction(layout, T("my_level"), 0, fourthButtonTop, () =>
+        {
+            round.ShowMyLevel();
             Play("next");
             ShowScreen();
         });
@@ -299,7 +306,7 @@ public sealed partial class KotobaQuest
             var sign = Filled(controls, "Review sign", Paper, 0, 0, 220, 28, true).rectTransform;
             sign.anchorMin = sign.anchorMax = sign.pivot = new Vector2(.5f, 1f);
             sign.anchoredPosition = new Vector2(0f, -4f);
-            AddResultText(sign, T("review_level"), 16, Clay, 6, 0, 208, 28, true);
+            AddResultText(sign, T(round.ReviewKey), 16, Clay, 6, 0, 208, 28, true);
         }
         var letterShelves = new List<RectTransform>(KotobaRound.StudyShelfCount);
         var monkeyShelf = ShowStudyShelves(controls, letterShelves);
@@ -541,13 +548,15 @@ public sealed partial class KotobaQuest
         var form = Filled(layout, "Word details", Paper, 0, portrait ? 86 : 96, formWidth, 462, true).rectTransform;
         var illustration = Filled(layout, "Word image", Paper,
             portrait ? 0 : 603, portrait ? 562 : 96, pictureWidth, 462, true).rectTransform;
-        Label(form, T("word_japanese"), Ink, 19, 25, 17, fieldWidth - 18, 32, TextAnchor.MiddleLeft, true);
-        Label(form, T("word_romaji"), Ink, 19, 25, 114, fieldWidth - 18, 32, TextAnchor.MiddleLeft, true);
-        Label(form, T("word_meaning"), Ink, 19, 25, 211, fieldWidth - 18, 32, TextAnchor.MiddleLeft, true);
-        var kana = MakeTextField(form, T("example_kana"), 25, 52, fieldWidth, 50, 12);
-        var reading = MakeTextField(form, T("example_reading"), 25, 149, fieldWidth, 50, 30);
-        var meaning = MakeTextField(form, T("example_meaning"), 25, 246, fieldWidth, 50, 48);
-        var feedback = Label(form, "", Muted, 16, 25, 308, fieldWidth, 61, TextAnchor.MiddleLeft);
+        Label(form, T("word_japanese"), Ink, 18, 25, 10, fieldWidth - 18, 28, TextAnchor.MiddleLeft, true);
+        Label(form, T("word_kanji"), Ink, 18, 25, 89, fieldWidth - 18, 28, TextAnchor.MiddleLeft, true);
+        Label(form, T("word_romaji"), Ink, 18, 25, 168, fieldWidth - 18, 28, TextAnchor.MiddleLeft, true);
+        Label(form, T("word_meaning"), Ink, 18, 25, 247, fieldWidth - 18, 28, TextAnchor.MiddleLeft, true);
+        var kana = MakeTextField(form, T("example_kana"), 25, 40, fieldWidth, 44, 12);
+        var kanji = MakeTextField(form, T("example_kanji"), 25, 119, fieldWidth, 44, 8);
+        var reading = MakeTextField(form, T("example_reading"), 25, 198, fieldWidth, 44, 30);
+        var meaning = MakeTextField(form, T("example_meaning"), 25, 277, fieldWidth, 44, 48);
+        var feedback = Label(form, "", Muted, 15, 25, 325, fieldWidth, 50, TextAnchor.MiddleLeft);
         byte[] imageBytes = null;
         string editingId = null;
 
@@ -601,6 +610,7 @@ public sealed partial class KotobaQuest
         {
             editingId = word?.Image;
             kana.text = word?.Kana ?? "";
+            kanji.text = word?.Kanji ?? "";
             reading.text = word?.Reading ?? "";
             meaning.text = word?.Meaning ?? "";
             imagePath.text = "";
@@ -623,7 +633,7 @@ public sealed partial class KotobaQuest
         save = Action(form, T("save_word"), true, 25, 379, fieldWidth, 54, () =>
         {
             bool saved = vocabulary.TrySave(kana.text, reading.text, meaning.text, imageBytes, out var message,
-                editingId);
+                editingId, kanji.text);
             if (saved)
             {
                 Play("correct");

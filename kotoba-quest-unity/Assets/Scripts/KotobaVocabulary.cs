@@ -20,6 +20,7 @@ internal sealed class KotobaVocabulary
         public string kana;
         public string reading;
         public string meaning;
+        public string kanji;
     }
 
     [Serializable]
@@ -54,14 +55,15 @@ internal sealed class KotobaVocabulary
             string palette = entry.kana.Any(letter => letter >= 'ァ' && letter <= 'ヺ') ? katakana : hiragana;
             string candidates = new string(palette.Where(letter => !entry.kana.Contains(letter)).ToArray());
             string distractions = new string(candidates.Take(KotobaRound.AdventureLevelsPerGroup).ToArray());
-            yield return new KotobaRound.Word(entry.id, entry.kana, entry.reading, entry.meaning, distractions, true);
+            yield return new KotobaRound.Word(entry.id, entry.kana, entry.reading, entry.meaning, distractions, true, entry.kanji ?? "");
         }
     }
 
     /// <summary>Adds a word, or changes the word with editId. When editing, a null image keeps the old one.</summary>
     public bool TrySave(string kana, string reading, string meaning, byte[] image, out string message,
-        string editId = null)
+        string editId = null, string kanji = "")
     {
+        kanji = kanji.Trim();
         var existing = editId == null ? null : library.entries.FirstOrDefault(entry => entry.id == editId);
         try
         {
@@ -98,7 +100,7 @@ internal sealed class KotobaVocabulary
 
         var saved = new Entry
         {
-            id = existing?.id ?? Guid.NewGuid().ToString("N"), kana = kana, reading = reading, meaning = meaning
+            id = existing?.id ?? Guid.NewGuid().ToString("N"), kana = kana, reading = reading, meaning = meaning, kanji = kanji
         };
         int position = existing == null ? library.entries.Count : library.entries.IndexOf(existing);
         try
