@@ -9,6 +9,8 @@ internal sealed class KotobaRound
     {
         public readonly string Image, Kana, Reading, Distractors, Kanji;
         public readonly bool IsCustom;
+        /// <summary>JLPT level shown with the word; empty for words the player added.</summary>
+        public string Jlpt => IsCustom ? "" : "N5";
         /// <summary>Localization key of the word's topic, shown in the level header.</summary>
         public readonly string CategoryKey;
         private readonly string meaning;
@@ -142,6 +144,8 @@ internal sealed class KotobaRound
     /// <summary>The words of the level being played or just finished, in question order.</summary>
     public IReadOnlyList<Word> PlayedWords => order;
     public bool Solved { get; private set; }
+    /// <summary>True while playing the extra level made of often-missed words.</summary>
+    public bool IsReview { get; private set; }
     public IReadOnlyList<char> Letters => letters;
     public IReadOnlyList<int> Slots => slots;
     public bool Complete => slots.All(index => index >= 0);
@@ -161,6 +165,7 @@ internal sealed class KotobaRound
     public void ShowStudy(int index)
     {
         ChallengeFailed = false;
+        IsReview = false;
         ResetLevelStats();
         LevelIndex = index;
         bool challenge = IsChallengeLevel(index);
@@ -169,6 +174,20 @@ internal sealed class KotobaRound
         int first = StudyWordIndex(index);
         int count = (challenge ? AdventureLevelsPerGroup : 1) * StudyWordsPerLevel;
         order = Enumerable.Range(first, count).Select(position => levelWords[position % levelWords.Length]).ToArray();
+        Question = 0;
+        Score = 0;
+        CurrentStage = Stage.Study;
+        SetupStudyLetters();
+    }
+
+    /// <summary>Plays up to one level's worth of the given words in the study room.</summary>
+    public void ShowReview(IEnumerable<Word> words)
+    {
+        ChallengeFailed = false;
+        IsReview = true;
+        ResetLevelStats();
+        LevelIndex = 0;
+        order = words.Take(StudyWordsPerLevel).ToArray();
         Question = 0;
         Score = 0;
         CurrentStage = Stage.Study;

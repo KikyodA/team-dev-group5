@@ -791,7 +791,8 @@ public sealed partial class KotobaQuest : MonoBehaviour
         if (round.Solved)
         {
             round.Advance();
-            if (round.CurrentStage == KotobaRound.Stage.Results && !IsLevelComplete(round.LevelIndex))
+            if (round.CurrentStage == KotobaRound.Stage.Results && !round.IsReview
+                && !IsLevelComplete(round.LevelIndex))
             {
                 PlayerPrefs.SetInt(CompletedLevelKey + round.LevelIndex, 1);
                 PlayerPrefs.Save();

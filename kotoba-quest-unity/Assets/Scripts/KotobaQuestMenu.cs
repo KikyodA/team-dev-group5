@@ -234,6 +234,7 @@ public sealed partial class KotobaQuest
             ShowScreen();
         });
         AddMapTab(footer, T("adventure"), true, CenterSelected);
+        AddMapTab(footer, T("review_level"), false, PlayReview);
         AddMapTab(footer, T("add_words"), false, () =>
         {
             round.ShowVocabulary();
@@ -292,6 +293,13 @@ public sealed partial class KotobaQuest
             challengeTitle = title.gameObject;
             Label(title, F("challenge_n_caps", round.LevelIndex + 1), Clay, 17, 0, 0, 150, 29,
                 TextAnchor.MiddleCenter, true);
+        }
+        if (round.IsReview)
+        {
+            var sign = Filled(controls, "Review sign", Paper, 0, 0, 220, 28, true).rectTransform;
+            sign.anchorMin = sign.anchorMax = sign.pivot = new Vector2(.5f, 1f);
+            sign.anchoredPosition = new Vector2(0f, -4f);
+            AddResultText(sign, T("review_level"), 16, Clay, 6, 0, 208, 28, true);
         }
         var letterShelves = new List<RectTransform>(KotobaRound.StudyShelfCount);
         var monkeyShelf = ShowStudyShelves(controls, letterShelves);

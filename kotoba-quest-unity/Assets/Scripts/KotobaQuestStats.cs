@@ -39,9 +39,30 @@ public sealed partial class KotobaQuest
         else
         {
             AddReviewList(panel, rows.Select(row => (row.word, row.entry.wrong, row.entry.correct)).ToList(),
-                width, height - listTop, portrait ? 1 : 2);
+                width, height - listTop - 76, portrait ? 1 : 2);
+            var play = Action(panel, F("play_review", Mathf.Min(rows.Count, KotobaRound.StudyWordsPerLevel)), true,
+                (width - 360) / 2f, height - listTop - 68, 360, 56, PlayReview);
+            play.image.color = Clay;
         }
         StartCoroutine(Enter(layout.GetComponent<CanvasGroup>()));
+    }
+
+    private List<KotobaRound.Word> ReviewWords()
+    {
+        var added = vocabulary.Words().ToList();
+        return KotobaStats.ReviewList().Select(entry => KotobaRound.FindWord(entry.kana, added))
+            .Where(word => word != null).ToList();
+    }
+
+    private void PlayReview()
+    {
+        round.LoadLevels(vocabulary.Words());
+        var words = ReviewWords();
+        // Nothing to practise: the statistics screen says so.
+        if (words.Count == 0) round.ShowStats();
+        else round.ShowReview(words);
+        Play("next");
+        ShowScreen();
     }
 
     private void AddReviewList(RectTransform panel, List<(KotobaRound.Word word, int wrong, int correct)> rows,
@@ -97,6 +118,7 @@ public sealed partial class KotobaQuest
         var row = Filled(parent, "Từ " + word.Kana, ResultTile, x, y, width, 64, true).rectTransform;
         AddResultPicture(row, word, 11, 8, 48);
         string title = string.IsNullOrEmpty(word.Kanji) ? word.Kana : word.Kanji + "  " + word.Kana;
+        if (word.Jlpt.Length > 0) title += "  · " + word.Jlpt;
         var main = AddResultText(row, title, 20, StudyWordInk, 72, 4, width - 72 - 126, 32, true);
         main.alignment = TextAnchor.MiddleLeft;
         var meaning = AddResultText(row, word.Meaning, 14, StudySoftInk, 72, 36, width - 72 - 126, 24);
