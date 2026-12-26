@@ -193,7 +193,8 @@ public sealed partial class KotobaQuest : MonoBehaviour
         }
 
         if (round.CurrentStage == KotobaRound.Stage.Menu || round.CurrentStage == KotobaRound.Stage.Vocabulary
-            || round.CurrentStage == KotobaRound.Stage.Levels || round.CurrentStage == KotobaRound.Stage.Jlpt)
+            || round.CurrentStage == KotobaRound.Stage.Levels || round.CurrentStage == KotobaRound.Stage.Jlpt
+            || round.CurrentStage == KotobaRound.Stage.Stats)
         {
             if (round.CurrentStage == KotobaRound.Stage.Levels) UseScale(480, 700);
             else UseScale(1120, 650);
@@ -207,6 +208,7 @@ public sealed partial class KotobaQuest : MonoBehaviour
             }
             if (round.CurrentStage == KotobaRound.Stage.Menu) ShowMenu();
             else if (round.CurrentStage == KotobaRound.Stage.Jlpt) ShowJlptSelection();
+            else if (round.CurrentStage == KotobaRound.Stage.Stats) ShowStats();
             else if (round.CurrentStage == KotobaRound.Stage.Levels) ShowLevelMap();
             else ShowVocabulary();
             return;

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,8 +17,9 @@ public sealed partial class KotobaQuest
     {
         const float secondButtonTop = OrangeButtonHeight + 34;
         var controls = FillParent(page, "Main menu controls");
+        const float thirdButtonTop = secondButtonTop * 2;
         var layout = Centered(controls, "Main menu", OrangeButtonWidth,
-            secondButtonTop + OrangeButtonHeight + OrangeButtonDepth);
+            thirdButtonTop + OrangeButtonHeight + OrangeButtonDepth);
         OrangeAction(layout, T("adventure"), 0, 0, () =>
         {
             round.ShowJlpt();
@@ -27,6 +29,12 @@ public sealed partial class KotobaQuest
         OrangeAction(layout, T("add_words"), 0, secondButtonTop, () =>
         {
             round.ShowVocabulary();
+            Play("next");
+            ShowScreen();
+        });
+        OrangeAction(layout, T("stats"), 0, thirdButtonTop, () =>
+        {
+            round.ShowStats();
             Play("next");
             ShowScreen();
         });
@@ -488,26 +496,28 @@ public sealed partial class KotobaQuest
         ShowScreen();
     }
 
-    private void AddMenuHeader(RectTransform layout, string heading, string backLabel,
-        UnityEngine.Events.UnityAction navigateBack)
+    private Button AddMenuHeader(RectTransform layout, string heading, string backLabel,
+        UnityEngine.Events.UnityAction navigateBack, string extraLabel = null)
     {
+        bool extra = extraLabel != null;
         if (portrait)
         {
             var bar = Filled(layout, "Menu header", Paper, 0, 0, 508, 72, true).rectTransform;
             Action(bar, backLabel, false, 12, 13, 104, 46, navigateBack);
-            var title = Label(bar, heading, Ink, 24, 126, 10, 236, 52, TextAnchor.MiddleLeft, true);
+            var title = Label(bar, heading, Ink, 24, 124, 10, extra ? 108 : 236, 52, TextAnchor.MiddleLeft, true);
             title.resizeTextForBestFit = true;
             title.resizeTextMinSize = 14;
             title.resizeTextMaxSize = 24;
             AttachAudioSettings(layout, SettingsButton(bar, 440, 6));
             AddLanguageButton(bar, 380, 7);
-            return;
+            return extra ? Action(bar, extraLabel, false, 236, 13, 140, 46, null) : null;
         }
         var header = Filled(layout, "Menu header", Paper, 0, 0, 1040, 78, true).rectTransform;
         Action(header, backLabel, false, 17, 16, 142, 46, navigateBack);
-        Label(header, heading, Ink, 30, 178, 13, 620, 53, TextAnchor.MiddleLeft, true);
+        Label(header, heading, Ink, 30, 178, 13, extra ? 480 : 620, 53, TextAnchor.MiddleLeft, true);
         AttachAudioSettings(layout, SettingsButton(header, 960, 9));
         AddLanguageButton(header, 894, 9);
+        return extra ? Action(header, extraLabel, false, 680, 16, 200, 46, null) : null;
     }
 
     private void ShowVocabulary()
@@ -518,7 +528,8 @@ public sealed partial class KotobaQuest
         float fieldWidth = formWidth - 50;
         float previewWidth = pictureWidth - 44;
         var layout = Centered(page, "Add vocabulary", portrait ? 508 : 1040, portrait ? 1026 : 558);
-        AddMenuHeader(layout, T("add_words"), T("back"), GoToMenu);
+        var myWords = AddMenuHeader(layout, T("add_words"), T("back"), GoToMenu,
+            F("my_words", vocabulary.Words().Count()));
         var form = Filled(layout, "Word details", Paper, 0, portrait ? 86 : 96, formWidth, 462, true).rectTransform;
         var illustration = Filled(layout, "Word image", Paper,
             portrait ? 0 : 603, portrait ? 562 : 96, pictureWidth, 462, true).rectTransform;
@@ -530,6 +541,7 @@ public sealed partial class KotobaQuest
         var meaning = MakeTextField(form, T("example_meaning"), 25, 246, fieldWidth, 50, 48);
         var feedback = Label(form, "", Muted, 16, 25, 308, fieldWidth, 61, TextAnchor.MiddleLeft);
         byte[] imageBytes = null;
+        string editingId = null;
 
         Label(illustration, T("illustration"), Ink, 23, 23, 15, previewWidth - 2, 40, TextAnchor.MiddleLeft, true);
         var frame = Filled(illustration, "Image preview frame", WarmTile, 22, 63, previewWidth, 236, true).rectTransform;
@@ -540,14 +552,20 @@ public sealed partial class KotobaQuest
         preview.enabled = false;
         var imagePath = MakeTextField(illustration, T("image_path"), 22, 315, previewWidth, 47, 0);
 
-        void ChooseImage()
+        void ShowPicture(Texture2D texture)
         {
-            string path = imagePath.text;
-#if UNITY_EDITOR
-            if (string.IsNullOrWhiteSpace(path))
-                path = UnityEditor.EditorUtility.OpenFilePanelWithFilters(T("choose_image_title"), "",
-                    new[] { T("image_filter"), "png,jpg,jpeg" });
-#endif
+            if (uploadedPicture != null) Destroy(uploadedPicture);
+            uploadedPicture = texture;
+            preview.texture = texture;
+            preview.enabled = texture != null;
+            empty.enabled = texture == null;
+            if (texture == null) return;
+            float factor = Mathf.Min((previewWidth - 30f) / texture.width, 212f / texture.height);
+            previewRect.sizeDelta = new Vector2(texture.width * factor, texture.height * factor);
+        }
+
+        void ChooseImage(string path)
+        {
             if (string.IsNullOrWhiteSpace(path)) return;
             if (!KotobaVocabulary.TryReadImage(path, out var bytes, out var texture, out var message))
             {
@@ -556,50 +574,68 @@ public sealed partial class KotobaQuest
                 return;
             }
 
-            if (uploadedPicture != null) Destroy(uploadedPicture);
-            uploadedPicture = texture;
             imageBytes = bytes;
-            preview.texture = texture;
-            float factor = Mathf.Min((previewWidth - 30f) / texture.width, 212f / texture.height);
-            previewRect.sizeDelta = new Vector2(texture.width * factor, texture.height * factor);
-            preview.enabled = true;
-            empty.enabled = false;
+            ShowPicture(texture);
             feedback.text = T("image_chosen");
             feedback.color = Green;
         }
 
-#if UNITY_EDITOR
-        var choose = Action(illustration, T("choose_file"), false, 22, 379, (previewWidth - 15) / 2f, 54, () =>
-        {
-            imagePath.text = "";
-            ChooseImage();
-        });
+        var choose = Action(illustration, T("choose_file"), false, 22, 379, (previewWidth - 15) / 2f, 54,
+            () => ShowImageBrowser(ChooseImage));
         choose.image.color = Lilac;
         Action(illustration, T("use_path"), false,
-            22 + (previewWidth + 15) / 2f, 379, (previewWidth - 15) / 2f, 54, ChooseImage);
-#else
-        Action(illustration, T("use_path"), false, 22, 379, previewWidth, 54, ChooseImage);
-#endif
-        var save = Action(form, T("save_word"), true, 25, 379, fieldWidth, 54, () =>
-        {
-            bool saved = vocabulary.TrySave(kana.text, reading.text, meaning.text, imageBytes, out var message);
-            feedback.text = message;
-            feedback.color = saved ? Green : Coral;
-            if (!saved) return;
+            22 + (previewWidth + 15) / 2f, 379, (previewWidth - 15) / 2f, 54, () => ChooseImage(imagePath.text));
 
-            Play("correct");
-            kana.text = "";
-            reading.text = "";
-            meaning.text = "";
+        Button save = null, cancel = null;
+
+        // Switches the form between adding a new word and editing an existing one.
+        void SetEditing(KotobaRound.Word word)
+        {
+            editingId = word?.Image;
+            kana.text = word?.Kana ?? "";
+            reading.text = word?.Reading ?? "";
+            meaning.text = word?.Meaning ?? "";
             imagePath.text = "";
             imageBytes = null;
-            if (uploadedPicture != null) Destroy(uploadedPicture);
-            uploadedPicture = null;
-            preview.texture = null;
-            preview.enabled = false;
-            empty.enabled = true;
+            ShowPicture(word == null ? null : KotobaVocabulary.LoadImage(word.Image));
+            feedback.text = "";
+            bool editing = word != null;
+            var rect = (RectTransform)save.transform;
+            float saveWidth = editing ? (fieldWidth - 15) * .65f : fieldWidth;
+            rect.sizeDelta = new Vector2(saveWidth, 54);
+            var title = save.GetComponentInChildren<Text>();
+            title.text = T(editing ? "save_changes" : "save_word");
+            title.rectTransform.sizeDelta = new Vector2(saveWidth - 8, 54);
+            cancel.gameObject.SetActive(editing);
+        }
+
+        void RefreshCount()
+            => myWords.GetComponentInChildren<Text>().text = F("my_words", vocabulary.Words().Count());
+
+        save = Action(form, T("save_word"), true, 25, 379, fieldWidth, 54, () =>
+        {
+            bool saved = vocabulary.TrySave(kana.text, reading.text, meaning.text, imageBytes, out var message,
+                editingId);
+            if (saved)
+            {
+                Play("correct");
+                SetEditing(null);
+                RefreshCount();
+            }
+            feedback.text = message;
+            feedback.color = saved ? Green : Coral;
         });
         save.image.color = Clay;
+        float cancelWidth = (fieldWidth - 15) * .35f;
+        cancel = Action(form, T("cancel_edit"), false, 25 + fieldWidth - cancelWidth, 379, cancelWidth, 54,
+            () => SetEditing(null));
+        cancel.gameObject.SetActive(false);
+
+        myWords.onClick.AddListener(() => ShowMyWords(SetEditing, word =>
+        {
+            if (editingId == word.Image) SetEditing(null);
+            RefreshCount();
+        }));
         StartCoroutine(Enter(layout.GetComponent<CanvasGroup>()));
     }
 
