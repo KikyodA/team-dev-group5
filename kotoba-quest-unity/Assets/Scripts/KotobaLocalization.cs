@@ -44,6 +44,7 @@ public static class KotobaLocalization
         { "choose_words", new[] { "Chọn từ khác", "Choose words", "単語を選ぶ", "단어 선택", "选择单词" } },
         { "word_kanji", new[] { "Kanji (không bắt buộc)", "Kanji (optional)", "漢字（任意）", "한자 (선택)", "汉字（选填）" } },
         { "example_kanji", new[] { "Ví dụ: 桜", "e.g. 桜", "例：桜", "예: 桜", "例如：桜" } },
+        { "witch_hit_guide", new[] { "Đấm phù thủy {0} lần để lấy lại chữ!", "Punch the witch {0} times to get it back!", "魔女をあと{0}回タップして取り返そう！", "마녀를 {0}번 눌러 되찾으세요!", "再点女巫{0}次夺回字！" } },
         { "settings", new[] { "Cài đặt", "Settings", "設定", "설정", "设置" } },
         { "language", new[] { "Ngôn ngữ", "Language", "言語", "언어", "语言" } },
         { "close", new[] { "Đóng", "Close", "閉じる", "닫기", "关闭" } },

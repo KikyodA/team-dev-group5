@@ -753,7 +753,7 @@ public sealed partial class KotobaQuest : MonoBehaviour
         bool challenge = round.CurrentStage == KotobaRound.Stage.Challenge;
         bool study = round.CurrentStage == KotobaRound.Stage.Study;
         bool locked = round.Solved && !study;
-        bool waitingForToss = study && (studyFlyingTile >= 0 || studyResolving || studyBossBusy);
+        bool waitingForToss = study && (studyFlyingTile >= 0 || studyResolving || studyBossBusy || stolenTile >= 0);
         for (int i = 0; i < slots.Length; i++)
         {
             int tile = selected[i];
@@ -836,6 +836,14 @@ public sealed partial class KotobaQuest : MonoBehaviour
         int number = source.FromSlot ? round.Slots[source.Index] : source.Index;
         if (number < 0 || (!source.FromSlot && !tiles[number].Button.interactable)) return;
         if (study && !source.FromSlot && !CanLiftStudyTile(number)) return;
+
+        // While the witch holds a letter, nothing can be moved: point the player at her instead.
+        if (study && stolenTile >= 0)
+        {
+            ShowStudyDropHint(F("witch_hit_guide", WitchHitsNeeded - witchHits));
+            if (witchGuide != null) StartCoroutine(Pulse(witchGuide));
+            return;
+        }
 
         dragSource = source;
         pointerId = evt.pointerId;
