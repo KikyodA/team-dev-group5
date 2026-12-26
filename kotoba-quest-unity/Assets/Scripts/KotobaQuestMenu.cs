@@ -6,47 +6,12 @@ using UnityEngine.UI;
 
 public sealed partial class KotobaQuest
 {
+    // "Back" from any feature returns to the lobby.
     private void GoToMenu()
     {
-        round.ShowMenu();
+        round.ShowHome();
         Play("next");
         ShowScreen();
-    }
-
-    private void ShowMenu()
-    {
-        const float secondButtonTop = OrangeButtonHeight + 34;
-        var controls = FillParent(page, "Main menu controls");
-        const float thirdButtonTop = secondButtonTop * 2;
-        const float fourthButtonTop = secondButtonTop * 3;
-        var layout = Centered(controls, "Main menu", OrangeButtonWidth,
-            fourthButtonTop + OrangeButtonHeight + OrangeButtonDepth);
-        OrangeAction(layout, T("adventure"), 0, 0, () =>
-        {
-            round.ShowJlpt();
-            Play("next");
-            ShowScreen();
-        });
-        OrangeAction(layout, T("add_words"), 0, secondButtonTop, () =>
-        {
-            round.ShowVocabulary();
-            Play("next");
-            ShowScreen();
-        });
-        OrangeAction(layout, T("stats"), 0, thirdButtonTop, () =>
-        {
-            round.ShowStats();
-            Play("next");
-            ShowScreen();
-        });
-        OrangeAction(layout, T("my_level"), 0, fourthButtonTop, () =>
-        {
-            round.ShowMyLevel();
-            Play("next");
-            ShowScreen();
-        });
-        AddCornerAudioSettings(controls);
-        StartCoroutine(Enter(controls.GetComponent<CanvasGroup>()));
     }
 
     private void GoToJlptSelection()
