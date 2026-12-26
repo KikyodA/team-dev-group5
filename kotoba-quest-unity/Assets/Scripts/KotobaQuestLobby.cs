@@ -5,6 +5,10 @@ using UnityEngine.UI;
 /// <summary>The lobby shown when the game opens: continue playing, or pick any feature.</summary>
 public sealed partial class KotobaQuest
 {
+    // The welcome notice appears once each time the game is opened.
+    private bool welcomeClosed;
+    private System.Collections.Generic.List<KotobaStats.Entry> lastMisses;
+
     private void ShowLobby()
     {
         var controls = FillParent(page, "Lobby controls");
@@ -66,6 +70,55 @@ public sealed partial class KotobaQuest
             AddLobbyTile(layout, tiles[i].title, tiles[i].note, tiles[i].color, x, y, width, tiles[i].open);
         }
         StartCoroutine(Enter(layout.gameObject.AddComponent<CanvasGroup>()));
+        if (!welcomeClosed) ShowWelcome(current, levelName, completed, levels);
+    }
+
+    /// <summary>Where the player is up to, and the words they missed last time.</summary>
+    private void ShowWelcome(int current, string levelName, int completed, int levels)
+    {
+        lastMisses ??= KotobaStats.TakeRecentMisses();
+        var added = vocabulary.Words().ToList();
+        var rows = lastMisses
+            .Select(entry => (word: KotobaRound.FindWord(entry.kana, added), entry.wrong))
+            .Where(row => row.word != null)
+            .Select(row => (row.word, row.wrong, KotobaStats.Find(row.word.Kana)?.correct ?? 0))
+            .ToList();
+
+        float width = portrait ? 500 : 620;
+        float listHeight = rows.Count == 0 ? 60 : Mathf.Min(rows.Count, 4) * 72 + 24;
+        float height = 222 + listHeight;
+        var overlay = AddOverlay("Welcome", width, height, out var dialog);
+        AddResultText(dialog, T("welcome_back"), 26, StudyWordInk, 20, 14, width - 40, 38, true);
+        AddResultText(dialog, F("current_level", levelName), 20, Clay, 20, 58, width - 40, 30, true);
+        AddBar(dialog, 40, 96, width - 80, (float)completed / Mathf.Max(1, levels), ResultTrack, ResultGold);
+        AddResultText(dialog, F("progress", completed, levels), 15, StudySoftInk, 20, 112, width - 40, 24);
+
+        if (rows.Count == 0)
+            AddResultText(dialog, T("no_recent_misses"), 17, StudySoftInk, 20, 146, width - 40, listHeight);
+        else
+        {
+            AddResultText(dialog, F("recent_misses", rows.Count), 17, Coral, 20, 140, width - 40, 26, true);
+            var list = Rect(dialog, "List", 0, 164, width, listHeight - 18);
+            AddReviewList(list, rows, width, listHeight - 18, 1);
+        }
+
+        void Close()
+        {
+            welcomeClosed = true;
+            overlay.gameObject.SetActive(false);
+            Destroy(overlay.gameObject);
+            ClearResultPictures();
+        }
+
+        float buttonWidth = (width - 60) / 2f;
+        Action(dialog, T("close"), false, 20, height - 66, buttonWidth, 50, Close);
+        var resume = Action(dialog, T("continue_learning"), true, 40 + buttonWidth, height - 66, buttonWidth, 50, () =>
+        {
+            Close();
+            round.LoadLevels(vocabulary.Words());
+            PlayLevel(current);
+        });
+        resume.image.color = Clay;
     }
 
     private void OpenFromLobby(System.Action show)

@@ -25,6 +25,8 @@ internal static class KotobaStats
     private sealed class Store
     {
         public List<Entry> entries = new List<Entry>();
+        // Words missed since the last welcome notice, with how often.
+        public List<Entry> recent = new List<Entry>();
     }
 
     private static Store store;
@@ -38,6 +40,7 @@ internal static class KotobaStats
             catch (ArgumentException) { }
             store ??= new Store();
             store.entries ??= new List<Entry>();
+            store.recent ??= new List<Entry>();
             return store;
         }
     }
@@ -53,7 +56,22 @@ internal static class KotobaStats
 
     public static void Remove(string kana)
     {
-        if (Data.entries.RemoveAll(entry => entry.kana == kana) == 0) return;
+        Data.recent.RemoveAll(entry => entry.kana == kana);
+        Data.entries.RemoveAll(entry => entry.kana == kana);
+        Save();
+    }
+
+    /// <summary>Hands over the words missed last time and starts a new list.</summary>
+    public static List<Entry> TakeRecentMisses()
+    {
+        var missed = Data.recent.OrderByDescending(entry => entry.wrong).ToList();
+        Data.recent.Clear();
+        Save();
+        return missed;
+    }
+
+    private static void Save()
+    {
         PlayerPrefs.SetString(StoreKey, JsonUtility.ToJson(Data));
         PlayerPrefs.Save();
     }
@@ -67,13 +85,15 @@ internal static class KotobaStats
         {
             entry.wrong++;
             entry.streak = 0;
+            var last = Data.recent.FirstOrDefault(item => item.kana == kana);
+            if (last == null) Data.recent.Add(last = new Entry { kana = kana });
+            last.wrong++;
         }
         else
         {
             entry.correct++;
             if (firstTry) entry.streak++;
         }
-        PlayerPrefs.SetString(StoreKey, JsonUtility.ToJson(Data));
-        PlayerPrefs.Save();
+        Save();
     }
 }
